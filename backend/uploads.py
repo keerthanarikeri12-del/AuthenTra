@@ -240,6 +240,8 @@ def retry_item(job_id, item_id, user):
         if not item:
             raise HTTPException(404, "Upload item not found.")
         item = dict(item)
+        if item.get("status") != "REGISTRATION_STATUS_UNCERTAIN":
+            raise HTTPException(409, "Only uncertain registrations can be retried.")
 
         # Check if already confirmed on-chain
         promoted = False

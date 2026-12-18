@@ -120,7 +120,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
   const [downloadingBatch, setDownloadingBatch] = useState(false);
   const [batchDownloadError, setBatchDownloadError] = useState(null);
   const [previewSample, setPreviewSample] = useState(null);
-  const input = useRef(), mounted = useRef(true), sendingRef = useRef(false), checkRef = useRef(false), request = useRef(), changed = useRef(onChange);
+  const input = useRef(), mounted = useRef(true), sendingRef = useRef(false), checkRef = useRef(false), reviewingRef = useRef(false), request = useRef(), changed = useRef(onChange);
   changed.current = onChange;
   const active = batch && batch.state !== 'completed';
   const busy = checking || sending || active || reviewing;
@@ -147,11 +147,14 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
 
   useEffect(() => {
     if (!batch || batch.state === 'completed') return;
-    let cancelled = false, timer;
+    const hasInflight = (batch.items || []).some(i => i.state === 'pending' || i.state === 'processing');
+    if (!hasInflight && (batch.items || []).length > 0) return;
+    let cancelled = false, timer, consecutiveErrors = 0;
     async function poll() {
       try {
         const next = await api('/uploads/' + batch.id);
         if (cancelled) return;
+        consecutiveErrors = 0;
         setBatch(old => {
           const prevMap = new Map();
           (old?.items || []).forEach(it => {
@@ -169,7 +172,16 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
         });
         setPollError('');
         if (next.state === 'completed') {changed.current?.(); return;}
-      } catch (e) {if (cancelled) return; setPollError(e.message + ' Status will retry automatically.');}
+        const stillWorking = (next.items || []).some(i => i.state === 'pending' || i.state === 'processing');
+        if (!stillWorking) return;
+      } catch (e) {
+        if (cancelled) return;
+        consecutiveErrors += 1;
+        const msg = e.message || 'Status check failed.';
+        const fatal = msg.includes('not found') || msg.includes('sign in') || msg.includes('expired') || consecutiveErrors >= 5;
+        setPollError(fatal ? msg : msg + ' Status will retry automatically.');
+        if (fatal) return;
+      }
       timer = setTimeout(poll, 1200);
     }
     timer = setTimeout(poll, 600);
@@ -246,13 +258,13 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
         setItems([]);
         setRecent(old => [result, ...old].slice(0, 10));
         if (result.state === 'completed') changed.current?.();
-      if (result.state === 'completed') changed.current?.();
     } catch (e) {if (mounted.current) setError(e.message);}
     finally {sendingRef.current = false; if (mounted.current) setSending(false);}
   }
 
   async function submitReview(itemId, action) {
-    if (!batch) return;
+    if (!batch || reviewingRef.current) return;
+    reviewingRef.current = true;
     setReviewing(true); setError('');
     try {
       const ref = document.getElementById('review-ref-' + itemId)?.value?.trim() || '';
@@ -273,12 +285,14 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
     } catch (e) {
       if (mounted.current) setError(e.message);
     } finally {
+      reviewingRef.current = false;
       if (mounted.current) setReviewing(false);
     }
   }
 
   async function retryItem(itemId) {
-    if (!batch) return;
+    if (!batch || reviewingRef.current) return;
+    reviewingRef.current = true;
     setReviewing(true); setError('');
     try {
       const updated = await api(`/uploads/${batch.id}/items/${itemId}/retry`, {
@@ -291,6 +305,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
     } catch (e) {
       if (mounted.current) setError(e.message);
     } finally {
+      reviewingRef.current = false;
       if (mounted.current) setReviewing(false);
     }
   }

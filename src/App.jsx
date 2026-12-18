@@ -798,8 +798,8 @@ function Verification({health, onChange, user}) {
 }
 
 function HashVisualDiff({ fileHash, registeredHash, isMatch, isMismatch }) {
-  if (!fileHash) return null;
   const [viewMode, setViewMode] = useState('chunks');
+  if (!fileHash) return null;
 
   const fh = fileHash ? fileHash.toLowerCase() : '';
   const rh = registeredHash ? registeredHash.toLowerCase() : '';
@@ -1535,7 +1535,6 @@ function TransformationAdvisoryView({ ta }) {
 }
 
 function ReviewRoutingView({ rr, reference, user }) {
-  if (!rr) return null;
   const [history, setHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
@@ -1543,6 +1542,7 @@ function ReviewRoutingView({ rr, reference, user }) {
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState(null);
+  if (!rr) return null;
 
   const outcome = rr.routing_outcome || rr.outcome || 'COMPLETED_NO_REVIEW';
   const familiarity = rr.layout_familiarity ?? rr.layout_assessment?.familiarity_score;
@@ -2097,6 +2097,7 @@ function InstitutionDashboardView({user, dashboard, setPage, onChange}) {
   useEffect(() => { load(); }, []);
 
   async function revoke() {
+    if (busy) return;
     setBusy(true);
     try {
       await api('/certificates/' + encodeURIComponent(revokeId) + '/revoke', {method: 'POST'});
@@ -3059,7 +3060,7 @@ function InstitutionsPage({onSelectHistory}) {
 
   async function confirmModalAction(e) {
     e.preventDefault();
-    if (!modalAction) return;
+    if (!modalAction || busy) return;
     const {institution, targetStatus} = modalAction;
     setBusy(true);
     setError('');
@@ -3084,6 +3085,7 @@ function InstitutionsPage({onSelectHistory}) {
 
   async function create(e) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError('');
     try {

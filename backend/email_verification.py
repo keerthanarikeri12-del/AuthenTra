@@ -61,16 +61,3 @@ def verify_email_token(email: str, token_or_code: str) -> bool:
         conn.execute("DELETE FROM email_verifications WHERE id=?", (row["id"],))
 
     return True
-
-
-def is_email_verified(email: str) -> bool:
-    """Check if an email has completed ownership verification."""
-    clean_email = email.strip().lower()
-    with connect() as conn:
-        row = conn.execute(
-            "SELECT email_verified FROM users WHERE lower(email)=lower(?)",
-            (clean_email,)
-        ).fetchone()
-        if row and row["email_verified"]:
-            return True
-    return False
