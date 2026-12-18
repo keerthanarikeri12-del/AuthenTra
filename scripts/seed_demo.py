@@ -9,7 +9,6 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 import pypdfium2 as pdfium
 from backend.storage import initialize, seed_demo, connect, ROOT
-from backend.main import _persist_reference_preview
 from backend.fields import canonical_metadata_dict, compute_metadata_commitment, FIELD_SCHEMA_VERSION
 from backend.registry import Registry
 
@@ -59,7 +58,6 @@ def prepare_demo():
     if issuer.get("id"):
         for filename, reference in [('original.pdf','AT-2026-0001'),('revoked.pdf','AT-2026-0002')]:
             data_bytes = (samples / filename).read_bytes()
-            _persist_reference_preview(data_bytes, 'pdf', reference, issuer['id'])
             meta = {
                 "recipient_name": "Alex Morgan",
                 "institution_name": "Meridian Institute of Technology",

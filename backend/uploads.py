@@ -10,6 +10,7 @@ import threading
 import uuid
 from pathlib import Path
 from fastapi import HTTPException
+from .core import compute_file_hash, normalize_reference
 from .documents import MAX_BYTES, analyze, validate_document
 from .storage import ROOT, connect, ROLE_INSTITUTION_ADMIN, ROLE_SYSTEM_ADMIN, canonical_role
 from .registry import Registry, UncertainTransactionError
@@ -82,14 +83,15 @@ def create_job(user, mode, items):
         conn.execute('INSERT INTO upload_jobs(id,user_id,mode) VALUES(?,?,?)', (job, user['id'], mode))
         seen, seen_refs = set(), set()
         for filename, reference, data, kind, error in items:
-            digest = hashlib.sha256(data).hexdigest() if data else None
-            if not error and mode == 'register' and reference in seen_refs:
+            digest = compute_file_hash(data) if data else None
+            if not error and mode == 'register' and reference and reference in seen_refs:
                 error = 'Duplicate certificate ID in this batch.'
             if not error and digest in seen:
                 error = 'Duplicate file in this batch. Remove the repeated copy.'
             if not error:
                 seen.add(digest)
-                seen_refs.add(reference)
+                if reference:
+                    seen_refs.add(reference)
             state = 'rejected' if error else 'pending'
             if error:
                 if mode == 'register':
@@ -192,15 +194,37 @@ def review_item(job_id, item_id, user, action, fields):
             ref = (fields.get("reference") or "").strip() or item["reference"]
             if not ref:
                 raise HTTPException(422, "A certificate reference is required.")
-            from .core import normalize_reference
             try:
                 ref = normalize_reference(ref)
             except ValueError as exc:
                 raise HTTPException(422, str(exc))
 
-            # Update item metadata and reference, and re-enqueue for blockchain registration
-            metadata = json.dumps(fields)
-            conn.execute("UPDATE upload_items SET reference=?, metadata=?, state='pending', status='PENDING_BLOCKCHAIN' WHERE id=?", (ref, metadata, item_id))
+            prev_meta = {}
+            if item["metadata"]:
+                try:
+                    prev_meta = json.loads(item["metadata"])
+                except Exception:
+                    prev_meta = {}
+            prev_res = {}
+            if item["result"]:
+                try:
+                    prev_res = json.loads(item["result"])
+                except Exception:
+                    prev_res = {}
+
+            merged_meta = dict(prev_meta)
+            for k in ("name", "course", "institution", "issue_date", "grade"):
+                val = fields.get(k)
+                if val is not None and str(val).strip():
+                    merged_meta[k] = str(val).strip()
+            merged_meta["reference"] = ref
+            merged_meta["certificate_reference"] = ref
+            merged_meta["extraction_method"] = prev_meta.get("extraction_method") or "Confirmed by Institution Admin"
+            if item["ocr_confidence"] is not None:
+                merged_meta["ocr_confidence"] = item["ocr_confidence"]
+
+            metadata = json.dumps(merged_meta)
+            conn.execute("UPDATE upload_items SET reference=?, metadata=?, result=?, state='pending', status='PENDING_BLOCKCHAIN' WHERE id=?", (ref, metadata, json.dumps(prev_res) if prev_res else item["result"], item_id))
             conn.execute("UPDATE upload_jobs SET state='processing' WHERE id=?", (job_id,))
         else:
             raise HTTPException(422, "Invalid review action.")
@@ -249,7 +273,8 @@ def retry_item(job_id, item_id, user):
             logging.warning("Error checking on-chain record during retry: %s", e)
 
         if not promoted:
-            if item.get("data"):
+            res_dict = json.loads(item["result"]) if item.get("result") else {}
+            if item.get("data") or res_dict.get("file_hash"):
                 conn.execute("UPDATE upload_items SET state='pending', status='PENDING_BLOCKCHAIN' WHERE id=?", (item_id,))
                 conn.execute("UPDATE upload_jobs SET state='processing' WHERE id=?", (job_id,))
             else:
@@ -312,38 +337,75 @@ def start_worker(verify, register):
                         if user.get('approval_status') != 'APPROVED':
                             raise ValueError('Institution approval is no longer active.')
 
-                    data_bytes = bytes(item['data'])
+                    data_bytes = bytes(item['data']) if item.get('data') is not None else None
                     kind = item['kind']
+                    prior_result = {}
+                    if item.get('result'):
+                        try:
+                            prior_result = json.loads(item['result'])
+                        except Exception:
+                            prior_result = {}
+                    exact_hash = compute_file_hash(data_bytes) if data_bytes else prior_result.get('file_hash')
 
                     if item['mode'] == 'register':
-                        # Step 1: Validate original file and process safely
-                        kind = validate_file(data_bytes, item['filename'], None)
-
-                        # Step 5: Compute SHA-256 over exact original file bytes before any conversion or OCR
-                        exact_hash = hashlib.sha256(data_bytes).hexdigest().lower()
+                        if data_bytes is not None:
+                            kind = validate_file(data_bytes, item['filename'], None)
 
                         # If already marked PENDING_BLOCKCHAIN (e.g. after approval from review), proceed directly
                         if item['status'] != 'PENDING_BLOCKCHAIN':
+                            if data_bytes is None:
+                                raise ValueError('Certificate file payload is unavailable for OCR processing.')
                             with connect() as conn:
                                 conn.execute("UPDATE upload_items SET status='OCR_PROCESSING' WHERE id=?", (item['id'],))
 
                             analysis = analyze(data_bytes, kind)
                             fields = analysis.get("fields", {})
                             ocr_confidence = analysis.get("ocr_confidence")
-                            extracted_ref = fields.get("reference")
-                            supplied_ref = (item.get('reference') or "").strip()
+                            extracted_raw = (fields.get("reference") or "").strip()
+                            supplied_raw = (item.get('reference') or "").strip()
                             ambiguous = fields.get("ambiguous_fields", [])
 
-                            # Require human review if reference is missing or if critical metadata is ambiguous/low confidence
+                            supplied_norm = None
+                            if supplied_raw:
+                                try:
+                                    supplied_norm = normalize_reference(supplied_raw)
+                                except ValueError:
+                                    supplied_norm = supplied_raw.upper()
+
+                            extracted_norm = None
+                            if extracted_raw:
+                                try:
+                                    extracted_norm = normalize_reference(extracted_raw)
+                                except ValueError:
+                                    extracted_norm = None
+
+                            # Fast duplicate file check before routing to review
+                            with connect() as conn:
+                                dup_file = conn.execute(
+                                    "SELECT reference, issuer_id FROM registrations WHERE lower(file_hash)=lower(?)",
+                                    (exact_hash,)
+                                ).fetchone()
+                                if dup_file and dup_file["reference"] != (supplied_norm or extracted_norm or ""):
+                                    raise ValueError(f"This file is already registered under certificate ID {dup_file['reference']}.")
+
+                            # Require human review if reference conflicts, is missing, or critical metadata is ambiguous/low confidence
                             needs_review = False
+                            conflict = False
                             reason = None
-                            if not supplied_ref and not extracted_ref:
+                            if supplied_norm and extracted_norm and supplied_norm != extracted_norm:
+                                needs_review = True
+                                conflict = True
+                                reason = (
+                                    f"Certificate ID conflict: manually entered ID '{supplied_norm}' differs from extracted document ID '{extracted_norm}'. "
+                                    "Confirm the authoritative Certificate ID before blockchain registration."
+                                )
+                            elif not supplied_norm and not extracted_norm:
                                 needs_review = True
                                 reason = "Certificate reference ID could not be detected. Please provide a reference."
-                            elif not supplied_ref and "reference" in ambiguous:
+                            elif not supplied_norm and "reference" in ambiguous:
                                 needs_review = True
-                                reason = f"Multiple certificate references found in document ({extracted_ref}). Human review required to confirm."
-                            elif not supplied_ref and ocr_confidence is not None and ocr_confidence < 50:
+                                reason = f"Multiple certificate references found in document ({extracted_raw}). Human review required to confirm."
+                            elif not supplied_norm and ocr_confidence is not None and ocr_confidence < 50:
                                 needs_review = True
                                 reason = f"OCR confidence is low ({ocr_confidence:.0f}%). Human review required."
                             elif "name" in ambiguous or "course" in ambiguous:
@@ -352,23 +414,51 @@ def start_worker(verify, register):
 
                             if needs_review:
                                 with connect() as conn:
-                                    res = {'status': 'AWAITING_REVIEW', 'message': reason, 'fields': fields, 'ocr_confidence': ocr_confidence, 'file_hash': exact_hash}
-                                    conn.execute("UPDATE upload_items SET state='awaiting_review', status='AWAITING_REVIEW', result=?, ocr_confidence=?, metadata=? WHERE id=?",
-                                                 (json.dumps(res), ocr_confidence, json.dumps(fields), item['id']))
+                                    meta_to_store = {
+                                        **fields,
+                                        "ocr_confidence": ocr_confidence,
+                                        "extraction_method": analysis.get("extraction_method"),
+                                    }
+                                    res = {
+                                        'status': 'AWAITING_REVIEW',
+                                        'message': reason,
+                                        'conflict': conflict,
+                                        'supplied_reference': supplied_norm,
+                                        'extracted_reference': extracted_norm,
+                                        'fields': fields,
+                                        'ocr_confidence': ocr_confidence,
+                                        'extraction_method': analysis.get("extraction_method"),
+                                        'file_hash': exact_hash,
+                                    }
+                                    conn.execute(
+                                        "UPDATE upload_items SET state='awaiting_review', status='AWAITING_REVIEW', result=?, ocr_confidence=?, metadata=?, data=NULL WHERE id=?",
+                                        (json.dumps(res), ocr_confidence, json.dumps(meta_to_store), item['id'])
+                                    )
                                     conn.execute("UPDATE upload_jobs SET state='processing' WHERE id=?", (item['job_id'],))
                                 continue
 
-                            ref_to_use = supplied_ref or extracted_ref
+                            ref_to_use = supplied_norm or extracted_norm
+                            meta_to_store = {
+                                **fields,
+                                "reference": ref_to_use,
+                                "ocr_confidence": ocr_confidence,
+                                "extraction_method": analysis.get("extraction_method"),
+                            }
                             with connect() as conn:
-                                conn.execute("UPDATE upload_items SET reference=?, status='PENDING_BLOCKCHAIN', metadata=? WHERE id=?", (ref_to_use, json.dumps(fields), item['id']))
+                                conn.execute("UPDATE upload_items SET reference=?, status='PENDING_BLOCKCHAIN', metadata=? WHERE id=?", (ref_to_use, json.dumps(meta_to_store), item['id']))
                             item['reference'] = ref_to_use
-                            item['metadata'] = json.dumps(fields)
+                            item['metadata'] = json.dumps(meta_to_store)
 
                         # Perform registration with metadata override (preserves review edits)
                         ref_to_use = item.get('reference')
                         meta_override = json.loads(item['metadata']) if item.get('metadata') else None
                         try:
-                            result = register(data_bytes, kind, ref_to_use, user, metadata_override=meta_override)
+                            result = register(
+                                data_bytes, kind, ref_to_use, user,
+                                metadata_override=meta_override,
+                                confirm_reference=True,
+                                file_hash_override=exact_hash,
+                            )
                         except TypeError:
                             result = register(data_bytes, kind, ref_to_use, user)
                         if result.get('status') not in ('registered', 'REGISTERED_ON_BLOCKCHAIN') or result.get('on_chain_verified') is False or (not result.get('transaction_hash') and not result.get('idempotent')):
@@ -459,12 +549,8 @@ def start_worker(verify, register):
                 rr_json = json.dumps(result["review_routing"]) if (isinstance(result, dict) and result.get("review_routing")) else None
                 with connect() as conn:
                     new_ref = result.get('reference') if (isinstance(result, dict) and result.get('reference')) else item['reference']
-                    if status in ('REGISTRATION_STATUS_UNCERTAIN', 'AWAITING_REVIEW'):
-                        conn.execute('UPDATE upload_items SET reference=?,state=?,status=?,result=?,field_analysis=?,visual_tampering=?,transformation_analysis=?,review_routing=? WHERE id=?',
-                                     (new_ref, state, status, json.dumps(result), fa_json, vt_json, ta_json, rr_json, item['id']))
-                    else:
-                        conn.execute('UPDATE upload_items SET reference=?,state=?,status=?,result=?,field_analysis=?,visual_tampering=?,transformation_analysis=?,review_routing=?,data=NULL WHERE id=?',
-                                     (new_ref, state, status, json.dumps(result), fa_json, vt_json, ta_json, rr_json, item['id']))
+                    conn.execute('UPDATE upload_items SET reference=?,state=?,status=?,result=?,field_analysis=?,visual_tampering=?,transformation_analysis=?,review_routing=?,data=NULL WHERE id=?',
+                                 (new_ref, state, status, json.dumps(result), fa_json, vt_json, ta_json, rr_json, item['id']))
                     conn.execute("UPDATE upload_jobs SET state='completed' WHERE id=? AND NOT EXISTS(SELECT 1 FROM upload_items WHERE job_id=? AND state IN ('pending','processing','awaiting_review'))", (item['job_id'], item['job_id']))
             except Exception:
                 logging.exception('Upload worker error')

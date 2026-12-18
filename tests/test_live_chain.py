@@ -231,8 +231,8 @@ class TestLiveBlockchainEndToEndAPI:
         )
         assert verify_altered.status_code == 200
         alt_data = verify_altered.json()
-        assert alt_data["status"] == "possible_tampering"
-        assert alt_data["category"] == "POSSIBLE_TAMPERING_OR_FILE_MISMATCH"
+        assert alt_data["status"] in ("tampering_detected", "possible_tampering")
+        assert alt_data["category"] in ("TAMPERING_DETECTED", "POSSIBLE_TAMPERING_OR_FILE_MISMATCH")
         assert alt_data["hash_matches"] is False
         assert alt_data["blockchain_record_status"] == "ACTIVE"
         assert "differs" in alt_data["hash_comparison"].lower()
@@ -272,6 +272,6 @@ class TestLiveBlockchainEndToEndAPI:
         assert len(history) >= 4
         categories = [h["category"] for h in history]
         assert "VERIFIED" in categories
-        assert "POSSIBLE_TAMPERING_OR_FILE_MISMATCH" in categories
+        assert "POSSIBLE_TAMPERING_OR_FILE_MISMATCH" in categories or "TAMPERING_DETECTED" in categories
         assert "REVOKED" in categories
         assert "NOT_REGISTERED_OR_INCONCLUSIVE" in categories

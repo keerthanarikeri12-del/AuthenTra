@@ -4,7 +4,7 @@ import threading
 from pathlib import Path
 from web3 import Web3
 from eth_account import Account
-from .core import reference_hash
+from .core import normalize_sha256_hex, reference_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 TRANSACTION_LOCK = threading.Lock()
@@ -63,8 +63,9 @@ class Registry:
     def lookup_by_hash(self, file_hash: str):
         if not file_hash:
             return None
-        canonical = file_hash.lower().removeprefix("0x")
-        if len(canonical) != 64:
+        try:
+            canonical = normalize_sha256_hex(file_hash, allow_zero=False)
+        except ValueError:
             return None
         raw_hash = bytes.fromhex(canonical)
         if hasattr(self.contract.functions, "lookupByHash"):
@@ -153,12 +154,13 @@ class Registry:
         return {"transaction_hash": tx_hash.hex(), "gas_used": receipt.gasUsed, "fee_wei": str(receipt.gasUsed * receipt.effectiveGasPrice), "block_number": receipt.blockNumber}
 
     def register(self, reference, file_hash, issuer):
-        return self.send(self.contract.functions.register(reference_hash(reference), bytes.fromhex(file_hash)), issuer)
+        canonical_hash = normalize_sha256_hex(file_hash, allow_zero=False)
+        return self.send(self.contract.functions.register(reference_hash(reference), bytes.fromhex(canonical_hash)), issuer)
 
     def register_and_verify(self, reference, file_hash, issuer):
         """Execute on-chain registration and independently verify read-back before returning success."""
         issuer = Web3.to_checksum_address(issuer)
-        canonical_hash = file_hash.lower().removeprefix("0x")
+        canonical_hash = normalize_sha256_hex(file_hash, allow_zero=False)
 
         # Idempotence: check if already registered on-chain
         existing = self.lookup(reference)
@@ -176,6 +178,11 @@ class Registry:
                     "idempotent": True,
                 }
             raise ValueError("This certificate ID already exists on the blockchain with different parameters.")
+
+        # Prevent duplicate file hash under a different certificate reference
+        existing_by_hash = self.lookup_by_hash(canonical_hash)
+        if existing_by_hash:
+            raise ValueError("This file hash is already registered on the blockchain under another certificate ID.")
 
         # Real transaction submission
         tx_result = self.register(reference, canonical_hash, issuer)

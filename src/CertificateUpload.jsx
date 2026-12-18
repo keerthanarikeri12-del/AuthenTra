@@ -100,6 +100,16 @@ function getBadgeStatus(item, issuing) {
   return 'inconclusive';
 }
 
+function formatRegTime(value) {
+  if (value == null || value === '') return '—';
+  const num = Number(value);
+  if (!Number.isNaN(num) && /^\d{9,11}$/.test(String(value).trim())) {
+    return new Date(num * 1000).toLocaleString();
+  }
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? String(value) : d.toLocaleString();
+}
+
 export default function CertificateUpload({mode = 'verify', api, Badge, Result, onChange, health, samples = [], user}) {
   const issuing = mode === 'register';
   const defaultLimits = {max_files: issuing ? 100 : 5, max_file_bytes: 10 * 1024 * 1024, max_batch_bytes: (issuing ? 100 : 5) * 10 * 1024 * 1024};
@@ -126,6 +136,10 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
   useEffect(() => {mounted.current = true; return () => {mounted.current = false; request.current?.abort();};}, []);
   useEffect(() => {
     let alive = true;
+    setBatch(null);
+    setItems([]);
+    setError('');
+    setPollError('');
     api('/uploads/limits?mode=' + mode).then(v => {if (alive) setLimits(v);}).catch(e => {if (alive) setError(e.message);});
     api('/uploads?mode=' + mode).then(v => {if (alive) {setRecent(v); const pending = v.find(b => b.state !== 'completed'); if (pending) setBatch(pending);}}).catch(e => {if (alive) setError(e.message);});
     return () => {alive = false;};
@@ -146,7 +160,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
           return {
             ...next,
             items: (next.items || []).map((it, idx) => {
-              const p = it.preview || prevMap.get(it.id || it.filename) || old?.items?.[idx]?.preview || previewCache.get(it.filename) || (it.result?.file_hash ? previewCache.get(it.result.file_hash) : null);
+              const p = it.preview || prevMap.get(it.id || it.filename) || old?.items?.[idx]?.preview || (it.result?.file_hash ? previewCache.get(it.result.file_hash) : null) || previewCache.get(it.filename);
               if (p && it.filename) previewCache.set(it.filename, p);
               if (p && it.result?.file_hash) previewCache.set(it.result.file_hash, p);
               return { ...it, preview: p };
@@ -170,7 +184,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
     const normalized = item.reference.trim().toUpperCase();
     const duplicateReference = issuing && normalized && duplicateReferences.has(normalized);
     duplicateReferences.add(normalized);
-    const refError = (issuing || item.reference.trim()) ? referenceError(item.reference) : '';
+    const refError = item.reference.trim() ? referenceError(item.reference) : '';
     return {...item, validation: item.error || (duplicate ? 'Duplicate file. Remove this copy.' : '') || refError || (duplicateReference ? 'Use a different certificate ID for each file.' : '')};
   });
   const invalid = !limits || !rows.length || !!countError || rows.some(i => i.validation || i.checking);
@@ -188,7 +202,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
       return;
     }
     checkRef.current = true; setChecking(true); setError('');
-    const added = selected.map(file => ({id: crypto.randomUUID(), file, reference: preset || (issuing ? file.name.replace(/\.[^.]+$/, '').toUpperCase() : ''), checking: true}));
+    const added = selected.map(file => ({id: crypto.randomUUID(), file, reference: preset || '', checking: true}));
     setItems(old => [...old, ...added]);
     for (const item of added) {
       if (!mounted.current) break;
@@ -220,7 +234,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
         // Preserve preview images from the original rows for post‑verification display
         if (Array.isArray(result.items) && rows.length) {
           result.items = result.items.map((it, i) => {
-            const p = rows[i]?.preview || it.preview || previewCache.get(it.filename) || (it.result?.file_hash ? previewCache.get(it.result.file_hash) : null);
+            const p = rows[i]?.preview || it.preview || (it.result?.file_hash ? previewCache.get(it.result.file_hash) : null) || previewCache.get(it.filename);
             if (p && it.filename) previewCache.set(it.filename, p);
             return {
               ...it,
@@ -243,10 +257,11 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
     try {
       const ref = document.getElementById('review-ref-' + itemId)?.value?.trim() || '';
       const name = document.getElementById('review-name-' + itemId)?.value?.trim() || '';
+      const institution = document.getElementById('review-institution-' + itemId)?.value?.trim() || '';
       const course = document.getElementById('review-course-' + itemId)?.value?.trim() || '';
       const date = document.getElementById('review-date-' + itemId)?.value?.trim() || '';
       const grade = document.getElementById('review-grade-' + itemId)?.value?.trim() || '';
-      const payload = {action, reference: ref, name, course, issue_date: date, grade};
+      const payload = {action, reference: ref, name, institution, course, issue_date: date, grade};
       const updated = await api(`/uploads/${batch.id}/items/${itemId}/review`, {
         method: 'POST',
         body: JSON.stringify(payload)
@@ -400,7 +415,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
           <div className="upload-file-info"><strong>{item.file.name}</strong><span>{item.file.name.split('.').pop().toUpperCase()} · {formatBytes(item.file.size)}</span><span className={'upload-file-state ' + (item.validation ? 'bad' : '')}>{item.checking ? <><LoaderCircle size={14} className="spin"/>Checking readability…</> : item.validation ? 'Needs attention' : 'Ready to upload'}</span></div>
           <button type="button" className="secondary remove-file" disabled={sending || active} aria-label={'Remove ' + item.file.name} onClick={() => setItems(old => old.filter(v => v.id !== item.id))}><X size={18}/></button>
         </div>
-        <label htmlFor={'ref-' + item.id}>Certificate ID {issuing ? '(required)' : '(optional)'}<input id={'ref-' + item.id} value={item.reference} maxLength={64} disabled={busy} aria-invalid={!!item.validation} aria-describedby={item.validation ? 'error-' + item.id : undefined} onChange={e => setItems(old => old.map(v => v.id === item.id ? {...v, reference: e.target.value} : v))} placeholder="e.g. AT-2026-0001"/></label>
+        <label htmlFor={'ref-' + item.id}>Certificate ID {issuing ? '(optional — auto-detected if blank)' : '(optional)'}<input id={'ref-' + item.id} value={item.reference} maxLength={64} disabled={busy} aria-invalid={!!item.validation} aria-describedby={item.validation ? 'error-' + item.id : undefined} onChange={e => setItems(old => old.map(v => v.id === item.id ? {...v, reference: e.target.value} : v))} placeholder={issuing ? 'e.g. AT-2026-0001 (or leave blank for OCR)' : 'e.g. AT-2026-0001'}/></label>
         {item.validation && <p className="upload-file-error" id={'error-' + item.id}><AlertTriangle size={15}/>{item.validation}</p>}
       </li>)}</ul> : <p className="upload-empty">No files selected. Add original digital certificates to get started.</p>}
       {(error || countError) && <div className="error" role="alert"><AlertTriangle size={18}/>{error || countError}</div>}
@@ -447,10 +462,10 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
       {issuing && batch.summary && (
         <div className="upload-summary" aria-live="polite">
           <div><strong>{batch.summary.total}</strong><span>Total files</span></div>
-          {(batch.summary.registered ?? batch.summary.successful) > 0 && <div><strong>{batch.summary.registered ?? batch.summary.successful}</strong><span>Registered</span></div>}
+          {(batch.registration_summary?.registered ?? batch.summary.successful) > 0 && <div><strong>{batch.registration_summary?.registered ?? batch.summary.successful}</strong><span>Registered</span></div>}
           {batch.summary.failed > 0 && <div><strong>{batch.summary.failed}</strong><span>Failures</span></div>}
-          {(batch.summary.uncertain ?? 0) > 0 && <div><strong>{batch.summary.uncertain ?? 0}</strong><span>Status Uncertain</span></div>}
-          {(batch.summary.awaiting_review ?? 0) > 0 && <div><strong>{batch.summary.awaiting_review ?? 0}</strong><span>Awaiting Review</span></div>}
+          {(batch.registration_summary?.uncertain ?? 0) > 0 && <div><strong>{batch.registration_summary?.uncertain ?? 0}</strong><span>Status Uncertain</span></div>}
+          {(batch.registration_summary?.awaiting_review ?? 0) > 0 && <div><strong>{batch.registration_summary?.awaiting_review ?? 0}</strong><span>Awaiting Review</span></div>}
           {batch.summary.pending > 0 && <div><strong>{batch.summary.pending}</strong><span>In Queue / Processing</span></div>}
         </div>
       )}
@@ -458,9 +473,11 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
       {!issuing && (batch.items || []).length > 1 && (() => {
         const catCounts = {
           verified: (batch.items || []).filter(i => (i.result?.verification_status === 'VERIFIED' || i.result?.category === 'VERIFIED' || i.result?.status === 'verified')).length,
-          mismatched: (batch.items || []).filter(i => (['POSSIBLE_TAMPERING_OR_FILE_MISMATCH', 'TAMPERING_DETECTED'].includes(i.result?.verification_status) || ['POSSIBLE_TAMPERING_OR_FILE_MISMATCH', 'TAMPERING_DETECTED'].includes(i.result?.category) || i.result?.status === 'possible_tampering')).length,
+          mismatched: (batch.items || []).filter(i => (['POSSIBLE_TAMPERING_OR_FILE_MISMATCH', 'TAMPERING_DETECTED'].includes(i.result?.verification_status) || ['POSSIBLE_TAMPERING_OR_FILE_MISMATCH', 'TAMPERING_DETECTED'].includes(i.result?.category) || i.result?.status === 'possible_tampering' || i.result?.status === 'tampering_detected')).length,
+          manual_review: (batch.items || []).filter(i => (i.result?.verification_status === 'MANUAL_REVIEW_REQUIRED' || i.result?.category === 'MANUAL_REVIEW_REQUIRED' || i.result?.status === 'manual_review_required')).length,
           unregistered: (batch.items || []).filter(i => (['NOT_REGISTERED_OR_INCONCLUSIVE', 'NOT_REGISTERED', 'INCONCLUSIVE'].includes(i.result?.verification_status) || ['NOT_REGISTERED_OR_INCONCLUSIVE', 'NOT_REGISTERED', 'INCONCLUSIVE'].includes(i.result?.category) || ['not_registered', 'inconclusive'].includes(i.result?.status))).length,
           revoked: (batch.items || []).filter(i => (i.result?.verification_status === 'REVOKED' || i.result?.category === 'REVOKED' || i.result?.status === 'revoked')).length,
+          expired: (batch.items || []).filter(i => (i.result?.verification_status === 'EXPIRED' || i.result?.category === 'EXPIRED' || i.result?.status === 'expired')).length,
           issuer_not_authorized: (batch.items || []).filter(i => (i.result?.verification_status === 'ISSUER_NOT_AUTHORIZED' || i.result?.category === 'ISSUER_NOT_AUTHORIZED' || i.result?.status === 'not_verified')).length,
           invalid: (batch.items || []).filter(i => (i.result?.verification_status === 'INVALID_FILE' || i.result?.category === 'INVALID_FILE' || i.state === 'rejected' || i.result?.status === 'invalid_file')).length,
           unavailable: (batch.items || []).filter(i => (i.result?.verification_status === 'VERIFICATION_UNAVAILABLE' || i.result?.category === 'VERIFICATION_UNAVAILABLE' || i.result?.status === 'unable_to_authenticate')).length,
@@ -468,9 +485,11 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
         return (
           <div className="verification-category-summary" style={{display: 'flex', flexWrap: 'wrap', gap: '8px', margin: '12px 0 6px'}} aria-label="Verification category breakdown">
             <span className="badge verified" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.verified}</strong> Verified</span>
-            <span className="badge possible_tampering" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.mismatched}</strong> Potentially Mismatched</span>
+            <span className="badge possible_tampering" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.mismatched}</strong> Tampered / Mismatched</span>
+            {catCounts.manual_review > 0 && <span className="badge manual_review" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.manual_review}</strong> Manual Review</span>}
             <span className="badge inconclusive" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.unregistered}</strong> Unregistered / Inconclusive</span>
             <span className="badge revoked" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.revoked}</strong> Revoked</span>
+            {catCounts.expired > 0 && <span className="badge revoked" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.expired}</strong> Expired</span>}
             {catCounts.issuer_not_authorized > 0 && <span className="badge not_verified" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.issuer_not_authorized}</strong> Unauthorized Issuer</span>}
             {catCounts.invalid > 0 && <span className="badge not_verified" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.invalid}</strong> Invalid</span>}
             {catCounts.unavailable > 0 && <span className="badge unable_to_authenticate" style={{fontSize: '11px', padding: '4px 9px'}}><strong>{catCounts.unavailable}</strong> Unavailable</span>}
@@ -493,10 +512,19 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
             <Badge status={badgeStatus}>{label}</Badge>
           </div>
           {item.result?.error && <p className="upload-file-error"><AlertTriangle size={16}/>{item.result.error}</p>}
-          {issuing && item.result?.transaction_hash && (
+          {issuing && (item.result?.transaction_hash || item.result?.on_chain_verified) && (
             <div className="upload-transaction">
-              <p>Confirmed on-chain transaction <code>{item.result.transaction_hash}</code></p>
-              {item.result?.block_number && <small className="block-number">Block #{item.result.block_number}</small>}
+              {item.result?.transaction_hash && <p>Confirmed on-chain transaction <code>{item.result.transaction_hash}</code></p>}
+              <div className="extracted-fields-grid" style={{marginTop: '8px', gap: '8px'}}>
+                <div><small>Certificate Reference</small><strong className="mono">{item.result?.reference || item.reference || '—'}</strong></div>
+                <div><small>Registration Status</small><strong>{item.result?.registration_status || item.status || 'REGISTERED_ON_BLOCKCHAIN'}</strong></div>
+                <div><small>Institution</small><strong>{item.result?.institution_name || item.result?.fields?.institution || user?.name || '—'}</strong></div>
+                <div><small>Network ID</small><strong>{item.result?.network_name || item.result?.network || '—'}</strong></div>
+                {item.result?.file_hash && <div><small>SHA-256 File Hash</small><span className="mono" style={{fontSize: '10px', wordBreak: 'break-all', display: 'block'}}>{item.result.file_hash}</span></div>}
+                {item.result?.contract_address && <div><small>Smart Contract</small><span className="mono" style={{fontSize: '10px', wordBreak: 'break-all', display: 'block'}}>{item.result.contract_address}</span></div>}
+                <div><small>Registered At</small><strong>{formatRegTime(item.result?.registered_at)}</strong></div>
+                {item.result?.block_number != null && <div><small>Block Number</small><strong>#{item.result.block_number}</strong></div>}
+              </div>
               {item.result?.explorer_url && (
                 <a href={item.result.explorer_url} target="_blank" rel="noopener noreferrer" className="explorer-link">
                   View on Block Explorer <ArrowUpRight size={14}/>
@@ -538,15 +566,24 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
             <div className="review-card" style={{marginTop: '1rem', padding: '1rem', border: '1px solid var(--border, #e2e8f0)', borderRadius: '8px', background: 'var(--panel-alt, #f8fafc)'}}>
               <div style={{display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px', color: '#b45309'}}>
                 <AlertTriangle size={18}/>
-                <strong>Human review required before blockchain registration</strong>
+                <strong>{item.result?.conflict ? 'Certificate ID conflict detected — confirmation required' : 'Human review required before blockchain registration'}</strong>
               </div>
               <p style={{fontSize: '0.9rem', marginBottom: '12px'}}>{item.result?.message || 'Critical metadata requires verification before writing to the blockchain.'}</p>
+              {item.result?.conflict && (
+                <div style={{display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '12px', padding: '8px 10px', background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '6px', fontSize: '12px'}}>
+                  <span>Manually entered ID: <strong className="mono">{item.result.supplied_reference}</strong></span>
+                  <span>OCR-extracted ID: <strong className="mono">{item.result.extracted_reference}</strong></span>
+                </div>
+              )}
               <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px', marginBottom: '12px'}}>
                 <label style={{fontSize: '0.85rem'}}>Certificate Reference / ID
-                  <input style={{width: '100%', padding: '6px 8px', marginTop: '4px'}} defaultValue={item.reference || item.result?.fields?.reference || ''} id={'review-ref-' + item.id} placeholder="e.g. AT-2026-0001"/>
+                  <input style={{width: '100%', padding: '6px 8px', marginTop: '4px'}} defaultValue={item.result?.extracted_reference || item.reference || item.result?.fields?.reference || ''} id={'review-ref-' + item.id} placeholder="e.g. AT-2026-0001"/>
                 </label>
                 <label style={{fontSize: '0.85rem'}}>Recipient Name
                   <input style={{width: '100%', padding: '6px 8px', marginTop: '4px'}} defaultValue={item.result?.fields?.name || ''} id={'review-name-' + item.id} placeholder="Student name"/>
+                </label>
+                <label style={{fontSize: '0.85rem'}}>Issuing Institution
+                  <input style={{width: '100%', padding: '6px 8px', marginTop: '4px'}} defaultValue={item.result?.fields?.institution || user?.name || ''} id={'review-institution-' + item.id} placeholder="Institution name"/>
                 </label>
                 <label style={{fontSize: '0.85rem'}}>Course / Qualification
                   <input style={{width: '100%', padding: '6px 8px', marginTop: '4px'}} defaultValue={item.result?.fields?.course || ''} id={'review-course-' + item.id} placeholder="Course"/>
@@ -592,7 +629,7 @@ export default function CertificateUpload({mode = 'verify', api, Badge, Result, 
               result={item.result}
               autoScroll={false}
               user={user}
-              preview={item.preview || previewCache.get(item.filename) || (item.result?.file_hash ? previewCache.get(item.result.file_hash) : null)}
+              preview={item.preview || (item.result?.file_hash ? previewCache.get(item.result.file_hash) : null) || previewCache.get(item.filename)}
               file={item.file}
             />
           )}

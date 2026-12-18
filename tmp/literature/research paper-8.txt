@@ -1,0 +1,1167 @@
+PAGE 1
+TYPEOriginalResearch
+PUBLISHED02December2025
+DOI10.3389/fbloc.2025.1669666
+Cross-border candidate
+fi
+credential veri cation using ZKP
+OPENACCESS
+EDITEDBY and blockchain Ethereum and
+AbiolaSalau,
+UniversityofNorthTexas,UnitedStates
+Polygon perspectives: a scalable
+REVIEWEDBY
+SabinaRossi,
+Ca’FoscariUniversityofVenice,Italy solution for authentic global
+JhoannaRhodettePedrasa,
+UniversityofthePhilippinesDiliman,Philippines
+corporate interviews
+*CORRESPONDENCE
+C.Vanmathi,
+vanmathi.c@vit.ac.in
+A. Rageshnithin, C. Vanmathi* and R. Mangayarkarasi
+RECEIVED20July2025
+REVISED10July2025
+ACCEPTED08October2025 SchoolofComputerScienceEngineeringandInformationSystems,VelloreInstituteofTechnology,
+PUBLISHED02December2025 Vellore,India
+CITATION
+RageshnithinA,VanmathiCand
+MangayarkarasiR(2025)Cross-border
+candidatecredentialverificationusingZKPand Inthecontemporaryglobaljobmarket,thesecureandefficientverificationofa
+blockchainEthereumandPolygon candidate’sacademicqualificationspresentsasignificantchallenge,particularly
+perspectives:ascalablesolutionforauthentic
+globalcorporateinterviews. acrossinternationalboundaries.Conventionaltechniquesfrequentlynecessitate
+Front.Blockchain8:1669666. physical documents or PDF scans, rendering them inefficient, susceptible to
+doi:10.3389/fbloc.2025.1669666 falsification, and hazardousaboutprivacy. This studypresents acontemporary,
+COPYRIGHT scalable framework that integrates Zero-Knowledge Proofs (ZKPs), blockchain
+©2025Rageshnithin,Vanmathiand
+technology, and decentralized storage (IPFS) to establish a secure, privacy-
+Mangayarkarasi.Thisisanopen-accessarticle
+distributedunderthetermsoftheCreative oriented method for candidate verification. In this proposed system,
+CommonsAttributionLicense(CCBY).Theuse, candidates submit their academic documents, which are digitally signed by
+distributionorreproductioninotherforumsis the issuing universities using cryptographic methods. The signed files are
+permitted,providedtheoriginalauthor(s)and
+thecopyrightowner(s)arecreditedandthatthe preserved on IPFS, guaranteeing their integrity and accessibility. The hash of
+originalpublicationinthisjournaliscited,in each document is then stored on a blockchain, either Ethereum or Polygon,
+accordancewithacceptedacademicpractice.
+offering a public and immutable reference. Zero-Knowledge Proofs enable
+Nouse,distributionorreproductionis
+permittedwhichdoesnotcomplywiththese candidates to validate the legitimacy of their credentials while safeguarding
+terms. sensitive information. Human Resources teams can authenticate these
+documents in real time, validating their integrity against the blockchain hash
+while preserving the candidate’s confidentiality. The evaluation results
+demonstrate that Ethereum offers robust decentralization and trust;
+nevertheless, Polygon proved to be more pragmatic because to its reduced
+gas price and expedited transaction times, making it suitable for high-volume
+recruitment.Thisproposedinitiativeaddressesweaknessesindigitalrecruitment
+byguaranteeingtrust,privacy,andautomatedcredentialverificationprocedure.It
+provides a customized approach for present recruitment requirements,
+particularly for organizations engaged in cross-border hiring, where security,
+scalability and protection ofcandidate information are paramount.
+KEYWORDS
+ZKP, IPFS and blockchain, Polygon, Ethereum, trustless verification, authentic
+corportateinterviews,academiccertificateverification
+FrontiersinBlockchain 01 frontiersin.org
+PAGE 2
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+1 Introduction
+credentialsthemselves.Thisend-to-endpipelinesupportsscalable,
+privacy-respecting, and fraud-resistant candidate verification,
+In today’s fast paced and globally connected job market, ideally suited for cross-border digital recruitment. Eventually,
+organizations increasingly rely on digital tools to streamline this approach not only enhances security and privacy but also
+their hiring processes. As remote work and international buildstrustinthehiringprocessbenefitingemployers,institutions,
+recruitment become more common, verifying the authenticity and candidates alike in an increasingly decentralized and data-
+of a candidate’s qualifications has never been more critical. Yet, conscious world.
+thesystemscurrentlyinplaceoftenfallshortofthetransparency, Toaddressthelimitationsoftraditionalcredentialverification
+efficiency, and security that modern employers and candidates systems, we propose a secure and decentralized framework that
+expect. This raises important questions about how we can build integratesZero-KnowledgeProofs(ZKPs),blockchaintechnology,
+trustwithoutcompromisingprivacy.Theverificationofacademic andtheInterPlanetaryFileSystem(IPFS)fordistributedstorage.
+credentials plays a pivotal role in modern recruitment processes, Inthissystem,academicinstitutionsplayapivotalrolebydigitally
+ensuring the legitimacy of a candidate’s qualifications. However, signing the credentials they issue. Candidates request their
+conventional methods require candidates to submit physical or universities to generate cryptographic signatures for their
+digital copies of degree certificates and mark sheets directly to certificates, ensuring authenticity at the source. These signed
+employers (Chakrabarti and Chauhan, 2018). This approach not documents are then uploaded to IPFS using the Pinata gateway,
+onlyrisksexposureofpersonalandsensitiveinformationbutalso enabling decentralized, tamper-proof, and persistent storage. To
+opensthedoortopotentialmisuse,identitytheft,anddocument maintain a publicly verifiable reference, the document’s
+forgery. Furthermore, such centralized verification systems often cryptographic hash is concurrently stored on a public
+suffer from inefficiencies, including prolonged processing times, blockchain, forming an immutable link between the candidate’s
+human errors, and difficulties in cross-border validations, which proofandtheoriginal,institution-issueddata.Whenapplyingfor
+make them unsustainable in the evolving digital economy (Xue a position, the candidate does not submit their actual certificate.
+etal.,2019).Theseshortcomingsunderscorethepressingneedfor Instead, a Zero-Knowledge Proof is generated from the IPFS-
+a secure, efficient, and privacy-preserving mechanism for stored signed credential. This proof allows Human Resource
+candidate verification. (HR) professionals to verify that the certificate is both authentic
+Recent advancements in cryptography and distributed ledger and unaltered by simply comparing the hash embedded in the
+technologies (DLTs) have emerged as viable solutions to these proof against the one anchored on the blockchain without
+long-standing challenges. One particularly promising accessing or exposing the content of the document. This
+cryptographic tool is the Zero-Knowledge Proof (ZKP), which mechanism drastically reduces privacy risks while increasing the
+allowsapersontoprovetheypossesscertainknowledge(suchasa confidence and speed of the verification process.
+validacademiccertificate)withoutrevealingtheactualdocument
+or any underlying data (Goldwasser et al., 1989; Chaum and
+Pedersen, 1993; Bhasker Reddy and Duvvi, 2024). This is a 1.1 Problem definition
+transformative approach, especially in candidate verification,
+where privacy preservation is paramount. By eliminating the In the contemporary employment market verifying an
+need to share raw credentials, ZKPs drastically reduce the risk applicant’s academic and professional qualifications across
+ofdataleaks,unauthorizedaccess,andidentitytheft.Despitethese borders is still fundamental yet extremely difficult. Credentials
+advantages, ZKPs are not without limitations. While they enable verification options still rely on centralized systems and manual
+privacy-preservingverification,theydonotinherentlyvalidatethe verification of documents that are often laborious, expensive and
+authenticity of the original document from which the proof is subject to fraud, forgery and privacy breaches. All too often
+generated. In other words, a ZKP can confirm that a document applicants must furnish sensitive information like degree
+exists and matches a known structure, but it cannot verify who certificates and or transcripts directly to employers increasing
+issuedthedocumentorwhetheritisgenuine.Thisopensthedoor chances of identity theft and improper use of data. Credentials
+to a critical loophole an attacker could forge a fake academic verification options commonly do not support interoperability
+certificate,generatealegitimatelookingZKPfromit,andstillpass between institutions and recruiters causing inefficiencies in the
+verificationwithoutever exposingthefraud(Zhangetal.,2017). digital hiring process. Therefore, there is an crucial need for a
+To address this vulnerability, it is essential to combine ZKPs secure decentralized and privacy preserving verification model
+withtamper-proofanddecentralizeddataanchoringmechanisms, that allows for verification of the authenticity of documents while
+suchasblockchain.Aviablesolutioninvolvesuniversitiesdigitally protectingcandidate data.
+signing the credentials they issue and recording their
+cryptographic hashes on a public blockchain. This immutable
+record acts as a trust anchor, enabling any verifier to confirm 1.2 Motivation
+thataZKPcorrespondstoadocumentthatwasindeedissuedbya
+trusted institution (Alammary et al., 2019). Integrating these Theimpetusforthecurrentworkismotivatedbytheexisting
+technologies offers a compelling path forward: candidates can limitationsofcredentialauthorizationprocessesandtheincreasing
+generate ZKPs from cryptographically signed credentials stored need for trustless, cross-border digital hiring solutions. New
+inIPFS,whileverifierscanchecktheproofagainsthashrecordson technologies such as blockchain, and more recently, Zero-
+theblockchainwithouteveraccessingtheprivatecontentsofthe Knowledge Proofs (ZKPs), represent an innovative way to
+FrontiersinBlockchain 02 frontiersin.org
+PAGE 3
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+achieve this goal. Blockchain offers data immutability and delays,fraud,andprivacyconcerns.Recentresearchhasexplored
+transparency, while ZKPs allow candidates to verify their the integration of blockchain, decentralized storage, and zero-
+credentials or certification without sharing that information. knowledge proofs to build secure, tamper-proof, and privacy-
+When these technologies are integrated with decentralized preserving verification frameworks. Trusted distributed
+storage, such as IPFS, they can create a verification scheme that educational records bring merits such as secure and tamper-
+isefficient,scalable,andprivacycompliantabaselinenecessityfor proof credentials, universal access across institutions, greater
+modern dataprotection and globalmobility. transparency, broader recognition of achievement, and more
+The aim of this research is to enhance privacy in candidate open participation in knowledge sharing. Yet, there are serious
+verificationthroughtheapplicationofZKPs,whilesimultaneously demerits:privacyrisksinstoringpersonaldataonpublicledgers,
+guaranteeing the authenticity of credentials via university-issued difficulty in valuing ideas or academic work, the danger of
+digital signatures. By employing blockchain as a trustless and commodifying education, possible widening of inequalities,
+tamper-resistant ledger to store document hashes, the system and overreliance on reputation scores at the cost of genuine
+ensures that records remain verifiable and immutable. learning. Blockchain, the foundation of the Bitcoin digital
+Furthermore, the process streamlines hiring for HR professionals payment system, integrates several interrelated technologies: a
+by automating trust, reducing manual effort, and minimizing distributed ledger of digital events, consensus mechanisms to
+human error. To evaluate real-world feasibility, we also compare validate new blocks, automated smart contracts, and the data
+the performance, cost-efficiency, and scalability of leading structureswithineachblock.Buildingonthismodel,authorsin
+blockchain platforms, specifically Ethereum and Polygon as (Sharples and Domingue, 2016) propose a permanent,
+infrastructures for implementing the framework. Ultimately, this distributed record of intellectual contributions and
+researchcontributestothedevelopmentofaprivacy-first,scalable, corresponding reputational rewards, using blockchain to
+andgloballyinteroperablemodelfordigitalhiringinanincreasingly extend and democratize educational reputation beyond
+connected workforce. traditional academia. To explore this vision, experiments were
+conducted using private blockchain for storing educational
+records, informed by our earlier research on reputation
+1.3 Research contributions and novelty of management in educational contexts.
+the proposed work Study presented by (El Koshiry et al., 2023) uses merits of
+blockchain’s potential to create tamper-proof academic
+(cid:129) Thecontributionofthisworkinvolvesanewdomain-specific transcripts and streamline credential verification for students
+combination of zk-SNARK based verification, decentralized and employers, while also acknowledging the challenges of
+storage via IPFS and multi-platform blockchain deployment adoption and regulation. Despite the ensured merits like
+with Ethereum andPolygon. transparency, streamlined credential verfications and improved
+(cid:129) In introducing a trustless verification pipeline that allows onlinelearning,Widespreadadoptionandtheabilitytohandle
+universities to cryptographically sign academic credentials, large-scale implementations remain significant challenges.
+candidates to create zero-knowledge proofs from the IPFS Blockchain, combined with digital signatures via ECDSA,
+links,andHRverifierstheabilitytoverifyatattestation.This offers secure, transparent, and verifiable credential
+system looks past the need for candidates to provide management, empowering learners to share proofs directly
+personally identifiable information and allows verification with employers is demonstrated by (Al Hemairy et al., 2024)
+without access tosensitive data. However, challenges remain in safeguarding privacy, managing
+(cid:129) Thissystemalsoimplementsagas-optimizedsmartcontract cryptographic keys, and ensuring wide institutional adoption.
+design,aMerkleroottoreducetheIPFSstorageofcredentials Addressingtheseissuesiscrucialtorealizingatrusted,tamper-
+andzeroknowledgeproof,whichsolidifyitscontributionsto proof digital credential ecosystem.
+existing Blockchain identity systems and their The study conducted by (Sree and Sree, 2025) emphasizes a
+outstanding systems. decentralized system for granting certificates and verification,
+(cid:129) This framework demonstrates a new reliability for secure, constructed on the Ethereum blockchain and evaluated on the
+scalable, and privacy focused recruitment processes in the Goerli testnet. The concept guarantees tamper-proof and
+global context. transparent credential validation across various sectors including
+education, healthcare and government, hence minimizing
+ExistingliteraturehasdiscussedBlockchainandZKPsinvarious dependence on centralized authorities and mitigating fraud
+settings,rangingfromdigitalidentitymanagementtoe-voting,yet threats. The approach enhances efficiency, scalability, and
+they have not yet been combined to address the issue of a cross- confidence by storing certificate data in smart contracts and
+border verification of candidate credentials where privacy, facilitating automated verification. A user-centric mobile
+authenticity and scalabilitymust co-exist. application improves accessibility, providing a viable route to safe
+and transparent digital credential systems. Still, several drawbacks
+remainsuchaselevatedtransactioncostsandscalabilityconstraints
+2 Literature survey
+onpublicblockchains,thepotentialforprivacyviolationsifsensitive
+information is improperly managed, dependent on user digital
+Credentialverificationinrecruitmenthastraditionallyrelied literacy, infrastructure and regulatory ambiguities that may
+oncentralizedauthoritiesandmanualchecks,whichareproneto limit broaduse.
+FrontiersinBlockchain 03 frontiersin.org
+PAGE 4
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+TheInterPlanetaryFileSystem(IPFS)isadecentralized,peer- blockchain, allowing for third-party validation. To tackle this
+to-peer protocol intended for the storage and sharing of files, issue, the authors in (Chi et al., 2023) present Blockchain
+sometimes utilized in conjunction with blockchain to resolve Designated Verifier Proofs (BDVPs), enabling verifiers to create
+issues related to data permanence and accessibility. Rather than simulated proofs, thereby ensuring that outsiders cannot
+utilizing conventional location-based storage, it adopts content determine whether the proved genuinely possesses the secret.
+addressing, wherein each file is designated by a unique hash, This maintains the confidentiality of the individual, in
+rendering it tamper-resistant and readily accessible. When accordance with regulatory standards. The investigation delves
+combined with blockchain technology, these content hashes are into the risks associated with quantum attacks by introducing a
+documentedon-chain,offeringimmutableandprovablereferences post-quantum BDVP scheme and assesses its efficacy in
+to materialheld insidethe distributednetwork. comparison to current methodologies.
+Thisstudy,presentedby(Rahmanetal.,2023),illustratesthat Theinvestigationconductedbytheauthors(Wanetal.,2023)
+blockchain and IPFS can resolve the ongoing issue of counterfeit tackles the issue of maintaining both authenticity and privacy
+academicdiplomasinSoutheastAsiabyestablishingtamper-proof whenblockchain-basedsmartcontractsnecessitatesensitiveoff-
+and immutable digital credentials. The technology produces a chain data. The authors introduce zk-DASNARK, an advanced
+distinct hash for each certificate, safely kept on blockchain nodes, extensionofzk-SNARKsthatintegratesdataauthentication,and
+allowing businesses to efficiently and economically validate develop zk-AuthFeed, a zero-knowledge data feed scheme that
+applicant information while minimizing storage costs using IPFS. facilitates secure and private inputs for decentralised
+Nonetheless, obstacles persist, including potential security applications. By employing a model that computes off-chain
+vulnerabilities in interim database storage, the necessity for and verifies on-chain, zk-AuthFeed effectively alleviates the
+robust governance and institutional acceptance, privacy concerns workload of validators while ensuring the privacy of users is
+about sensitive student information, inconsistent access to safeguarded.AprototypeevaluatedonamedicalinsuranceDApp
+technological infrastructure, and potential scaling hurdles as shows impressive results, achieving key generation in
+usageincreases. approximately 10 s, proof generation in less than 4 s, and
+Thetransparencyofblockchaintransactionssupportstrustand verification in under 40 ms, highlighting the scheme’s
+accountability,yetitalsoraisesprivacyissues,particularlyinsectors practicality and efficiency. Although zk-AuthFeed
+such as finance, identity management and healthcare, where demonstrates notable efficiency, there are still hurdles to
+sensitive information must be kept confidential. Conventional overcome in scaling the protocol for more intricate
+blockchains disclose all transaction details to attain consensus applications and addressing the challenges associated with
+and avert double-spending, resulting in a conflict between trusted setup and its integration into current blockchain
+transparency and privacy. Zero-knowledge proofs (ZKPs) provide ecosystems.
+a mechanism for verifying transactions and smart contracts while To reduce the computation cost incurred in ZKP installation,
+concealing the underlying information. In addition to enhancing authors in (Seo et al., 2025) presents a blockchain-based
+privacy, zero-knowledge proofs (ZKPs) augment scalability, as E-participation framework that enhances transparency and
+methodologies such as zk-SNARKs and zk-STARKs diminish security while addressing key challenges in ZKP-based systems. It
+proof size and verification expenses, thereby rendering introduces attribute keys for efficient and privacy-preserving
+blockchain systemsmore effective andviable. participant sampling and applies Shapley Values to design a fair
+Authors in (Zhang et al., 2017) propose zkLedger, a differential reward system that incentivizes sincerity. A prototype
+blockchain-based solution that allows banks to preserve privacy with real participants validates its practicality and effectiveness.
+in digital asset transactions while facilitating rapid and reliable Unique challenges include scalability of Shapley Value
+auditing. It utilizes Schnorr-type noninteractive zero-knowledge computations, balancing privacy with accountability, and
+proofs, eliminating the necessity for trusted setup as required by ensuring adoption inlarge-scale, real-world governancesystems.
+zk-SNARKs and depending just on conventional cryptographic A blockchain-based Privacy-Preserving Identity Management
+assumptions. The columnar ledger architecture assures (PPIdM) system that hides users’ real identities from all entities,
+completeness by eliminating concealed transactions and enables including the identity provider, while still enabling identity
+auditors to verify balances with cryptographic assurances of traceability for malicious behavior is demonstrated in (Luong and
+accuracy, delivering replies on ledgers containing up to Park,2023).Thepresentedstudyuniquelycombineszk-SNARKsfor
+100,000 transactions in less than 10 milliseconds. anonymous authentication, Shamir’s Secret Sharing for identity
+Notwithstanding these advantages, zkLedger encounters recovery, and commitment schemes for selective attribute
+difficulties with scalability with extensive real-world datasets, disclosure. The system ensures full anonymity in user activities
+connection with current financial systems, and regulatory and service history, while maintaining accountability through
+acceptance. Moreover, its dependence on exact cryptographic blockchain consensus. Performance evaluation shows the scheme
+execution and specialized technical knowledge may constrain its is efficient in both on-chain and off-chain settings. However,
+practical application. drawbacks include the computational overhead of zk-SNARKs,
+Zero-Knowledge Proofs (ZKPs) enable a prover to show potential scalability issues, reliance on complex cryptographic
+awareness of a secret while keeping it confidential. Designated primitives, and challenges in practical deployment across
+Verifier Proofs (DVPs) enhance this concept by limiting diverse platforms.
+verification to authorized entities however, they become An experimental study explores a privacy-preserving multi-
+ineffective if proof-related information is exposed on the factor authentication (MFA) system that combines blockchain
+FrontiersinBlockchain 04 frontiersin.org
+PAGE 5
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+technologyandzero-knowledgeproofs(ZKPs)toenhancesecurity thereby improving privacy. The solution adheres completely to
+within a zero-trust framework, as detailed in (Diaz Rivera et al., eIDAS,GDPR,andSSIdesignprinciples,guaranteeingalignment
+2024). The system implements a Distributed Authentication withregulatorystandards.AnovelZKPprotocolisintroducedto
+Mechanism (DAM), substituting centralized servers with a enhanceprovabilityandsecurelyintegratemultipleSSIswithina
+decentralized network of authenticators to minimize single points single framework.
+offailure. Blockchain-enabledzero-knowledgeproofsfacilitatethe The application of ZKP in the Internet of Vehicles is
+private verification of one-time passwords, guaranteeing both examined in (Xi et al., 2022). A highly effective anonymous
+confidentiality and authenticity. During the concluding MFA authentication method for the Internet of Vehicles (IoV)
+phase, non-transferable NFTs serve as authentication tokens, utilizing Zero-Knowledge Proofs (ZKP) and Elliptic Curve
+flexible enough to align with different business logics. Cryptography (ECC). This approach guarantees robust
+Experimental results showcase robust security and reliability, anonymity, authenticity, and unlinkability, while also
+while forthcoming efforts will investigate the integration of facilitating traceability via a trusted authority with the use of
+intelligent system and open-source zero-trust platforms such verification keys. A rapid reconnection mechanism is
+as OpenZiti. implemented to minimize computational overhead during
+Thedesignof deterministic smartcontracts improvessystem frequent access. The security analysis validates the system’s
+operations. This study outlined in (Li et al., 2025) introduces a resilience to replay attacks and its provision for forward
+blockchain-basedframeworkdesignedforthesecureandefficient security. The experimental findings demonstrate enhanced
+sharing of medical data assets (MDAs), featuring three primary performance in comparison to traditional IoV
+innovations. The proposal outlines a structured architecture that authentication protocols.
+distinctly separates tasks aimed at preserving privacy, while also An experiment presented in (Li et al., 2023) introduces the
+facilitating incentives and enabling parallel execution. A first aggregated Zero-Knowledge Proof (ZKP) and blockchain-
+supervisory mechanism has been established by integrating basedsystemforprivacy-preservingidentityverificationintruck
+zero-knowledge proofs with group signatures within smart platooning. It ensures secure and efficient platoon formation
+contracts, thereby ensuring privacy in decentralized settings. without exposing sensitive vehicular or business data. The
+Furthermore, a model for incentives has been developed to blockchain serves as a verifier, guarantees data immutability,
+equitably compensate participants and promote the sharing of andenforcesprogrammableaccesscontroloverplatoonrecords.
+data.Experimentalresultsshowrobustprivacyprotectionwitha ExperimentsonHyperledgershowlowlatency,highthroughput,
+mere 2.2% decrease in throughput, while the parallelized ZKP andconstant500msverificationtimeregardlessofproofvolume.
+execution underscores the framework’s scalability for extensive The redesigned platooning process achieves fast and secure
+applications. formation, proving feasibility for real-world deployment. An
+The analysis of the integration of machine learning with anonymous authentication scheme for IoV (Jiang and Guo,
+ZKP protocols was carried out in (Tran et al., 2022). An 2025) using a trustworthy roadside unit group (TRUG)-PBFT
+advanced AI-based biometric authentication framework that consensus and lattice-based ZKP. The improved TRUG-PBFT
+combinesmachinelearningwithzero-knowledgeproofs(ZKPs) optimizes node grouping and main node selection with VRFs,
+to improve privacy measures. Biometric data is transformed boostingconsensusefficiency.Vehicledataissecurelymanaged
+into binary strings, which are then categorized using Support across main and secondary chains to enhance privacy.
+VectorMachines(SVM)andMulti-LayerPerceptron(MLP)for Experiments show a 33% efficiency gain and 7.08 ms
+thepurposesoffingerprintandirisrecognition.Anewstrategy authentication cost, outperforming existing methods. AnoPay
+for Composite Features Retrieval is introduced to enhance an anonymous parking payment scheme that ensures user
+classifier accuracy, thereby increasing the discriminative anonymity with constant overhead using updatable attribute-
+power of binary strings. The verified outputs undergo basedanonymouscredentialsandefficientZKPisdemonstrated
+hashing and are utilized within a zero-knowledge proof in (Yang et al., 2024). A secure fee aggregation protocol with
+protocol, guaranteeing a privacy-preserving method of homomorphic encryption hides individual payments while
+verification that does not reveal biometric information. protecting parking lot revenue privacy. The scheme achieves
+Assessments conducted on various fingerprint and iris both unlinkability and accountability, enabling tracing of
+datasets reveal encouraging accuracy levels, with upcoming malicious users when required. Security proofs and
+efforts aimed at enhancing security measures against model experiments confirm its efficiency and practicality over
+inversion, bitstring leakage, and investigating more data- existing methods.
+efficient machine learning models. A novel selective disclosure approach combining BLS
+A framework for Self-Sovereign Identity (SSI) utilizing two signatures, Merkle Trees, and Bulletproofs (Ramić et al., 2024)
+Zero-Knowledge Proof (ZKP) protocols grounded in the toenableprivacy-preservingdigitalcredentialsisdemonstratedin
+hardness of discrete logarithms is presented in (Dieye et al., (Ramić et al., 2024). It supports selective claim disclosure while
+2023).Usingthepropertiesofgroupautomorphisms,thesystem meeting defined privacy spectrum requirements and aligning
+effectivelyconnectsvariousidentities,identifiers,andattributes digital credentials with paper-based use cases. Security, threat,
+while avoiding the reuse of the same secret key, thereby performance, and limitation analyses were conducted, with a
+addressing a significant limitation of the Schnorr protocol. proof-of-concept implementation showing practical efficiency
+This method guarantees limited sharing with a reliable third through measured execution times. The experimental study
+party and complete confidentiality from service providers, presented in (Bhargav-Spantzel et al., 2010), tackles identity
+FrontiersinBlockchain 05 frontiersin.org
+PAGE 6
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+theft prevention by introducing a privacy-preserving multifactor highlighting the need for optimized, practical implementations
+verificationmethod.Theschemeleveragesaggregatesignatureson across domains.
+commitments and aggregate zero-knowledge proof of knowledge
+(ZKPK)protocols,resultinginshortsignaturesandhighlyefficient
+proofs. Security is proven under the co-gap Diffie-Hellman 3 Proposed methods
+assumption with bilinear maps. Compared to existing ZKPK
+techniques, the approach offers better performance, flexibility, Thepresentedstudyproposesasecureandprivacy-preserving
+and lower storage requirements for proving knowledge of system for verifying candidate credentials in the corporate hiring
+multiple secrets. A smart manufacturing security framework process by integrating blockchain, zero-knowledge proofs (ZKPs),
+that integrates anomaly detection with Zero-Knowledge Proofs and decentralized file storage. The implementation technique
+(ZKPs) is presented (Salam et al., 2024). comprised three primary components: credential preparation and
+Advanced preprocessing and deep learning methods signature, storage and anchoring, and zero-knowledge proof
+achieved high anomaly detection rates (95% for temperature, generation and verification. In the initial phase, prospective
+90%forpressure)withfewerfalsepositives.Detectedanomalies academic documents were submitted to a secure portal, wherein
+are verified using zk-SNARKs, ensuring confidentiality and the granting university served as the certifying authority and
+robust validation with a 98% success rate. The approach digitally endorsed each credential utilising the Elliptic Curve
+outperforms traditional methods and sets a benchmark for Digital Signature Algorithm (ECDSA). This digital signature
+secure, privacy-preserving industrial operations. Verifiable guaranteed validity and thwarted forgery. The security of the
+Anonymous Identity Management (VAIM) for the Human proposed system relies on the credibility of universities and
+IoT, addressing privacy issues in blockchain-based IDM is academic institutionsacting as certifying authority.
+presented in (Ra et al., 2021). The scheme enhances the claim To enhance this sense of trust, the presented study employs a
+identity model using ZKP for unlinkability, integrates a Blind complete key management strategy that encompasses the signing,
+Ordered Multi-Signature (BOMS) protocol for efficient rotation, and revocation of cryptographic keys. Credentials from
+anonymous verification, and applies practical ZKP algorithms each institution are digitally signed via the Elliptic Curve Digital
+likeCL-Signatureandzk-SNARKs.Performanceevaluationand Signature Algorithm (ECDSA), which provides robust yet concise
+security analysis confirm efficient privacy protection and cryptographic assertions. To mitigate risks associated with
+broader applicability compared to prior models. Study prolonged key exposure, signature keys are issued with restricted
+presented in (Huang and Lin, 2009) presents two unbounded validity and arefrequently changed.
+non-malleable NIZK protocols to counter man-in-the-middle Revised public keys are disseminated using an on-chain
+attacks in asynchronous networks. The first transforms a 5- decentralised registry, guaranteeing transparent accessibility for
+round concurrent non-malleable ZK argument in the CRS verifiers while maintaining backward compatibility with
+model into a non-malleable NIZK argument with optimal previously issued credentials. In events of compromise,
+round efficiency. The second simplifies an earlier institutions can promptly revoke keys by marking them in the
+CRYPTO’01 scheme using hidden unduplicatable set register, with revocation events permanently documented on-
+selection, resulting in a shorter CRS and more efficient proof chain forverification byrecruiters and HRworkers.
+statements. Theregistryestablishesagovernanceframeworkthatpermitsonly
+Recentstudies(Table1)demonstratethatblockchaincombined recogniseduniversitiesandauthorisedinstitutionstoregisterkeysviaa
+with Zero-Knowledge Proofs (ZKPs) enables secure, privacy- consortium-led approval procedure. This inhibits unauthorised
+preserving, and decentralized frameworks for credential individuals from inserting harmful keys and guarantees
+verification, identity management, and authentication. transparencyincredentialvalidation.Inthefuture,thissystemmay
+Decentralized storage systems like IPFS and selective disclosure develop into a DAO-based governance model, wherein academic
+mechanisms allow tamper-proof credentials while protecting consortia and regulators collaboratively manage onboarding, key
+sensitive user data. Self-Sovereign Identity (SSI), Privacy- rotation, and revocation regulations. The presented decentralised
+Preserving Identity Management (PPIdM), and Blockchain strategy enhances resilience to institutional compromise and
+Designated Verifier Proofs (BDVP) leverage ZKPs and fortifiesthetrustmodelwithintherecruitingecosystem.
+cryptographic protocols to ensure anonymity, traceability, and The signed credentials were subsequently stored in the
+regulatory compliance. In authentication systems, blockchain- InterPlanetary File System (IPFS) via the Pinata gateway, with
+integrated multi-factor authentication and distributed each document producing a distinct content-addressed hash,
+mechanisms reduce reliance on centralized servers while facilitating tamper-proof and verifiable storage. To enhance
+preserving privacy and proof authenticity. Applications in the confidence, thedocument hash wasanchored on-chainby storing
+Internet of Vehicles (IoV), truck platooning, and anonymous itinasmartcontractdeployedontheEthereumSepoliaandPolygon
+payment systems use ZKPs and consensus improvements to Amoytestnets.Toguaranteetheenduringaccessibilityofcredential
+achieve secure, efficient, and private operations. Integration with dataonIPFS,weemployedpinningserviceslikePinatagatewayin
+machine learning in biometric authentication and smart conjunction with redundant replication across several nodes. This
+manufacturing ensures accurate verification and anomaly method protects against data loss and guarantees uninterrupted
+detection with minimal data exposure. Despite these advances, access.Dataintegrityispreservedbyanchoringboththedocument
+challenges remain in computational overhead, privacy risks, hash and Merkle root on-chain, enabling verifiers to identify any
+scalability, regulatory uncertainties, and institutional adoption, alterations. Collectively, these methods ensure continuous access
+FrontiersinBlockchain 06 frontiersin.org
+PAGE 7
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+while assuring verifiable validity. While ZKPs protect the Input:AcademicCredentials(degree,marksheets)
+confidentiality of credential data, information like transaction Output:VerifiedStatus(True/False)
+timestamps or IPFS access patterns may potentially reveal Start
+potential side-channel vulnerabilities. To resolve this, our Candidate → RegisterOn(VerifyXpertPortal) Candidate
+architecture integrates methods like as batching and randomising →SelectJob(JobListing)
+proof submissions, utilising gateway proxies for IPFS queries, and Candidate→UploadDocuments(AcademicCredentials)
+implementing encrypted off-chain channels for the sharing of Candidate→RequestVerification(UniversityAdmin)
+sensitive metadata. Looking ahead, the system can be extended If UniversityAdmin.VerifyDocuments (Academic
+with privacy-focused Layer-2 solutions such as zk-rollups, which Credentials)==TRUEThen
+would help obscure transactional patterns while preserving SignedDocs ← UniversityAdmin.Sign (Academic
+efficiency. Ultimately,during theverificationstep, ZoKrates, azk- Credentials)
+SNARK toolkit, was utilised to produce zero-knowledge proofs of IPFS_Link←UploadToIPFS(SignedDocs)
+credential authenticity while safeguarding the underlying data. Candidate.Receive(IPFS_Link)
+Candidates produced lightweight proofs from their credentials Else
+saved on IPFS and presented them to HR officials, who verified ReturnVerifiedStatus←False
+the proofs on-chain by assessing their validity and the associated EndIf
+storeddocumenthash.Inthisstudy,MerkleTreesareessentialfor ZKP_Proof←GenerateZKP(IPFS_Link,MerkleRoot)
+the efficient organisation and verification of candidate materials. DocumentHash←Hash(SignedDocs)
+Universities digitally sign and upload academic records to IPFS, StoreOnBlockchain(DocumentHash)
+separately hashing each document and combining these hashes IfHR.Verify(ZKP_Proof)==TRUEAnd
+through Merkle Tree logic to generate a singular Merkle Root. HR.ValidateHashOnBlockchain
+This root signifies the integrity of the complete dataset and is (MerkleRoot)==TRUEThen
+recorded on the blockchain as a secure, tamper-proof reference. VerifiedStatus←True
+Should a candidate endeavour to submit modified or counterfeit TriggerInterview(Candidate)
+credentials, theMerkle Root willfail to align,promptlyindicating Else
+thediscrepancy. VerifiedStatus←False
+Inthisresearch,MerkleTreesplayacrucialroleinorganizing EndIf
+and verifying candidate documents efficiently. When universities Candidate.Notify(VerifiedStatus)
+digitallysignanduploadacademicrecordstoIPFS,eachdocument End
+ishashedindividually,andthesehashesarecombinedusingMerkle
+TreelogictoproduceasingleMerkleRoot.Thisrootrepresentsthe Algorithm1.CredentialVerification.
+integrityoftheentiredatasetandisstoredontheblockchainasa
+secure,tamper-evidentreference.Ifacandidateattemptstosubmit
+3.1 Merkle Tree Generation
+altered or fraudulent credentials, the Merkle Root will not match,
+immediately flagging the inconsistency. The use of Merkle Trees
+ensures that even with large sets of documents, only a minimal function verifyJobApplication (documentHash,
+amountofdataisneededforverification,keepingZKPslightweight proofPath,merkleRoot):
+andfasttoprocess.Moreover,HRpersonneldonotneedaccessto currentHash=documentHash
+thecompletedataset;instead,theycanvalidateaspecificcredential forsiblingHashinproofPath:
+usingonlyaproofpath.Thisapproachenhancesbothprivacyand currentHash=Hash(currentHash+siblingHash)
+performance whilestrengthening the system’strust model. ifcurrentHash==merkleRoot:
+Theoverallsystemarchitecture,illustratedinFigure1,ensuresend- returnTrue//Documentisvalid
+to-end security and privacy. The process begins when a candidate else:
+requests document verification from their university administration. returnFalse//DocumentnotpartofMerkleTree
+Oncevalidatedanddigitallysigned,theverifieddocumentisuploaded
+toIPFS,anditshash(alongwiththeMerkleRoot)isrecordedonthe
+blockchain as an immutable reference point. Parallelly, candidates
+access the Verify Xpert Portal, a recruitment interface where job 3.2 Smart contract gas saving techniques
+listings are available. When applying for a job, the system checks
+whether a valid ZKP already exists; if not, a new proof is generated Concerns about gas-saving strategies in smart contract design are
+fromtheIPFShashandMerkleRootofthedigitallysignedcredentials well-founded, as blockchain systems must strike a careful balance
+and stored securely for future use. During verification, the system between security, efficiency, and cost-effectiveness. In our
+comparesthecandidate’sZKPwiththecorrespondingblockchainhash implementation, we adopted several gas-optimization techniques to
+and Merkle Root. A successful match confirms the authenticity and minimize operational costs while ensuring system reliability. First
+integrity of the credentials, after which the hiring workflow Keccak256 hashing was employed for storage optimization, where
+automatically proceeds. This approach ensures candidate privacy, only the document hash and Merkle root were stored on-chain
+eliminates manual verification overhead, and removes dependency instead of the complete credential databases. This approach
+onintermediaries,enablingscalable,global,andsecurehiringpractices. significantly reduced costs, since storing fixed-length hashes is far less
+FrontiersinBlockchain 07 frontiersin.org
+PAGE 8
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+TABLE1Summaryofrecentresearchinblockchainandzero-knowledgeproofapplicationsforidentityverification.
+RefNo Techniques usedand observations Limitations
+SharplesandDomingue Introducedtheideaofalifelonglearningpassport,blockchaintorecord Lackedpracticalevaluationoninteroperabilitybetweeninstitutionsand
+(2016) academicachievementsinatransparentandverifiableway privacyprotectionmechanismsforusers
+Zhangetal.(2017) DevelopedzkLedger,aprivacy-preservingauditingtoolthat Thesystemwasoptimizedforfinancialauditing,Proofgenerationand
+integratesZKP verificationremaincomputationallyexpensive
+Chietal.(2023) ProposedBDVPprotocolforuntransferable,verifiableZKproofs, Protocolremainstheoretical,lacksrealdeploymentandtestingdata
+quantum-resistantvialatticecryptography
+Wanetal.(2023) Providesauthenticated,privacy-preservingoff-chaindatafeeds;reduces Proofgenerationisheavy;Ethereumgascostsandzk-SNARKsetup
+smartcontractworkload complexityremain
+Seoetal.(2025) Fairandefficientparticipantsampling,Shapley-value-basedreward Polygonhashighergascost,Polkadotscalespoorlywithlargeusers
+ensuressincerity,testedprototype
+LuongandPark(2023) Supportsanonymity,selectivedisclosure,andtraceability Highzk-SNARKcomputationcost,validatorcollusionispossible
+DiazRiveraetal.(2024) DAM-baseddecentralizedMFA;usesZKPandnon-transferabletokens, Centralizedmobileappintroducesweaklink,Ethereumgasfeesand
+privacypreserving exposureriskspresent
+Lietal.(2025) Promotessecureandincentive-drivenmedicaldataexchangeusing Scalabilitydetailslacking;actualblockchainplatformunspecified
+blockchainandsmartcontracts
+Tranetal.(2022) CombinesML(SVM,MLP)withZKPforsecurebiometric Performancedependentonclassifierquality,biometricvariabilitymay
+authentication;lightweightandrevocable impactaccuracy
+Dieyeetal.(2023) ZKP-basedSSIwithminimaldisclosure;preventskeyreuseandcomplies Complexmathematicalconstructshinderimplementability,proof-of-
+withGDPRandeIDAS. conceptonly
+Xietal.(2022) Providesanonymity,mutualauthentication,traceability,forward HighcomputationalcostforIoVenvironments;ECCmaybeheavyfor
+security,andreplayattackresistance constraineddevices
+Lietal.(2023) FastverificationwithaggregatedZKPs;privacypreservingidentitycheck Focusesontruckplatooningonly;Hyperledgerlimitspublic
+forplatoonentry,supportspolicy-basedaccess deployment
+JiangandGuo(2025) FasterconsensusversesPBFT,low-latencyanonymousauthentication, Customchainnotvalidatedoutsidetestbed;scalabilitynotassessed
+useslattice-basedZKP. beyondsimulatedloads
+Yangetal.(2024) Enablesanonymous,verifiablevotingusingringsignaturesandsecret CSPrelianceintroducespartialcentralization,noplatform-levelgascost
+sharing,post-quantumresistant analysis
+Ramićetal.(2024) CombinesBLSsigs,MerkleTrees,andBulletproofsforselective Focusedondisclosure,notbroaderidentitylifecycle;lacksreal
+disclosure,supportsmulti-issuerclaimsandrangeproofs deploymentbenchmarks
+Bhargav-Spantzeletal. AggregatedZKPKformulti-issueridentityverification,shortsignatures, Designedbeforetheriseofblockchain;lackssupportforsmartcontracts
+(2010) efficientproofformultiplesecrets ordecentralizedidentitystandardslikeDIDorverifiablecredentials
+Salametal.(2024) 95%+anomalydetectionaccuracy,robustprivacyviaZKPintegration, Modelnottestedunderadversarialretraining,assumesfulldevicetrust
+reducesfalsepositives
+Raetal.(2021) AnonymousIDmanagementwithverifiableaccesscontroland ComplexintegrationofZKPvariants,scalabilityandcomputation
+unlinkability,human-centricIoTmodel overheadnotdeeplyevaluated
+HuangandLin(2009) TheoreticallystrongZKPmodelwithoutinteraction.Resistantto Primarilytheoretical;lacksreal-worldintegration.Proofsizemay
+malleabilityattacks hinderscalability
+expensive than persisting raw data. In addition, auxiliary verification verifications and significantly reduced petrol expenses in larger
+detailswererecordedthroughblockchaineventsratherthanpermanent volume of recruitment situations. These solutions collectively
+storage,leveragingEthereumandPolygon’stransactionlogstopreserve enhancedthesystem’scosteffectivenessandscalability,whileensuring
+verifiabilitywhileavoidingcostlystatechanges.Additionaloptimizations robust,privacy-preservingverificationwithzk-SNARKs.
+were implemented via structure packing and data type improvement,
+withidentifiersstoredincompactformatslikeunit32orbytes32.This
+4 Results and discussion
+allowedseveralvariablestoutilizeasinglestorageslot,hencereducinggas
+consumption each transaction. The Merkle tree root anchoring is
+incorporated to supplant entire dataset storage or redundant 4.1 Experimental setup
+verification,guaranteeingthatsimplylimitedon-chaincomputingwas
+usedforproofvalidation.Themethodwasultimatelybuilttofacilitate The experimental evaluation used a Dell Inspiron 15 laptop
+proof reusability, enabling certified zk-SNARKs to be stored and equipped with an Intel Core i5 (10th Gen) processor and 8 GB
+referenced in future transactions. This removed unnecessary RAM, running on Windows 11, reflecting the typical computing
+FrontiersinBlockchain 08 frontiersin.org
+PAGE 9
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+FIGURE1
+Proposedmethodarchitecture.
+environmentavailabletojobseekers.Thesoftwarestackcomprised WhereT istimetoverifythezero-knowledgeproofandT is
+ZKP hash
+ZoKrates v0.8.1 for zk-SNARK proof generation and verification, thetimeto validatethe document hashon-chain.
+Solidity v0.8.20 for smart contract creation, and the Truffle
+framework for contract compilation, migration, and testing. 4.1.2 Proof size (Sproof)
+Ganache and MetaMask were utilised for local blockchain testing ThesizeoftheZKPgeneratedfromthecandidate’sdocument.
+beforedeployment,whilethePinataAPIenabledsafeuploadsand ThetoolslikeZoKrates,theproofsizeremainslightweight,itisjusta
+retrievals of files on IPFS. Two platforms were chosen for few kilobytes,making it easy totransmit and store (Equation 2).
+blockchain deployment and validation: the Ethereum Sepolia
+Testnet, which simulates the Ethereum mainnet environment, S proof ≈kKBwherek∈[2,20] (2)
+and the Polygon Amoy Testnet, which simulates the Polygon
+mainnet environment. This dual-chain configuration facilitated a
+4.1.3 Scalability (S)
+comparativeassessmentofperformance,cost,andscalabilitywithin
+bothecosystems.Theviabilityandefficacyoftheproposedprivacy- Assesseshowwellthesystemperformsasthenumberofusers
+preserving recruiting verification system by implementing and grows.ThebelowequationSisthescalability,N users arethenumber
+ofsimultaneoususersandT isthetotalprocessingtimeunder
+testing essential components, including smart contract system
+load (Equation 3).
+deployment, Zero-Knowledge Proof (ZKP) generation, and on-
+chain verification on Polygon and Ethereum. The study we S(cid:1)N users/T
+system
+(3)
+conducted concentrated on essential operational measures,
+encompassing deployment cost, verification duration, system The Table 2 presents a comparative insight into contract
+latency, transaction costs, proof size, scalability, and privacy deployment costs and ZKP verification performance across
+preservation. These benchmarks are crucial for evaluating the both blockchain networks Polygon and Ethereum for
+practical feasibility of incorporating blockchain and ZKP deploying smart contracts. While both networks consumed
+technologies into corporate hiring processes. identical gas for deployment (2,203,993 gas units), Polygon
+proved significantly more cost-effective due to its lower gas
+4.1.1 Verification time (T ) price and faster block time. Specifically, the deployment cost
+verify onPolygonwasonly₹2,matchingEthereum’scostinrupees,but
+Thetimetakenbytheverifiertoconfirmtheauthenticityofthe
+offering superior transaction speed with a 2-s block time
+proof (Equation 1).
+compared to 12 s on Ethereum. Furthermore, Polygon’s high
+TPS capability (7,000–65,000) and lower network congestion
+T verify (cid:1)T ZKP +T hash (1) enable better scalability and throughput, especially during
+FrontiersinBlockchain 09 frontiersin.org
+PAGE 10
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+TABLE2ZKPVerificationPerformanceacrosstheplatforms.
+Metrics Ethereum Polygon
+GasUsed 2,203,993 2,203,993
+GasPrice 0.005426574Gwei 45.000000015Gwei
+TotalDeploymentCost 0.000011960131109982ETH(~₹2) 0.099179685033059895POL~Rs.2
+BlockTime ~12s ~2s
+BlockGasLimit ~30,000,000Gas ~30,000,000Gas
+BlockUtilization ~2,203,993Gas(~7%ofablock) ~2,203,993Gas(~7%ofablock)
+TransactionCost 0.000011960131109982ETH~Rs.2 0.099179685POL~Rs.2
+TransactionPerSecond 30TPS 7,000(Idle)to65,000(Stress)+TPS
+TransactionSpeed 12sperblock 2sperblock
+NetworkCongestion HigherCongestion LowerCongestion
+FIGURE2
+Comparisonofvariousnetworkmetrics.
+TABLE3ZKPVerificationPerformanceontransactional(Operational)characteristics.
+Metrics Ethereum Polygon
+GasUsed 510,209 544,409
+GasPrice 35.708858888Gwei 37.500000015Gwei
+GasLimit 516,848 551,319
+TransactionFee 0.018218981184387592ETH(~₹2,500) 0.020415337508166135POL(~₹1)
+BurntFees 0.017453667684387592ETH 0.000000000008166135POL
+BlockTime ~12s ~2s
+TransactionSpeed 12sperblock 2sperblock
+peak hiring seasons or bulk verifications. Ethereum, although more suitable choice for implementing high-throughput, low-
+equally reliable in terms of gas usage, suffers from slower latency verification systems.
+processing and higher congestion, limiting its suitability for Blockchain’s transactional characteristics such as immutability,
+real-time verification systems in corporate environments. Our transparency, and decentralization are central to building trust in
+results demonstrate that Polygon significantly outperforms digital systems. Every transaction recorded on the blockchain is
+Ethereum in terms of cost, speed, and scalability, making it a time-stamped, tamper-proof, and verifiable by anyone, which
+FrontiersinBlockchain 10 frontiersin.org
+PAGE 11
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+TABLE4Comparativeanalysisandthematicevaluationoftheproposedmethod.
+Feature Chietal.(2023) Wanetal.(2023) Seoetal.(2025) Luongand Park Proposed
+(2023) method
+Identityverification
+ZKP
+Blockchainintegration
+IPFS
+Credentialverification
+Targetedtoward
+recruitment
+Scalabilityandefficiency
+Costefficient
+Lowgasfee
+,Yes ,No; ,NA.
+eliminatestheriskoffalsifyingrecords.Inthisresearchthesebehaviours many differing in their scope and practical emphasis. References
+ensuresthatonceacandidate’sacademicdocumenthashisstoredon- (Rahman et al., 2023) and (Zhang et al., 2017) illustrate robust
+chain,itcannotbealteredordeleted,providingareliableaudittrailfor identity frameworks make use of blockchain and zero-knowledge
+recruiters.Figure2showsthevariousnetworkmetricscomparisonof proofs; however, they fail to consider recruitment workflows or the
+EthereumandPolygon.Polygonexhibitsremarkablygreaterefficiency integrationofdecentralizedstoragesolutionssuchasIPFS.Introduces
+withlessblocktimeandhightransactionthroughput.WhileEthereum authenticatedZKPs,yetitfails to addressdocumentverification and
+indicatesalessergascostperunit,bothnetworksdemonstrateasimilar doesnotprioritizecostoptimization.Amongthem(Chietal.,2023),
+overall deployment cost approximately (₹2). The results comparison demonstrates a degree of alignment with recruitment and provides
+illustrates Polygon’s lesser congestion and faster transaction scalable,cost-effectiveZKPidentitymanagement;however,itstillfails
+confirmation resulting in superior scalability for high-volume toaddressdecentralizeddocumentstorage.Incontrast,ourproposed
+applications. method unifies all essential features such as candidate identity
+Table3comparesthetransactionalcharacteristicsofZKP-basedjob verification, credential authenticity, scalability, privacy, and cost-
+applicationsandverificationonPolygon(AmoyTestnet)andEthereum efficiency. Crucially, it includes IPFS for tamper-proof document
+(SepoliaTestnet).ThetransactionfeeonPolygonwasminimal(~₹1) access and leverages low-fee networks like Polygon Amoy, ensuring
+comparedtoasignificantlyhighercostonEthereum(~₹2,500),even high performance with minimal overhead. This combination of
+though gas usage was relatively similar. The burnt fees were also completeness and practicality positions our solution as a robust
+negligible on Polygon, demonstrating its cost-efficiency. With a advancementpersonalizedtosecure,real-worldrecruitmentsystems.
+consistent block time of around 2 s, Polygon enables near-instant Inordertotestthepracticalityoftheexperimentinareal-world
+verification, which is critical for streamlining recruitment pipelines. setting, proofs were made for 20 candidate credential files of
+Ethereum,ontheotherhand,notonlyincurshighertransactionfees different sizes, ranging from 100 kilobytes to 2 megabytes, and
+butalsoexperiencesdelaysduetoa12-sblocktimeandgreatergasprice the average creation times wererecorded. Inorder to confirm the
+volatility. These results reinforce the advantage of using Polygon for on-chain performance, smart contracts were installed on both the
+real-time,scalable,andlow-costZero-KnowledgeProofverificationin Ethereum Sepolia and Polygon Amoy testnets. On each network,
+decentralized hiring systems. The transactional assures facilitate a verificationdelayandgasusagewererecordedacross50verification
+scalable, efficient and trustless verification process, enabling the runs.FollowingTable5that,ananalysisofexpenseswascarriedout
+proof of authenticity without compromising private data precisely by monitoring the current market prices for gas Sepolia 20 to
+whatcontemporaryrecruitmentsystemsdemand. 25 gwei, Amoy 2 to 5 gwei. The associated costs of verification
+An overall evaluation of the proposed method is presented in weredeterminedintermsofUSDequivalents.Additionally,thesize
+Table 4, alongside various contemporary literature discussed. The oftheproofswasmeasured.Zk-SNARKproofsregularlycutdown
+analysis indicates that the proposed solution for secure candidate withintherangeof6–8KB,whichfurthersupportsthefactthatthey
+verification in corporate recruitment offers a highly appropriate and are lightweight and therefore ideal for transmission and storage.
+domain-specific method for implementing privacy-preserving Lastly,inordertoassessscalability,astresstestwasconducted.This
+technologies. The reviewed papers examine essential elements such involved the simulation of a mass recruiting scenario with
+as Zero-Knowledge Proofs (ZKP) and blockchain integration, with 100 candidates at the same time. The findings revealed that
+FrontiersinBlockchain 11 frontiersin.org
+PAGE 12
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+TABLE5Experimentalresultswithdifferentfilesize.
+File size PGT(Laptop) Gas usedETH Gasused POL OCVT OCVT Proofsize VCETH VC
+ETH POL POL
+2MB 3.1s 255k 255k 360ms 250ms 7.2KB 0.015$ 0.0015$
+1MB 2.8s 250k 220k 340ms 240ms 6.8KB 0.014$ 0.0014$
+500KB 2.4s 245k 215k 320ms 230ms 6.5KB 0.013$ 0.0013$
+100KB 3.1s 240k 210k 310ms 220ms 6.2KB 0.012$ 0.0012$
+PGT,ProofGenerationTime;OCVT,OnchainVerificationTime;Vc,VerificationCost.
+TABLE6Mythrilresults. taint analysis and control flow inspection to identify prevalent
+vulnerabilities that may jeopardise contract integrity. The
+Vulnerability type Result
+investigation results shown in Table 6, it clearly shows the absence
+IntegerOverflow False of reentrancy vulnerabilities, integer overflow, integer underflow,
+IntegerUnderflow False timestampdependency,transactionorderingdependencyandDenial
+of Service (DoS). Moreover, unregulated external calls a prevalent
+DenialofService False source of vulnerabilities in smart contracts were not identified, as
+Reentrancy False our system architecture intentionally circumvents Ether forwarding
+andreducesdependenceonanswersfromuntrustedcontracts.Mythril
+TimestampDependency False
+hascertifiedthataccesscontrolmethodswereeffectivelyimplemented,
+TransactionOrderingDependency False guaranteeingthatcredentialanchoringandverificationfunctionscould
+solely be executed by authorized entities, including universities,
+candidates,andHRverifiers.Collectively,thesefindingsindicatethat
+Polygon performed better than Ethereum, providing substantially the proposed framework is robust against many high-impact attack
+reduced latency and greater throughput. This demonstrates that routes, establishing a solid security basis for candidate credential
+Polygon is a feasible option for large-scale implementation in verificationinsensitiverecruitmentcontexts.
+recruitment operations thatare used around theworld.
+The experimental valuation exposed several significant findings
+5 Conclusion
+regarding the effectiveness of zk-SNARK-based candidate credential
+verification. The time required for proof generation exhibited a
+marginal increase as credential file sizes escalated from 100 KB to Theproposedmethodprovidesapracticalsolutiontoarealand
+2 MB, although consistently remained under 3.5 s on common growing problem in the global hiring process verifying academic
+consumer-grade PCs. This illustrates the practicality of the method credentialsinawaythatissecure,fast,andrespectfulof privacy.By
+for real-world candidates lacking access to high-performance bringing together Zero-Knowledge Proofs, blockchain, and
+hardware. Verification performance varied amongst platforms, with decentralized file storage, the system ensures that candidate data
+Polygon recognizing a significant 25%–30% improvement in remains tamper-proof, verifiable, and private. Candidates no longer
+verification delay relative to Ethereum, mostly with decreased block needtosharefulldocumentstoprovetheirqualifications,andrecruiters
+time and increased throughput. Gas consumption during proof can trust what they see without dealing with manual checks. Our
+verification was marginally elevated on Ethereum, resulting in evaluationshowsthatwhileEthereumoffersstrongsecurity,Polygonis
+increasedoperationalcostsrelativetoPolygon.Notably,theproofsize bettersuitedforlarge-scaleuseduetoitsspeedandlowercost.This
+consistentlyrangedfrom6to8kB,irrespectiveofthecredentialfilesize, makestheframeworkhighlyrelevantforcompaniesconductingcross-
+underscoring the scalability benefit of zk-SNARKs, as verification border hiring and handling high application volumes. By reducing
+efficiencyispreservedregardlessofinputsize.Together,thesefindings verification time and improving trust on both sides, this approach
+indicate that although Ethereum provides strong decentralization and supportsthefutureofdigitalrecruitmentonethatvaluestransparency,
+guarantees trustable system. Polygon is p a more cost-effective and privacy,andefficiencyinequalmeasure.
+practical choice, transformation is particularly gainful for wide
+corporate recruitment contexts for rapid and high verification of
+6 Future work
+economicalprocessing.
+The proposed framework demonstrates the feasibility and
+4.2 Statistical analysis with mythril effectiveness of ZKP-based candidate credential verification, several
+limitations remain. The current prototype was evaluated on testnet
+A thorough security assessment of the implemented smart environments(EthereumSepoliaandPolygonAmoy),whichmaynot
+contracts was conducted using Mythril, an open-source security fullyreflectmainnetnetworkcongestionortransactionvolatilityunder
+analysis framework for Ethereum based contracts, to guarantee the real-world loads. Although zk-SNARKs offer efficient and privacy-
+system’srobustnessandreliability.Mythrilutilizessymbolicexecution, preserving verification, their trusted setup requirement introduces a
+FrontiersinBlockchain 12 frontiersin.org
+PAGE 13
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+potentialdependencythatcouldbeeliminatedbyfutureintegrationofzk- Formal Analysis, Investigation, Methodology, Resources,
+STARKs for quantum resistance. Additionally, the evaluation was Software, Supervision, Validation, Visualization,
+conducted on limited hardware and does not yet account for large- Writing – original draft, Writing – review and editing. RM:
+scaleinstitutionaladoptionscenariosinvolvingthousandsofverifications Conceptualization, Formal Analysis, Investigation, Resources,
+simultaneously. Software, Validation, Writing – original draft, Writing – review
+IntegratingArtificialIntelligence(AI)approachesto enhancethe and editing.
+blockchain–ZKPecosystemisaninnovativeexpansionofthesuggested
+architecture.AI-drivenanomalydetectionmightbeusedtofindstrange
+patterns of credential use, such repeated verification attempts from Funding
+suspectsources(Ressietal.,2024).Thiswouldmakefraudprotection
+systemsstronger.Inordertomaximizeefficiencyduringexecutionon Theauthor(s)declarethatnofinancialsupportwasreceivedfor
+Ethereum and Polygon, machine learning models can enhance theresearch and/or publicationofthis article.
+techniques for deploying smart contracts by dynamically forecasting
+andminimisinggascosts.Thecredentialvalidationprocessmightalso
+be customised according to organizational needs, candidate profiles, Conflict of interest
+and regional compliance standards through the use of AI-powered
+adaptiveverificationworkflows.Further,workwillincludelarge-scale The authors declare that the research was conducted in the
+stresstestingofthesystemundermassrecruitmentscenariostoevaluate absenceofanycommercialorfinancialrelationshipsthatcouldbe
+throughput, latency, and reliability. In future work, the presented construed as apotential conflict ofinterest.
+experiment would integrate W3C Verifiable Credentials (VCs) and
+Decentralized Identifiers (DIDs) to strengthen interoperability with
+Generative AI statement
+globalidentitysystems.Wealsoaimtoimprovecredentialrevocation
+andre-anchoringmechanismstosupportprivacy-preservingupdates.
+To enhance accessibility, the system will incorporate a user-friendly The author(s) declare that Generative AI was used in the
+interfaceandcandidatesupportmodulesthatabstracttheunderlying creation of this manuscript. Used for doing grammar corrections
+cryptographiccomplexityofZKPs.Together,theseenhancementswill and toenhance the languagequality.
+maketheframeworkmorescalable,secure,andpracticalforreal-world, Anyalternativetext(alttext)providedalongsidefiguresinthis
+cross-borderrecruitmentworkflows. articlehasbeengeneratedbyFrontierswiththesupportofartificial
+intelligence and reasonable efforts have been made to ensure
+accuracy, including review by the authors wherever possible. If
+Data availability statement
+you identify anyissues, please contact us.
+Theoriginalcontributionspresentedinthestudyareincludedin
+Publisher’s note
+thearticle/supplementarymaterial,furtherinquiriescanbedirected
+to thecorresponding author.
+Allclaimsexpressedinthisarticlearesolelythoseoftheauthors
+and do not necessarily represent those of their affiliated
+Author contributions
+organizations, or those of the publisher, the editors and the
+reviewers. Any product that may be evaluated in this article, or
+AR: Conceptualization, Investigation, Methodology, claimthatmaybemadebyitsmanufacturer,isnotguaranteedor
+Writing – original draft. CV: Conceptualization, Data curation, endorsed bythe publisher.
+References
+AlHemairy,M.,AbuTalib,M.,Khalil,A.,Zulfiqar,A.,andMohamed,T.(2024). Chaum,D.,andPedersen,T.(1993).“Walletdatabaseswithobservers,”inAdvances
+Blockchain-based framework and platform for validation, authentication and incryptology—CRYPTO’92(Springer),89–105.doi:10.1007/3-540-48071-4_7
+equivalencyofacademiccertificationandinstitution’saccreditation:UAEcasestudy
+andsystemperformance(2022).Educ.Inf.Technol.29(14),18203–18232.doi:10.1007/
+pr
+C
+oo
+h
+f
+i,
+fo
+P
+r
+.-
+b
+W
+loc
+.,
+k
+L
+ch
+u
+a
+,
+i
+Y
+n.
+.-
+I
+H
+EE
+.,
+E
+an
+A
+d
+cce
+G
+s
+u
+s
+a
+1
+n
+1,
+,
+8
+A
+5
+.
+10
+(2
+8
+0
+–
+2
+8
+3
+5
+)
+1
+.
+1
+A
+7.
+p
+d
+r
+o
+i
+i
+v
+:1
+a
+0
+cy
+.1
+-
+1
+p
+0
+r
+9
+es
+/A
+er
+C
+vi
+C
+n
+E
+g
+S
+z
+S
+e
+.
+r
+2
+o
+0
+-
+2
+k
+3
+n
+.3
+o
+3
+w
+0
+l
+2
+e
+6
+d
+9
+g
+1
+e
+s10639-024-12493-6
+DiazRivera,J.J.,Muhammad,A.,andSong,W.-C.(2024).Securingdigitalidentityin
+Alammary,S.,Alhazmi,M.,Almasri,M.,andGillani,S.(2019).Blockchain-based
+the zero trust architecture: a blockchain approach to privacy-focused multi-factor
+applicationsineducation:asystematicreview.Appl.Sci.9(12),2400.doi:10.3390/ authentication.IEEEOpenJ.Commun.Soc.5,2792–2814.doi:10.1109/OJCOMS.2024.
+app9122400
+3391728
+Bhargav-Spantzel, A., Squicciarini, A. C., Xue, R., and Bertino, E. (2010).
+Multifactoridentityverificationusingaggregatedproofofknowledge.IEEETrans. Dieye,M.,Valiorgue,P.,Gelas,J.P.,Diallo,E.H.,Ghodous,P.,Biennier,F.,etal.
+Syst.Man,Cybern.–PartCAppl.Rev.40(4),372–383.doi:10.1109/TSMCC.2010. (
+A
+2
+c
+0
+c
+2
+e
+3
+ss
+).
+1
+A
+1,
+s
+4
+e
+9
+lf
+4
+-s
+4
+o
+5
+v
+–
+e
+4
+r
+9
+e
+4
+ig
+5
+n
+5.
+id
+d
+e
+o
+n
+i:
+t
+1
+it
+0
+y
+.1
+b
+1
+a
+0
+s
+9
+e
+/
+d
+A
+o
+C
+n
+C
+z
+E
+e
+S
+ro
+S.
+-
+2
+k
+0
+n
+2
+o
+3
+w
+.3
+l
+2
+ed
+6
+g
+8
+e
+76
+p
+8
+roofandblockchain.IEEE
+2045755
+ElKoshiry,A.,Eliwa,E.,AbdEl-Hafeez,T.,andShams,M.Y.(2023).Unlockingthe
+Bhasker Reddy, M. V., and Duvvi, S. (2024). Blockchain privacy through zero-
+powerofblockchainineducation:anoverviewofinnovationsandoutcomes.Blockchain
+Knowledgeproofs:asurveyoftechniquesandusecases.Front.HealthInf.13(3).
+Res.Appl.4(4),100165.doi:10.1016/j.bcra.2023.100165
+Chakrabarti, S., and Chauhan, H. (2018). “Blockchain for credential verification:
+improving transparency and trust in higher education,” in Proceedings of the int G er o a ld ct w iv a e ss p e r r o , o S f ., sy M st i e c m ali s , . S S . I , A a M nd J. R C a o c m ko p f u f, t. C 1 . 8 ( ( 1 1 9 ) 8 , 9 1 ) 8 . 6 T – h 2 e 08 k . n d o o w i: l 1 e 0 d .1 ge 13 c 7 o / m 02 p 1 l 8 e 0 x 1 it 2 y of
+2018InternationalConferenceonInformationNetworking(ICOIN)(IEEE).
+FrontiersinBlockchain 13 frontiersin.org
+PAGE 14
+Rageshnithinetal. 10.3389/fbloc.2025.1669666
+Huang,G.,andLin,D.(2009).Unboundednon-malleablenon-interactivezeroknowledge Seo,J.,Lee,J.,Joo,Y.,Lee,K.,Sugumaran,V.,andPark,S.(2025).Ablockchain-based
+protocolsforNP.Chin.J.Electron.18(3),400–404.doi:10.23919/CJE.2009.10138270 e-participationframeworkutilizingzero-knowledgeproofswithguaranteedsampling
+and differential reward mechanisms. IEEE Access 13, 25752–25764. doi:10.1109/
+Jiang,W.,andGuo,Z.(2025).Ananonymousauthenticationschemeforinternetof
+vehicles based on TRUG-PBFTmain–secondary chains and zero-knowledge proof. ACCESS.2025.3538006
+IEEEInternetThingsJ.12(7),7763–7777.doi:10.1109/JIOT.2024.3429342 Sharples,M.,andDomingue,J.(2016).“Theblockchainandkudos:adistributed
+system for educational record, reputation and reward,” in European conference on
+Li,W.,Meese,C.,Guo,H.,andNejad,M.(2023).Aggregatedzero-knowledgeproof technologyenhancedlearning(Springer),490–496.
+and blockchain-empowered authentication for autonomous truck platooning. IEEE
+Trans.IntelligentTransp.Syst.24(9),9309–9323.doi:10.1109/TITS.2023.3271436 Sree,T.R.,andSree,T.R.(2025).Decentralizedcertificateissuanceandverification
+systemusingethereumblockchaintechnology.J.Netw.Comput.Appl.242,104190.
+Li, M., Harish, A. R., Yu, C., Yu, Y., Zhong, R. Y., and Huang, G. Q. (2025).
+doi:10.1016/j.jnca.2025.104190
+Blockchain-basedmedicaldataassetsharingframeworkforhealthcare4.0.IEEETrans.
+IndustrialInf.21(4),2779–2788.doi:10.1109/TII.2024.3488795 Tran,Q.N.,Turnbull,B.P.,Wang,M.,andHu,J.(2022).Aprivacy-preserving
+biometric authentication system withbinary classification in a zero knowledge
+on Lu b o lo n c g k , c D ha . i A n ., u a s n i d ng Pa Z r k k - , S J N .H A . R (2 K 0 . 2 I 3 E ) E .P E ri A va cc c e y s - s pr 1 e 1 s , er 1 v 8 i 4 n 0 g – i 1 d 8 e 5 n 3 ti . ty d m oi: a 1 n 0 a .1 g 1 em 09 e / n A t C s C ys E te S m S. proof protocol. IEEE Open J. Comput. Soc. 3, 1–10. doi:10.1109/OJCS.2021.
+3138332
+2022.3233828
+Ra,G.,Kim,T.,andLee,I.(2021).VAIM:verifiableanonymousidentitymanagement Wan,Z.,Zhou,Y.,andRen,K.(2023).zk-AuthFeed:protectingdatafeedto
+smartcontractswithauthenticatedzeroknowledgeproof.IEEETrans.Dependable
+f
+7
+o
+5
+r
+94
+h
+5
+u
+–
+m
+75
+a
+9
+n
+6
+-
+0
+ce
+.
+n
+d
+t
+o
+r
+i
+i
+:
+c
+10
+s
+.
+e
+1
+c
+1
+u
+0
+r
+9
+it
+/
+y
+AC
+a
+C
+nd
+ES
+p
+S
+r
+.2
+iv
+0
+a
+2
+c
+1
+y
+.30
+in
+80
+t
+3
+h
+2
+e
+9
+internet of things. IEEE Access 9, SecureComput.20(2),1335–1347.doi:10.1109/TDSC.2022.3153084
+Xi,N.,Li,W.,Jing,L.,andMa,J.(2022).ZAMA:aZKP-basedanonymousmutual
+“V
+R
+e
+a
+ri
+h
+fi
+m
+-c
+a
+h
+n
+a
+,
+in
+T
+:
+.,
+a
+M
+c
+o
+r
+u
+e
+n
+d
+o
+en
+,
+t
+S
+i
+.
+al
+I
+s
+.,R
+ve
+a
+r
+a
+i
+t
+fi
+u
+e
+l
+r
+,A
+u
+.
+si
+M
+ng
+.,A
+bl
+l
+o
+A
+ck
+z
+c
+a
+h
+d
+a
+,
+in
+A.
+a
+K
+n
+.
+d
+,an
+IP
+d
+F
+M
+S,”
+an
+i
+s
+n
+oo
+I
+r
+n
+,
+t
+N
+er
+.
+n
+(
+a
+2
+t
+0
+io
+2
+n
+3
+a
+)
+l
+. authenticationschemefortheIoV.IEEEInternetThingsJ.9(22),22903–22913.doi:10.
+ConferenceonInformation,CommunicationandComputingTechnology,361–371. 1109/JIOT.2022.3186921
+doi:10.1007/978-981-99-5166-6_24 Xue,R.,Zhang,Y.,andLiu,L.(2019).Securityandprivacyinblockchain-based
+Ramić,Š.B.,Prazina,I.,Pozderac,D.,Mulahasanović,R.T.,andMrdović,S.(2024).
+transactions:asystematicsurvey.IEEECommun.Surv.andTutorials21(1),525–548.
+BLS-MT-ZKP: a novel approach to selective disclosure of claims from digital Yang,Y.,Xue,W.,Zhan,Y.,Huang,M.,Li,Y.,andDeng,R.H.(2024).AnoPay:
+credentials.IEEEAccess12,1–192078.doi:10.1109/ACCESS.2024.3518597 anonymouspaymentforvehicleparkingwithupdatablecredential.IEEETrans.
+DependableSecureComput.21(4),1621–1638.doi:10.1109/TDSC.2023.3287228
+Ressi,D.,Romanello,R.,Piazza,C.,andRossi,S.(2024).AI-enhancedblockchain
+technology:areviewofadvancementsandopportunities.J.Netw.Comput.Appl.225, Zhang,F.,Cecchetti,E.,Croman,K.,Juels,A.,andShi,E.(2017).“zkLedger:
+103858.doi:10.1016/j.jnca.2024.103858 privacy-Preservingauditingfordistributedledgers,”in14thUSENIXSymposium
+onNetworkedSystemsDesignandImplementation(NSDI17).Availableonlineat:
+Salam,A.,Abrar,M.,Amin,F.,Ullah,F.,Khan,I.A.,Alkhamees,B.F.,etal.(2024).
+https://www.usenix.org/conference/nsdi17/technical-sessions/
+Securingsmartmanufacturingbyintegratinganomalydetectionwithzero-knowledge
+proofs.IEEEAccess12,36346–36360.doi:10.1109/ACCESS.2024.3373697 presentation/zhang.
+FrontiersinBlockchain 14 frontiersin.org

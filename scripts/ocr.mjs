@@ -12,6 +12,16 @@ try {
       preserve_interword_spaces: '1'
     });
   } catch {}
-  const { data } = await worker.recognize(process.argv[2]);
-  console.log(JSON.stringify({ text: data.text, confidence: data.confidence }));
+  const files = process.argv.slice(2).filter(Boolean);
+  const texts = [];
+  const confidences = [];
+  for (const file of files) {
+    const { data } = await worker.recognize(file);
+    if (data?.text) texts.push(data.text);
+    if (typeof data?.confidence === 'number') confidences.push(data.confidence);
+  }
+  const avgConfidence = confidences.length
+    ? confidences.reduce((a, b) => a + b, 0) / confidences.length
+    : 0;
+  console.log(JSON.stringify({ text: texts.join('\n'), confidence: avgConfidence }));
 } finally { if (worker) await worker.terminate(); }

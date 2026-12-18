@@ -84,9 +84,15 @@ async function api(path, options = {}) {
 }
 
 const fmtTime = value => {
-  if (!value) return '—';
+  if (value == null || value === '') return '—';
   try {
     let s = String(value).trim();
+    if (/^\d{9,11}$/.test(s)) {
+      const dNum = new Date(Number(s) * 1000);
+      if (!isNaN(dNum.getTime())) {
+        return dNum.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'});
+      }
+    }
     let d = new Date(s);
     if (!isNaN(d.getTime())) {
       return d.toLocaleString(undefined, {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'});
@@ -117,8 +123,8 @@ function saveFile(name, content, type = 'application/json') {
 function Badge({status, children}) {
   const norm = (status || '').toLowerCase();
   const cls = norm === 'verified' || norm === 'genuine' ? 'verified' :
+              norm.includes('possible_tampering') || norm.includes('mismatch') ? 'possible_tampering' :
               norm.includes('tamper') ? 'tampered' :
-              norm.includes('mismatch') || norm.includes('possible_tampering') ? 'possible_tampering' :
               norm.includes('manual') ? 'manual_review' :
               norm.includes('revoked') || norm.includes('expired') ? 'revoked' :
               norm.includes('not_authorized') || norm.includes('not_verified') || norm.includes('invalid') ? 'not_verified' :
@@ -1533,7 +1539,7 @@ function ReviewRoutingView({ rr, reference, user }) {
   const [history, setHistory] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
-  const [decision, setDecision] = useState('APPROVED');
+  const [decision, setDecision] = useState('CONFIRM_VERIFIED');
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState(null);
@@ -1567,7 +1573,7 @@ function ReviewRoutingView({ rr, reference, user }) {
     setLoadingHistory(true);
     try {
       const res = await api(`/reviews/history/${reference}`);
-      setHistory(res.decisions || []);
+      setHistory(Array.isArray(res) ? res : (res?.decisions || []));
     } catch {
       // ignore
     } finally {
@@ -1583,10 +1589,9 @@ function ReviewRoutingView({ rr, reference, user }) {
       await api('/reviews/decision', {
         method: 'POST',
         body: JSON.stringify({
-          certificate_reference: reference,
+          reference,
           decision,
-          reason: reason.trim() || undefined,
-          model_version: rr.policy_version || '2026.1'
+          reason: reason.trim() || 'Reviewed by authorized administrator.'
         })
       });
       setStatusMsg({ type: 'success', text: `Review decision "${decision}" recorded successfully.` });
@@ -1644,9 +1649,10 @@ function ReviewRoutingView({ rr, reference, user }) {
           </strong>
           <div style={{display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '8px'}}>
             {[
-              ['APPROVED', 'Approve (No Tampering)'],
-              ['REJECTED', 'Reject / Mark Altered'],
-              ['FLAGGED_FOR_AUDIT', 'Flag for Platform Audit']
+              ['CONFIRM_VERIFIED', 'Confirm (No Tampering)'],
+              ['FLAG_ALTERED', 'Flag as Altered'],
+              ['REQUEST_REUPLOAD', 'Request Re-upload'],
+              ['DISMISS', 'Dismiss']
             ].map(([val, label]) => (
               <label key={val} style={{fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer'}}>
                 <input
@@ -1711,11 +1717,11 @@ function ReviewRoutingView({ rr, reference, user }) {
                   {history.map((h, i) => (
                     <div key={i} style={{fontSize: '11px', padding: '6px', background: '#f8fafc', borderRadius: '4px', marginBottom: '4px'}}>
                       <div style={{display: 'flex', justifyContent: 'space-between', color: '#475569', fontWeight: 600}}>
-                        <span>{h.decision} (by {h.actor_user_id || h.actor_role})</span>
-                        <span className="mono">{fmtTime(h.recorded_at)}</span>
+                        <span>{h.decision} (by {h.actor_email || h.actor_role})</span>
+                        <span className="mono">{fmtTime(h.created_at || h.recorded_at)}</span>
                       </div>
                       {h.reason && <p style={{margin: '2px 0 0', color: '#334155'}}>{h.reason}</p>}
-                      <small className="mono" style={{color: '#94a3b8', fontSize: '9px'}}>Evidence/Policy: {h.evidence_hash || h.model_version || '2026.1'}</small>
+                      <small className="mono" style={{color: '#94a3b8', fontSize: '9px'}}>Policy: {h.policy_version || h.model_version || '2026.2'}</small>
                     </div>
                   ))}
                 </div>

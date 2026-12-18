@@ -1,0 +1,1799 @@
+PAGE 1
+IETBlockchain
+ORIGINAL RESEARCH
+From Concept to Practice: A Blockchain-Based Solution for
+Secure and Efficient Academic Credentials in Higher
+Education
+Avni Rustemi1 Fisnik Dalipi2
+1 Department of Informatics, Faculty of Mathematics and Natural Sciences, Tetovo University, Tetovo, N. Macedonia 2 Department of Informatics, Faculty of
+Technology, Linnaeus University, Kalmar, Sweden
+Correspondence: Fisnik Dalipi ( fisnik.dalipi@lnu.se)
+Received: 15 April 2025 Revised: 28 October 2025 Accepted: 18 January 2026
+ABSTRACT
+The generation and verification of academic credentials, particularly diplomas, is crucial for the secure functioning, enhanced
+legitimacy and confidentiality of higher education institutions (HEIs). Digitising the internal services of HEIs is of great
+importance, as it mitigates the potential abuse of diplomas and other important documents. The prevalence of forgery attempts
+highlights the need for robust verification methods. In this regard, blockchain technology can be considered as a solution due to
+its capability to ensure the immutability, decentralisation, security and transparency of all documents stored on the blockchain
+network or storage. In this paper, we aim to move from concept to practical implementation of a blockchain-based framework
+for generating and verifying diplomas, named Diploma Integrity Authentication Record (DIAR), which, in addition to the
+digitalisation of diplomas and academic documents, also enables their fast, secure, and cost-effective verification. Through the
+paper, we describe in detail the process of practical implementation of the DIAR framework, presenting the smart contract for
+generating and verifying diplomas, the process of encrypting and storing diplomas as non-fungible tokens on the blockchain
+network or storage. At the same time, the challenges of practical implementation are also described, which are predominantly
+related to the scarcity of blockchain solutions for generating and verifying diplomas in HEIs. Significant attention and emphasis
+are placed on the legal matters pertaining to the implementation and safeguarding of students’ identification and data privacy.
+1 Introduction management, enhanced data security, diverse identity options,
+and robust protection of data privacy and integrity. The inherent
+The adoption of blockchain technology (BT) in education, par- characteristics of BT make it currently infeasible to decrypt or
+ticularly in higher education institutions (HEIs), currently faces exploit data within the blockchain network. BT enables automa-
+numerous practical challenges [ 1 ], hindering the deployment of tion of processes through smart contracts, allowing transactions
+blockchain-based systems for managing sensitive information to be executed without intermediaries. An important role in the
+like academic credentials. Despite these obstacles, BT remains blockchain network is also played by the distributed ledger, in
+the most promising avenue for comprehensively digitalising the which every action performed by any member of the network
+creation and verification of academic documents, even though is stored, and the same requires confirmation from everyone
+long-term implementations with proven practical effectiveness to be approved and processed further. This, in fact, represents
+are yet to be established [ 2 ]. In contrast to centralised systems, the transparency and decentralisation of transactions. BT also
+decentralised blockchain-based solutions offer distributed task enables the realisation of various online payments, including
+This is an open access article under the terms of the Creative Commons Attribution License,whichpermitsuse,distributionandreproduction in any medium, provided the original work is properly
+cited.
+©2026 The Author(s). IET Blockchain published by John Wiley & Sons Ltd on behalf of The Institution of Engineering and Technology.
+IET Blockchain , 2026; 6:e70030 1of20
+https://doi.org/10.1049/blc2.70030
+PAGE 2
+student payments, even using cryptocurrencies created by the user authentication and the digital signing of diplomas are
+HEI itself, with which all services in that institution will explored.
+be processed [ 3 ]. Even though BT, artificial intelligence (AI), ∙
+Detailed description of the implementation of the DIAR
+internet of things (IoT) and other contemporary techniques are
+framework, including user interfaces, with the aim of pro-
+attempting to professionalise and increase the efficiency and
+viding researchers with an overview of smart contracts,
+effectiveness of services, including educational services, many
+progressive web applications, data encryption, and even
+challenges still remain, especially issues related to the security,
+validation and testing of smart contracts and the system in
+storage and processing of Big Data [ 4 ]. Consensus mechanisms
+general.
+play a very important role in creating trust between members
+∙
+of the blockchain network, enabling automation, self-regulating A comprehensive analysis and comparison of system testing,
+and auditing of smart contracts, as an important part in the utilising specific parameters to evaluate DIAR’s performance
+functioning of blockchain systems [ 5 ]. Convolutional systems metrics. This assessment is complemented by a compar-
+currently used in HEIs face various financial challenges [ 6 ], ative analysis with current diploma management systems
+centralised diploma management systems [ 7 ], slow verification employed by HEIs.
+and search of physical files and lack of backup because of the fact
+that many services are still performed in physical form [ 8 ]. The rest of the paper is structured as follows: In the next section,
+we detail the related work pertaining to blockchain systems
+While numerous blockchain-based solutions for academic cre- applied in education. Next, in Section III, the verification process
+dential management have been proposed and analysed [ 1, 2 ], suc- through blockchain is covered. In Section IV we present the
+cessful long-term implementations in HEIs remain scarce. Our practical implementation of the DIAR prototype, whereas in
+previously introduced framework, Diploma Integrity Authen- Section V we conduct a performance evaluation and in Section VI
+tication Record (DIAR), offers a promising architecture that we discuss the findings. Finally, Section VII concludes this paper.
+prioritises security, consensus mechanisms and diploma tokeni-
+sation [ 2 ]. DIAR presents a pragmatic approach to digitising the
+generation and verification of academic credentials, particularly 2 Background and Related Work
+diplomas. Building upon this foundation, with the current paper
+we aim to extend DIAR’s functionality to address emerging The immutability and robust security features of BT enable
+challenges and opportunities in the field of blockchain-based its application across various domains, including the education
+academic credentialing. Despite the fact that tokenisation is not sector and HEIs. These features, including decentralisation,
+an innovation in BT, however, to the best of our knowledge, make blockchain particularly well-suited for managing sensitive
+there is no practical blockchain solution that attempts to tokenise academic data and processes, offering solutions to longstanding
+diplomas as a whole document without spending additional challenges in credential generation, verification and record-
+time and expenses on tokenising diploma credits. The idea keeping. Both generation and verification are processes that can
+of diploma tokenisation comes from the VerDe platform [ 9 ], be programmed and executed in the form of transactions in the
+which is a blockchain solution for generating and verifying blockchain network, enabling the creation of immutable and
+diplomas by converting earned credits into tokens, and finally, easily verifiable transactions [ 10 ].
+when the required number of tokens is reached, the diploma
+is generated. However, it is a solution that is not efficient in Most of the blockchain solutions that have been created for
+terms of time and accumulated credits, because it depends on the generation and verification of academic credentials have
+the fixed number of credits generated, which means that if used the Ethereum or Hyperledger platform, and recently the
+the number of credits changes, then the entire methodology Solana network is also being utilised [ 3, 11–21 ]. The primary
+will have to be changed, and diploma verification requires advantages of the Ethereum platform and the reason why
+more time and work by verifying all credits. The novelty of we have chosen the Ethereum platform for implementing the
+DIAR lies not in the improvisation of tokens and blockchain DIAR framework include the automation of services via smart
+standards, but in their use in the best and easiest form, with the contracts, the capability to develop decentralised applications,
+aim of adapting to existing systems, and as cheap as possible extensive support for various challenges faced by developers
+the maintenance and cost of creating the system. Meanwhile, owing to the substantial pool of knowledgeable programmers,
+the generation and verification of diplomas will be fast and the creation of non-fungible tokens representing unique digi-
+secure. tal assets, and the implementation of consensus mechanisms,
+among others. Concerns about data privacy and security arise
+The current research work makes the following novel contribu- from transparent services, particularly concerns related to data
+tions: confidentiality stemming from the use of public blockchain.
+Scalability is a major issue for blockchain-based diploma systems.
+∙ Diplomas include personal information, making generation and
+An analysis and comparison of several recent blockchain
+verification difficult, unlike cryptocurrency. The absence of a
+solutions related to diploma generation and verification, and
+blockchain approach for successfully maintaining huge numbers
+a description of the main advantages of DIAR in terms of time,
+of diplomas is a major obstacle for educational institutions
+security, cost and transparency.
+considering these systems. This absence of a clear roadmap raises
+∙
+A comprehensive breakdown of the system’s role structure concerns about the system’s ability to handle growing volumes
+and identifying and defining the key actors who can interact of credentials. Moreover, the private nature of diploma data adds
+with DIAR are defined. Additionally, the mechanisms for layers of complexity to the process. As the number of diplomas
+2of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 3
+that need to be generated and verified increases, so too might nology) has several downsides regarding scalability and privacy.
+the associated costs, potentially straining resources and limiting Blockchains are a subset of DLT and are probably the most widely
+widespread adoption. There is also a lack of a blockchain database used [ 26 ]. The main feature of blockchain is that transactions are
+that has interoperability for high-capacity data management and aggregated into blocks and each block of data carries the hash
+is compatible with Solidity or other blockchain programming value of the previous block. In Figure 1 the blockchain process
+languages [ 22 ]. is shown (i.e., transaction processing), which in our system is the
+generation of the diploma or its verification.
+Hyperledger fabric is a promising platform when it comes to
+the generation and verification of diplomas for several reasons, The current state of the art reveals a proliferation of blockchain-
+according to Rani et al. [ 11 ]. First, this platform offers privacy based prototypes designed for diploma generation and verifica-
+protection by offering the possibility that the data is not stored tion. These innovative solutions demonstrate the growing interest
+in the public ledger, but the specific participant can access the in leveraging blockchain technology to enhance the security
+data in an off-chain form. Second, the owner of the diplomas has and efficiency of academic credential management. Although
+full access to the diplomas, selecting who has access to them and numerous conceptual models and experimental prototypes have
+what information they can access, providing protection of data been proposed, including numerous practical solutions, there is
+privacy. Third, only authorised entities can generate diplomas, no research that shows that any blockchain system is being suc-
+thus preventing the fake generation of various fake institutions. cessfully deployed and used in any HEI. UAE-chain is a prototype
+And lastly, the data can be easily verified through the hash values based on a blockchain framework for validation, authentication
+of the private data. and equivalence of academic credentials [ 3 ]. This prototype gives
+special importance to secure authentication through BT, where
+Unlike Hyperledger, Ethereum is a blockchain platform that, for the certificate in a transparent form can be signed using Elliptic
+the first time, has allowed smart contract programming. It is Curve Digital Signature Algorithm (ECDSA). A prototype that
+much easier to use, offering many free development tools with also uses ECDSA for digital signature and verification is Educert-
+which programmers can test before executing the transaction. chain. It is a platform that gives special importance to the
+Smart contracts have advantages in terms of automating actions process of safe notarisation of certificates using the permissioned
+without third-party intervention. However, the main drawback blockchain, hyperledger fabric platform, the SHA-256 algorithm
+of Ethereum is the high cost of transactions, and compared to for cryptography mechanisms and CouchDB as a static database
+Hyperledger, it does not allow access permissions [ 23 ]. for data storage [ 11 ]. VECefblock is another prototype that is
+deployed on the Amazon EC2 cloud [ 12 ]. It has a defined
+The technologies that are used the most in blockchain plat- architecture, several performance experiments, and is among the
+forms for the verification of academic credentials are Web3JS, first research projects that show the use of blockchain technology
+InterPlanetary File System (IPFS), Progressive Web Applica- in Vietnam. Decentralised verification of diplomas (DVDs) is
+tion, OpenShift Online and Docker [ 24 ]. Speaking about the another blockchain solution that aims to verify certificates using
+Ethereum platform, it is also necessary to use the Truffle suite, Self Sovereign Identity (SSI), respectively, standards such as
+a framework for the implementation of smart contracts, which decentralised identifier (DID) and verifiable credential (VC) [ 13 ].
+consists of Truffle, Ganache and Drizzle, which facilitate the Next, the BeCertify platform presents a real prototype, which has
+deployment and execution of smart contracts and their more been tested and validated at IEBS Business School [ 15 ]. It supports
+efficient management. Through Ganache, all transactions with the use of disruptive BT and aims to digitise certificates that are
+all the details of the execution are classified. Metamask wallet generated in the traditional form. The digital token pays attention
+enables the execution of transactions through cryptocurrencies, to the tokenisation of diplomas, respectively, the conversion of
+which must first be connected through the private key and non-fungible values into unique tokens.
+the unique address of the user. Among the critical components
+of blockchain implementation, data storage stands out as a A slightly different prototype is Creducate, which was developed
+significant challenge. Currently, most solutions rely on either in the Solana network due to the faster processing of transactions
+IPFS or centralised databases. This approach is largely due to and the lower costs of executing transactions [ 16 ]. QualiChain
+the absence of a proven, decentralised database solution that has is considered by the authors as the first ecosystem for the
+demonstrated effective implementation results in practice. The verification of certificates on a wider scale [ 17 ]. The prototype
+lack of a robust, decentralised storage solution remains a key area uses cryptographic mechanisms such as SHA-2 and SHA-3, and
+for improvement in blockchain-based systems, particularly for IPFS for certificate storage. Another case is IU-TransCert, which
+applications requiring extensive data management capabilities uses a data structure called Auditable Merkle Tree that enables
+[ 25 ]. the generation of credentials and other auditing capabilities
+[ 18 ]. Credere is another platform for processing, storing and
+In a blockchain network with multiple nodes, such as the one sharing digital academic credentials. It is a system that uses ES-
+used for generating and verifying diplomas, numerous users 256-CBC encryption as a security mechanism to communicate
+participate in the system. To ensure the integrity of transactions with APIs [ 19 ]. B4E is a system for creating and verifying
+and maintain synchronisation across all copies of data in the academic credentials, using BT and remote signing. B4E works
+distributed ledger, it is essential to establish a key agreement in cooperation with other external systems, such as Bsign and the
+among all nodes. One of the advantages of distributed ledgers BNB network [ 20 ].
+is that they are resistant to malicious behaviour by a small
+set of nodes, giving them a highly accessible and decentralised Lastly, DIAR is a comprehensive blockchain-based frame-
+digital infrastructure. However, DLT (Distributed Ledger Tech- work developed on the Ethereum platform [ 2 ]. It employs a
+IETBlockchain,2026 3of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 4
+FIGURE 1 The blockchain process for realising a transaction (diploma).
+sophisticated multi-layered network architecture that addresses ensure secure authentication and preserve the privacy of all users
+key aspects of security, consensus mechanisms and efficient data in the system.
+transfer. The system features a well-defined structure, includ-
+ing a detailed conceptual model and systematic architecture, This paper also clarifies the execution of transactions, offer-
+which clearly outline the processes for generating and verifying ing developers a clearer understanding of how to practically
+academic credentials. implement a blockchain prototype and conduct transactions on
+the Ethereum platform using the Sepolia test network. Many
+In Table 1 , we showcase a summary of the features of the most blockchain solutions lack detailed information or elaborate expla-
+recent blockchain solutions for the generation and verification nations of the practical implementation of these processes. This
+of academic credentials, including the proposed DIAR frame- research seeks to fill this gap by providing a comprehensive,
+work. The table encompasses critical aspects such as practical step-by-step explanation of the DIAR framework, illustrated
+implementation, blockchain platform, security, efficiency, com- through graphical representations, pseudocode and performance
+pliance and storage type, providing a clear perspective on the metrics analysis. Our objective is to provide a fundamental
+strengths and innovations of each approach. This paper aims to resource for novice and intermediate researchers and developers
+further develop and refine the DIAR framework, building upon in blockchain programming, facilitating their understanding
+existing blockchain solutions in the field of academic credential and development of blockchain systems. Figure 2 highlights
+management, which are not included in our previous research [ 1, the procedure for encrypting and decrypting diplomas, hence,
+2 ]. explaining these ideas.
+In terms of data security, as specified in the architecture defined
+in [ 2 ], DIAR aims to combine at least three techniques, combining 3 Verification Through Blockchain Systems
+AES for data encryption, SHA-256 for verifying the identity of sys-
+tem users and any of these algorithms, such as Zero-Knowledge By streamlining the verification process, blockchain not only
+Proofs or Homomorphic Encryption, regarding data and user makes things more efficient but also helps build greater trust in
+privacy issues. The efficiency of the system is based on the fact the educational system as a whole. Figure 3 illustrates how this
+that it does not perform tokenization of credits or generate more transaction process works within the blockchain network in its
+transactions, which are undoubtedly also costly when talking simplest form. Educational institutions can generate diplomas by
+about blockchain networks. Instead, DIAR stores the diploma as a storing them as tamper-proof records in the blockchain network,
+document in the form of a token, with a unique address and hash as well as verify credentials without any central authority [ 28 ].
+value, which guarantees the immutability of the data within this Verification in blockchain systems involves a critical process that
+document. In the event of verification, very quickly and easily, consists of four key stages, as outlined in [ 29 ]. First, the unique
+the student’s data, respectively the diploma, can be verified as hash value of the diploma must be verified to ensure it has not
+original or not. Regarding compliance, DIAR, as a blockchain- been altered. This involves checking all details associated with
+based system, guarantees the immutability, transparency and the diploma. Second, the date of issue needs to be confirmed.
+automation of diplomas through its design and functionality The actual date of generation is recorded digitally at the time the
+[ 27 ]. This is achieved through the use of smart contracts, the diploma is created, and it must be compared with the verification
+Ethereum platform and security mechanisms that protect data, date to ensure that the verification occurs after the diploma’s
+4of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 5
+TABLE 1 Summary of related blockchain solution.
+Practically— Blockchain
+Study Name tested platform Security Efficiency Storage Compliance
+[ 3 ] UAEchain Yes Ethereum ECDSA algorithm, elliptic Yes Public key cryptography Yes
+curve cryptography (PKC) and MongoDB as
+(ECC) state database
+[ 11 ] Educert- Yes Hyperledger Elliptic Curve Yes CouchDB as state No
+chain fabric Cryptography database, Docker
+(ECC), SHA-256 container for portable
+workloads
+[ 12 ] Yes Hyperledger *not specified No IPFS (InterPlanetary File No
+VECefblock fabric System)
+[ 13 ] DVD Yes Hyperledger Self-sovereign identity No Hyperledger Aries Cloud No
+Indy Ledger (Decentralised Agent Python (ACA-Py)
+Identifier [DID]) and library
+Verifiable Credential (VC)
+[ 14 ] BeCertify Yes Ethereum or Europe Chain No IPFS (InterPlanetary File No
+polygon System)
+[ 15 ] Digital Yes Python 3.10.8 NFT, proof of work No NFT token, storage not No
+Token specified
+[ 16 ] Creducate Yes Solana Anchor framework, API No online storage (dropbox) No
+calls
+[ 17 ] Yes Ethereum Blockcerts Wallet, Yes IPFS, SWARM or Yes
+QualiChain Public-Key Metadisk
+Infrastructure, Certificate
+Authorities (CAs)
+[ 18 ] IU- Yes Ethereum Auditable Merkle Tree Yes On-chain storage, smart Yes
+TransCert structure, STRIDE threat contract
+model
+[ 19 ] Credere Yes Hyperledger AES-256-CBC Yes distributed-ledger Yes
+technology for on-chain,
+MySQL for off-chain
+[ 20 ] B4E Yes Hyperledger softHSM, BSign Yes Not specified* Yes
+FireFly Architecture
+[ 21 ] DocStone Yes Rinkeby, Transport Layer Security. Yes Not specified* Yes
+ethereum Architecture Trade-off
+Analysis Method (ATAM)
+[ 2 ] DIAR Yes Ethereum AES, SHA-256 and ZKP or Yes InterPlanetary File Yes
+HE System (IPFS), smart
+contract
+issuance (i.e., the current date must be greater than the date of of decrypting the data stored as blockchain transactions in
+generation). Third, a check against the list of revoked diplomas blockchain storage (AES or SHA256), and finally the authentica-
+is necessary. This list can only be updated by the diploma issuer tion of the student in order for the data to appear in the system.
+for various reasons. During verification, it is essential to confirm If the correct authentication is not performed, the data will not
+that the diploma is not on this list. Finally, the authenticity of appear in the blockchain system. We present this process through
+the student must be validated. This involves ensuring that the Figure 4 .
+student’s ID matches the ID generated by the institution that
+issued the diploma. The accuracy of this matching relies on IDs
+recorded in the blockchain network during the initial transaction 4 Toward Practical Implementation of the Diar
+for generating the diploma. Blockchain Prototype
+A critical step during verification is obviously finding and In terms of operation, DIAR is very similar to the VerDe platform
+verifying the unique hash value stored in blockchain storage, [ 9 ], a platform that is also based on the tokenisation of student
+the decryption mechanisms that the system uses for the purpose credits, converting the earned credits into fungible tokens, and
+IETBlockchain,2026 5of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 6
+stored but acts as a decentralised address, ensuring immutability
+and preventing duplication. Any content change produces a new
+CID, while identical data across nodes yields the same one, as it
+depends on the hash value. The CID and related data are stored
+on the blockchain via smart contracts. During verification, the
+verifier uses the student’s unique ID to retrieve the stored CID,
+which is then used to locate the diploma in IPFS. Once confirmed
+as unique and immutable, the verified diploma is displayed,
+ensuring authenticity and integrity. IPFS is not the only option
+for blockchain-based storage in systems that generate and verify
+diplomas. However, the DIAR system uses IPFS because it offers
+better compatibility for handling larger files, such as diploma
+PDFs, and is more cost-efficient. Only minimal data, such as the
+CID and hash value, is stored on-chain, while all other metadata
+is kept off-chain. This setup provides a more suitable and scalable
+solution for managing and verifying digital diplomas.
+The functional and non-functional requirements of the DIAR
+system are specified in [ 2, 30 ] along with all the use case diagrams
+and the primary actors that are part of the system, including the
+FIGURE 2 Description of the encryption and decryption process of use case scenario. In summary, the sequential diagram in Figure 5
+the diploma. illustrates the process of generating or verifying diplomas. The
+system gives users full control over their personal data. Users can
+securely manage their identity data, including personal data, cre-
+dentials and verifications, on the blockchain. This decentralised
+approach eliminates the need for central identity authorities,
+ensuring that users are the sole owners of their digital identity.
+Regarding the system organisation and defined roles in the
+system, there are 4 roles in total, including superadmin , admin ,
+moderator and application programming interface (API) . The
+superadmin is the highest level of system organisation, which
+can even delete the entire system organisation or add or set
+certain permissions for the system user. Then the admin has the
+right to update the details of the organisation already created
+by the superadmin to update the roles of the members of the
+organisation. In an HEI, such a role can be played by the
+management of the HEI itself. The moderator has the right to
+add or even delete members of the organisation created by the
+s uperadmin . The moderator’s permissions are strictly limited
+to the management of members within a specific department
+or faculty unit. This may include monitoring participation,
+verifying relevant documents, inviting new members, and issuing
+notifications regarding updates such as diploma revocations. All
+privileges associated with the moderator role are granted and
+governed by the super admin and are constrained to the scope
+FIGURE 3 Transaction execution on blockchain network.
+of the designated department or faculty to which the moderator
+is assigned. And the last level of organisation is the ability to
+storing them in the blockchain network. However, unlike VerDe connect this organisation to the system API . That is, students,
+[ 9 ], DIAR aims to keep the complete diploma as a whole docu- professors, and other academic staff participate here, through
+ment, while access to the diploma is based on the private key and which they can create, read and delete data for their personal
+unique hash value that it possesses. Only if it is confirmed that account. Figure 6 provides a description of the main roles of the
+the private key and hash value are identical to what is required system, the organisation of the system and the main actors in HEI.
+can the same be verified and the details within the diploma
+be accessed. Thus, the efficiency of DIAR is based on the fact
+that it does not perform tokenisation of credits or generate more 4.1 The Generation Process of the Diploma
+transactions, making it a simpler, faster and cheaper solution Through Diar
+compared to credit-based tokenisation.
+To implement a functional blockchain system, it is important to
+When a diploma is stored in IPFS, a Content Identifier (CID) is first define the consensus mechanisms responsible for validat-
+generated—a unique label that doesn’t reveal where the file is ing transactions and maintaining network integrity. DIAR uses
+6of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 7
+FIGURE 4 Description of the diploma verification process.
+FIGURE 5 Generation or verification process through DIAR blockchain system.
+both proof-of-work (PoW) and proof-of-stake (PoS), leveraging system participants and adapted to the practical needs of higher
+Ethereum’s validation protocols. This approach not only simpli- education institutions, is considered a promising direction.
+fies deployment and improves energy efficiency but also supports
+the decentralisation of activities. These validation processes Regarding the frontend and backend, as well as the communica-
+ensure secure and reliable transaction approval, upholding the tion with blockchain development, Python and Node.js are used.
+integrity of academic credential management. For the current The design part is created using JavaScript, respectively Node.js,
+phase of implementation and testing, DIAR relies on mechanisms HTML and CSS as the basic part for design, React.js as a frame-
+provided by the Ethereum platform to ensure security, trans- work and Web3.js for integrating the system with the blockchain
+parency and privacy. In the future, the development of custom network. Metamask is used for authentication and confirmation
+validation rules, tailored to the roles and requirements of all of transactions, whereas IPFS has been used for the database as
+IETBlockchain,2026 7of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 8
+FIGURE 6 Organisation of roles on the DIAR system.
+well as the network’s own distributed ledger for testing smart functions of inserting, generating, and retrieving data have been
+contracts. The implementation of smart contracts was done in explained in detail through Algorithms 1, 2, 3 and 4, presented
+Solidity, their testing in RemixIDE and their deployment on the as pseudocode in a subsequent manner. The complete source
+Ethereum Sepolia test network. code for the implementation, including also Algorithms 5 and
+6 are publicly available in GitHub. This includes the Solidity
+The system operates as follows: an administrator logs into the and JavaScript code used in the project. The GitHub repository
+DIAR platform through the university’s secure portal to process can be accessed via the following link: https://github.com/
+student credentials. With just a few clicks, they upload diploma avnirustemi2025/BLOCKCHAIN-SYSTEM_DIAR
+information, review automated validation checks and issue a
+new digital diploma, a process managed by DIAR’s intuitive Algorithm 1 shows the establishment of the connection with
+dashboard that also allows easy revocation or verification of Ethereum Mainnet. Initially, we check for the availability of
+existing records as needed. A student receives a notification in Ethereum providers, and subsequently, a request for an account is
+their LMS profile that their diploma has been issued. They can sent. If this is successful, and the networkID is valid, connection
+instantly access their verifiable credential, download it for future and interaction with the smart contract will occur. On the
+use, or share it securely with employers and institutions. The contrary, for every error and disconnection, it will give the
+DIAR interface ensures students always have easy, tamper-proof appropriate message, indicating where the problem lies.
+access to their academic records, enhancing trust and usability at
+every step. Algorithm 2 shows the initialisation of the smart contract
+instance, namely the initialisation of the contract address and
+After verifying the information, the student can digitally sign the ABI, so that interaction with the code in Solidity can then be
+diploma using special tools that mimic a physical signature. Once done, depending on which smart contract is executed. It is very
+they are satisfied, they can click the submit button. This action important to initialise the ABI values and the address of the
+triggers a confirmation email to the student. After the student smart contract, because initialisation and calling of functions
+confirms their submission and it is signed by management, the within them is only done if both of these are correct. Only
+diploma undergoes an encryption process before being deployed after the connection with the account and provider is made, can
+to the blockchain. This procedure ensures that it is stored with deployment of the smart contract begin, wherein this specific case
+a unique hash value, providing immutability, transparency and we have the insertion of diploma data and the retrieval of data to
+the ability for online self-identification and digital signature check that the data has been saved.
+verification. Figure 7 illustrates the interface used for signing the
+diploma before it is stored as a token in the blockchain database. Algorithm 3 illustrates the process of inserting and retrieving
+the stored data. To achieve this, we must ensure that steps of
+Any future changes to a diploma stored in the blockchain Algorithm 1 and 2 are successful, namely connecting to the
+database, whether made by HEI management or any other autho- blockchain node and initialising the address and ABI of the
+rised party, will result in the generation of a new hash value. The contract. Then, the interaction with the smart contract coded in
+system promptly notifies all involved parties through an activity Solidity comes into focus, where the functions that are part of the
+log and sends an email alert. As a result, the document will no contract are called for inserting, generating or even retrieving data
+longer retain its original hash value; instead, each modification from blockchain storage.
+creates a unique hash that differs from the initial one. This
+mechanism provides a clear indication of whether the diploma With Algorithm 4 , we show the smart contract for generating the
+has been altered, making it easy to verify its authenticity in the diploma. Initially, as with the procedure in Algorithm 3 where
+future by comparing it to the original hash value established at we had data insertion, the steps of Algorithm 1 and 2 must be
+the time of entry. Figure 8 illustrates the process of inserting the successful. Thus, the connection to the Metamask provider, as
+diploma as a transaction in the blockchain network. well as the connection to the ABI and the contract address, must
+be successful. In this algorithm we have 2 smart contracts, for
+The process of connecting to the Ethereum network, creating issuing the diploma and verification. Initially, the connection
+instances of smart contracts, interacting with contracts and the to the student’s respective account is required, and then the
+8of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 9
+FIGURE 7 Example of signing the diploma during insertion.
+FIGURE 8 Issue process of the DIAR system.
+execution of the IssueDiploma function begins where, among 4.2 Verification of Diplomas Through the
+other things, the values are associated with each parameter that Blockchain System
+is inserted by the system user, and then the same data is given
+a unique hash value, and an attempt is made to generate the Verification of diplomas is an easier process if their insertion is
+diploma along with the confirmation number, otherwise, it gives done correctly, without errors. In the system, the super admin has
+a message for any errors. The verification function is used to verify the right to add or remove contractors and check diplomas, which
+that the diploma has been issued and that everything is in order obviously must be in agreement with the HEI management.
+with the generation of the relevant diploma, which obviously
+depends on the inputs provided by the relevant student. Through Algorithm 5 , we have introduced the verification of
+diplomas in the DIAR blockchain system. To verify the diploma,
+The definition of constructors is important in Solidity, because first the connection must be made with the account and the
+of their need during the deployment process. They are used to provider. Then the process of verifying the unique hash value
+initialise variables that are required before the contract becomes of the respective diploma, the student’s address and ID begins,
+operational. The definition of structures is similar to that of where the verification is mainly based on these last two elements,
+other programming languages: to organise data, reduce costs namely the ID and confirmation number of the diploma genera-
+and decentralise data. Mapping is used to search or verify tion. If these two elements are correct, which means that such
+data we already have in the blockchain storage, which has an a degree exists in the blockchain storage and as such has not
+identification value, a hash value, or an identification generated undergone any change (i.e., has the same unique hash value),
+during insertion. Function IssueDiploma() ‒is used to generate then the verification will be successful.
+a diploma based on the data we provide, and we map them to
+the defined certificates, but if they do not exist, on the contrary, For the verification of diplomas in a blockchain system, including
+the transaction will not be performed. Function RetrieveDiplo- the DIAR system, several important processes must be taken
+maData() ‒ allows receiving data already inserted into IPFS or into account, such as the deployment of the smart contract
+another blockchain storage and extracting it to the user’s front- depending on the given inputs and the prior agreement between
+end or web form. Generating the hash value of the document, or the verifier and the HEI; the IPFS hash return, which depends on
+rather the diploma, which will be stored as an immutable token, the address of the corresponding student’s diploma; verification
+can be done using SHA256 if it is an off-chain blockchain, while which confirms where is it compared the received diploma with
+we are on-chain, the same can be stored in a smart contract and the information provided by the recipient; authenticity check
+verified whenever we need it. which has to do with the verification and authentication of the
+IETBlockchain,2026 9of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 10
+ALGORITHM 1 Connect to Ethereum Network ALGORITHM 2 Initialize Smart Contract Instance
+INPUT : Expected Network ID INPUT : Contract Application Binary Interface (ABI),
+Contract Address
+OUTPUT : Connection Status (Connected or Error)
+OUTPUT :ContractInstance(InitializedorError)
+1. IF an Ethereum provider is available THEN
+1. SETContractABItoprovidedvalue
+2. LOG “Ethereum provider found”
+2. SETContractAddress to provided value
+3. REQUEST user account access
+3. IF an Ethereum provider is NOT available THEN
+4. IF account access is granted THEN
+4. SET Web3 instance to the browser’s Ethereum
+5. GET current Network ID
+provider
+6. LOG “Current Network ID: [Current Network ID]”
+5. ATTEMPT to request user account access
+7. IF Current Network ID is equal to Expected
+6. IF account access is granted THEN
+Network ID THEN
+7. INITIALIZE Contract Instance using Contract
+8. LOG “Connecting to Ethereum Network”
+ABI and Contract Address
+9. INITIALIZE Web3.js connection
+8. //Proceedtointeractwiththesmartcontract
+10. ATTEMPT to get a block number from the
+9. //(e.g.,callfunctionslikeGenerationDiploma,
+network
+VerificationDiploma,RetrieveData)
+11. IF successful THEN
+10. ELSE
+12. LOG “Connected to Ethereum Network”
+11. LOGERROR“Errorrequestingaccounts”
+13. // Proceed with smart contract interaction
+12. ENDIF
+(implied)
+13. ELSE
+14. ELSE
+14. LOGERROR“Ethereumprovidernotfound.
+15. LOG “Error getting block number”
+Pleaseinstallaprovider.”
+16. ENDIF
+15. ENDIF
+17. ELSE
+18. LOG ERROR “Wrong network, please connect to
+the expected network”
+ALGORITHM 3 Smart Contract Data Interaction
+19. ENDIF
+20. ELSE INPUT : Contract ABI, Contract Address, Input Data (for
+insertion), Identifier (for retrieval)
+21. LOG ERROR “Error requesting accounts”
+OUTPUT : Insertion Status, Retrieved Data (or Error)
+22. ENDIF
+1. SET Contract ABI, Contract Address
+23. ELSE
+2. IFEthereumproviderisNOTavailableTHENERROR
+24. LOG ERROR “Ethereum provider not found. Please
+“Providernotfound”
+install a provider.”
+3. ATTEMPTRequestAccountAccess
+25. ENDIF
+4. IFAccessGrantedTHEN
+5. INITIALIZEContractInstance
+diploma data in coordination with the HEI management. And
+6. FUNCTIONInsertDiplomaData(Data):
+finally, if the diploma meets the expected criteria and is verified
+7. ATTEMPTGetAccounts
+as authentic, the verification process is successful. Otherwise,
+further investigation may be required. 8. IFAccountsAvailableTHENATTEMPTCall
+‘insertData(Data)‘onContract
+9. ELSEERROR“Noaccounts”
+5 Performance Evaluation
+10. ENDFUNCTION
+11. FUNCTIONRetrieveDiplomaData(ID):
+The prototype we developed facilitates the diploma tokenisation
+process, significantly simplifying how diplomas are managed. 12. ATTEMPTCall‘retrieveData(ID)‘onContract,
+Each diploma, saved in PDF format, is digitally signed by all StoreResult
+necessary actors—the student, the rector and the dean—before 13. ENDFUNCTION
+being stored as a non-fungible token in the database. This
+14. ELSEERROR“Accountaccessdenied” database is secured with advanced encryption algorithms like
+AES and SHA256, ensuring that the diplomas are protected. 15. ENDIF
+Importantly, this system allows for easy confirmation of the
+diplomas at any time, enhancing both accessibility and security.
+10of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 11
+ALGORITHM 4 Diploma Generation & Verification To initiate any changes in the blockchain network, approval
+must be obtained from all nodes, as higher education institutions
+INPUT : Contract ABI, Contract Address, Diploma Data, involve multiple stakeholders. Additionally, it is important to
+Student ID note that token data cannot be updated once it is stored; instead,
+OUTPUT : Issue Status (Hash), Verification Result (or Error) any modification will generate a new hash value. This new
+hash serves as a reliable indicator of the diploma’s authenticity.
+1. SET ABI, Address
+Moreover, it is essential to ensure that the system adheres to
+2. IF No Ethereum Provider THEN ERROR “No Provider” relevant regulations and standards related to data protection and
+3. ATTEMPTRequestAccountsELSEERROR“No educational accreditation.
+AccountAccess”
+There are many web-based integrated development environments
+4. INITIALIZEContract
+specifically designed for Ethereum smart contract development.
+5. FUNCTIONIssueDiploma(Data):
+RemixIDE, as one of them, offers a suite of tools and features
+6. ATTEMPTGetAccountsT HENATTEMPTCall to streamline the process of writing, testing, debugging and
+‘IssueDiploma(Data)‘- >Hash deploying smart contracts on the Ethereum blockchain. Every
+smart contract, before it can be deployed, whether in RemixIDE
+7. ELSEERROR“NoAccounts”
+or any application that enables its execution, must have our
+8. RETURN“Issued”,Hash(orError)
+unique address associated with the Metamask wallet address,
+9. ENDFUNCTION which, before it can be deployed, requires verification by the
+10. FUNCTIONVerifyDiploma(ID): tools we have in Metamask. Only after this is confirmed can it
+be executed, but each execution has its own cost. If we analyse 11. ATTEMPTCall‘VerifyDiploma(ID)‘- >ResultELSE
+Figure 9 , on the right-hand side where we have the Metamask
+ERROR“VerificationFailed”
+wallet, we also have the estimated transaction execution fee,
+12. RETURN“Verified”,Result(orError) which shows us the cost of executing that smart contract.
+13. ENDFUNCTION
+Many applications that allow smart contract programming, com-
+pilation, and debugging also include a smart contract testing
+library, which both shows errors and provides additional clari-
+ALGORITHM 5 DIAR Diploma Verification fication. Again, we take RemixIDE as an example, since it also
+provides free services. In Figure 10 , it is clear that it allows testing
+INPUT : Diploma File, Student Address
+of the smart contract but also includes the AI agent, which helps
+OUTPUT :VerificationStatus(True/False) the developers where needed, giving additional explanations for
+1. SETContractABI,ContractAddress, IPFS Node URL
+whatever they execute. The help offered by AI robots is more
+varied, but among the most important are code generation, static
+2. IF No Ethereum Provider THEN ERROR “No Provider”
+analysis and security, code documentation and help, custom
+3. ATTEMPTRequestAccountsELSEERROR“No plugins and more.
+AccountAccess”
+4. INITIALIZEContract,IPFSClient As for the smart contracts created, they are deployed using the
+SepoliaTestnet, which is essentially a testnet used by developers
+5. FUNCTIONUploadAndVerify():
+to experiment with new blockchain technologies or applications
+6. GETDiplomaFile without risking real assets. One of the main features of the
+7. ATTEMPTUploadDiplomatoIPFS- >Diploma blockchain is the transparency of the smart contract. Figure 11
+HashELSEERROR“IPFSUploadFailed” shows how the smart contract can be tested directly in Etherscan,
+as with web services, we can test their execution; however, here
+8. ATTEMPTCall‘AddDiplomaHash(UserAddress,
+it immediately asks for confirmation of the execution of the
+DiplomaHash)‘onContract
+smart contract in Metamask. Which means that, in the Ethereum
+9. ATTEMPTCall‘VerifyDiploma(StudentAddress,
+blockchain network, every service must be paid for with Ether.
+InputDiplomaIdentifier)‘onContract- >Verification
+Result
+Figure 12 shows the successful verification of the diploma, based
+10. RETURNVerificationResult on the unique index of the student, whether it is stored or not
+in the blockchain network, and gives us the unique number of
+11. ENDFUNCTION
+the degree. Then we tested whether that diploma with a unique
+number exists in the blockchain database or not, and from the
+figure we see that it is valid, and it does exist. This is actually just
+Initially, the system offers digital identification methods, which a short string from the verification smart contract, which truly
+the user himself determines. Diplomas are digitally signed, with shows the successful validation of the smart contract and that
+the student confirming the identity after signing, and then the they are functional.
+document is again digitally signed by the institution itself and
+encrypted. In this way, the diploma already has unique values, When talking about metrics and system performance, it is
+and if the user tries to change something, such a change is very difficult to determine and measure exactly which framework
+difficult, that is, impossible. is better than the other, since many indicators must be taken
+IETBlockchain,2026 11of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 12
+FIGURE 9 Estimated transaction fee, pending confirmation from Metamask wallet.
+FIGURE 10 The process of testing smart contracts and including intelligent agents in RemixIDE.
+into account in this regard. There are even different types of elements that must be taken into account, namely the balance
+metrics that we can analyse, depending on whether we analyse we have in the portfolio or the respective provider, the start gas
+performance, security, cost, usability, etc. For us in this regard, we that we determine, which depends on the gas fee of the respective
+have analysed the performance of the system, mainly to calculate contract, since today, thanks to advanced IDEs, we can see in
+the performance metrics, as the most important indicators are advance how much fee we need for execution, and finally the new
+transaction throughput capacity, transaction latency, production balance is calculated, which is in direct proportion to the total gas
+network, testing network and transaction cost [ 31 ]. Algorithm 6 fee that has been spent during the execution of the smart contract.
+outlines how to measure the performance (especially gas usage)
+of smart contract functions using a testing and deployment All transactions in Ethereum are carried out through accounts,
+environment like Hardhat. Very important for the performance which participants must have. There are two types of accounts:
+of the transaction execution is the balance and gas limit, which externally owned accounts (EOAs) and contract accounts (CAs).
+we determine during the execution of the contract. The more Both are interconnected, the difference being that CA is a
+we increase the gas fee, the faster the same transaction can be deployment transaction while EOA stores the entire history of
+executed. Through the algorithm, we have presented some main transactions that the user has made [ 32 ]. Not all TPS metrics are
+12of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 13
+FIGURE 11 Testing the smart contract in Etherscan.
+FIGURE 12 Diploma verification based on student ID and diploma number.
+the same. There are 3 main types of metrics that are related to opment environment, in terms of smart contract development,
+the real-time execution of transactions, the maximum number of their transparency, and development tools that enable testing,
+transactions that the blockchain network has processed, and the development and execution of smart contracts [ 34 ]. Table 2
+maximum number of transactions that it can theoretically process compares the main platforms used in the creation of blockchain
+based on its parameters. Undoubtedly, one of the most difficult systems for generating and verifying academic credentials, as well
+is real-time TPS, because certain time intervals, hours, days, as the DIAR system, in terms of transactions, block time, tokens
+weeks, or even months, are needed to calculate the number of they use, and other important characteristics.
+transactions in that time interval and divide the same by seconds
+(depending on the time interval) [ 33 ]. To provide practical transaction time data, we need specific
+information such as the blocktimestamp of when the transaction
+A platform similar to Ethereum, which is also showing great was mined and the details of the transaction. In Ethereum, one
+interest from many participants due to its public nature, but at can get the blocktimestamp using block.timestamp within the
+the same time higher transaction processing speed and higher solidity smart contract or by querying the blockchain explorer
+costs, is Solana, which uses its own token called Sol. Solana or node API. If we have a specific hash of a transaction, we can
+processes 3,000% more transactions than Ethereum, has around use a blockchain explorer like Etherscan to see the details of that
+1300% more daily active users, and its transaction fees are nearly transaction, including the timestamp when it was mined.
+5 million percent cheaper. This is one of the main advantages
+that this platform offers, and it has made users active on this In Table 3 we have provided the details of the smart contract
+platform, even though it is new to the blockchain network market. where the generation and verification of diplomas have been
+However, there are many shortcomings in terms of the devel- tested in the same file. We must emphasise the fact that depending
+IETBlockchain,2026 13of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 14
+ALGORITHM 6 Smart Contract Performance Measurement education institutions. In DIAR, we therefore separate on-chain
+and off-chain storage: only the hash and CID, essential for rapid
+INPUT : Solidity Contract Code, Deployment Settings verification, are recorded on-chain, while all additional data
+OUTPUT : Gas Usage per Function resides in off-chain IPFS. From an HEI management perspective,
+this hybrid approach is both financially sustainable today and
+1. CONFIGURE Hardhat (Solidity Version, Network,
+expected to become even more cost-efficient in the future [ 36 ].
+Accounts)
+2. INITIALIZE Ethers Library
+3. FUNCTION main(): 6 Discussion
+4. ATTEMPT Deploy Smart Contract - > Contract
+Through this research, we have attempted to provide a blockchain
+Address
+solution for the generation and verification of diplomas as
+5. ELSELOGERROR“DeploymentFailed”
+important documents in HEIs, taking into account the various
+6. GETDeployedContractInstanceatContractAddress challenges and problems that blockchain technology is facing
+7. CALLTestGasUsage(ContractInstance)
+during practical implementations for the generation and verifica-
+tion of diplomas in HEIs. Very important in the DIAR framework,
+8. ENDFUNCTION
+but also in blockchain systems in general, is the digital signature
+9. FUNCTIONTestGasUsage(Contract): and the mechanisms used to protect the identity, privacy and
+10. GETInitialGasPrice security of personal data. The digital signature of diplomas, by the
+management, is carried out using ECDSA, with the sole purpose
+11. GETTotalTransactions
+that in these cases it is much easier to apply and more adaptable
+12. DEPLOYTestContract(ifneededforspecifictests)- > when using the Ethereum platform, and above all, it enables the
+TestContractInstance use of private or public keys during the hashing of the diploma,
+13. GETInitialEtherBalance(ifapplicable) which is important in such blockchain systems, and especially
+in the DIAR framework during the generation and verification
+14. //LoopthrougheachfunctionintheSmartContract:
+process [ 37 ]. The DIAR framework also uses cryptographic
+15. FOREACHFunctionINSmartContract:
+mechanisms to encrypt and decrypt data, whether on-chain or
+16. RECORDStartGas off-chain, providing even higher security through AES, SHA-256
+and zero-knowledge proof or homomorphic encryption. The rea-
+17. ATTEMPTCallFunction
+son why we have used these algorithms for encryption is that AES
+18. RECORDEndGas
+enables secure encryption of diploma data while simultaneously
+19. CALCULATEGasUsed=EndGas—StartGas providing secure transfer to the recipient, efficiency, and faster
+20. LOG“Function[FunctionName]GasUsed:”,Gas processing [ 38 ]. Meanwhile, SHA-256 plays an important role in
+Used maintaining data integrity, digital signatures and connecting the
+system to the blockchain network [ 28 ].
+21. ENDFOR
+22. //Logfinalbalanceorotherrelevantmetrics The main findings in this paper propose a practical solution
+23. ENDFUNCTION that can be easily integrated into current systems. This solution
+involves storing diplomas as tokens and quickly verifying them
+24. EXECUTEmain()
+using ID and hash values, reducing long waits and administrative
+work. Through DIAR, it can be easily and quickly verified, based
+on the diploma ID number and unique hash value, that the same
+on the code, the elements we insert and the method of verifying diploma was generated by the respective HEI and that it belongs
+the diplomas, the gas fee also changes, which depends above all to the respective student. In comparison to other systems [ 3, 11–
+on the execution of the code in the smart contract. The more code 21 ], we believe that DIAR presents an easy solution, efficient and
+that needs to be executed, the more the costs of executing the very integrable, that can be implemented to ensure the integrity
+smart contract increase. and reliability of diploma data and at the same time, simpler and
+faster generation and verification.
+The duration of the transaction depends on several factors, such
+as the performance of the computer on which the smart contract All blockchain solutions have their own advantages and disad-
+is executed, the performance of the network, the architecture of vantages in terms of generating and verifying diplomas. Diplomas
+the system, and the security and cryptographic mechanisms [ 35 ]. are not cryptocurrencies, and executing such transactions is
+The proposed framework provides a straightforward solution for much more difficult and challenging, as errors in the data,
+HEIs to store and verify diplomas securely. It ensures that the data whether intentional or unintentional, are difficult or almost
+remains unchanged and can be easily checked for accuracy since impossible to correct with the same hash value [ 39, 40 ]. Table 4
+its creation. The classification of data in the DIAR framework is presents a summary of the characteristics of the blockchain
+off-chain and on-chain. solutions that are included in our research, including DIAR,
+describing the advantages and disadvantages of each in terms of
+Deploying fully on-chain offers faster verification and stronger security, transparency and efficiency, identity and data access and
+guarantees of immutability and decentralisation, but it comes even tokenisation, which is one of the main characteristics that
+at a significantly higher cost, making it impractical for higher we used for the DIAR system.
+14of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 15
+TABLE 2 Comparison of blockchain platforms including the DIAR blockchain framework.
+Ethereum Solana Hyperledger fabric DIAR framework
+TPS (transactions 100–1,000 2,000–3,000 500–3,000 6-7 diploma generation
+per second) transactions per second
+Max theoretical 10,000 + 65,000 + 20,000 + 2000-7000 Layer-2 TPS
+TPS
+Block time 12.06s 400 milliseconds Configurable 12–15 s (block time); up to several
+minutes generation, Milliseconds
+to a few seconds verification
+Time to finality 1–2 min (proof of work) 1 s near-instant 12 s to 1 min
+Governance model off-chain off-chain permissioned, specified on-chain and IPFS
+by users
+Token ETH SOL no native token non-fungible token
+TABLE 3 Details from the smart contract implementation.
+Verification smart contract (modifiers,
+Insert a certificate, verify by index number, verify exporters, find document hash, get exporter
+by certificate number info)
+transaction hash 0 ×8b2256054696fd8d78d7fcf51961070cb15d3af87ba259b
+3521d6b2baca3ee6e 0 ×9f5c600a77975318c3c8d7c3727170a81bf7e9a866651371d
+87bced76cb0d5b9
+block hash 0 ×918ee0afd907fa0f2b056b5ac1d6c47ac0e8701b143e3ab 0xd96544757fd03495ec8c357ed8a861adf098a7778d348
+9c2e559b584d494e7 ab1cc1bee50b280bf53
+contract address 0xd9145CCE52D386f254917e481eB44e9943F39138 0xd8b934580fcE35a11B58C6D73aDeE468a2833fa8
+from 0 ×5B38Da6a701c568545dCfcB03FcB875f56beddC4 0 ×5B38Da6a701c568545dCfcB03FcB875f56beddC4
+to DiplomaRegistry.(constructor) Verification.(constructor)
+gas 644549 gas 1710808 gas
+transaction cost 560477 gas 1487659 gas
+execution cost 470903 gas 1332157 gas
+TABLE 4 Main characteristics of blockchain solutions including DIAR blockchain framework.
+Blockch. Gener. Verif. Iden. and Effic. and
+Study solution diploma diploma access Sec. exec. Dig. Sign. Token.
+[ 3 ] UAEchain × × √ √ √ √ ×
+[ 11 ] Educert-chain √ √ √ √ √ √ ×
+[ 12 ] VECefblock √ √ √ √ √ × ×
+[ 13 ] DVD × √ √ √ × √ ×
+[ 14 ] BeCertify √ √ √ × √ √ ×
+[ 15 ] Digital Token √ √ √ √ × × √
+[ 16 ] Creducate √ √ × √ √ × √
+[ 17 ] QualiChain √ √ √ √ √ √ ×
+[ 18 ] IU-TransCert √ √ √ √ √ √ ×
+[ 19 ] Credere √ √ √ √ √ × ×
+[ 20 ] B4E √ √ √ √ √ √ ×
+[ 21 ] DocStone √ √ √ √ √ √ ×
+DIAR √ √ √ √ √ √ √
+IETBlockchain,2026 15of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by the
+applicable
+Creative
+Commons
+License
+PAGE 16
+As can be seen, blockchain solutions for diploma generation and Regarding the economic and legal implications, it is obvious that
+verification share several key features that make them attractive. the complete implementation of DIAR, as well as its integration
+At their core, these systems leverage cryptographic mechanisms and commissioning into existing systems, has much higher costs
+to ensure data security, providing a robust foundation for protect- compared to centralised systems; however, for the moment,
+ing sensitive academic information. They also incorporate self- blockchain systems are seen as the only alternative for the
+sovereign identity mechanisms, allowing individuals to maintain complete digitalisation of diplomas [ 1, 41, 42 ]. Undoubtedly,
+control over their personal data while still enabling authorised the implementation of DIAR in any country must also be
+access. One of the properties of these blockchain-based systems in accordance with the legal legislation of that country. Each
+is their use of digital signatures. These signatures, typically from country establishes its own regulations for diploma issuance and
+key actors in the academic ecosystem, add an extra layer of verification, which are then implemented by institutions in accor-
+authenticity and trust to the diplomas. The efficiency of these dance with national standards and oversight bodies. Achieving
+systems is also noteworthy, with many offering rapid execution of greater standardisation of diploma formats and procedures across
+transactions and verifications. However, these solutions are not all higher education institutions would significantly simplify
+without their challenges. administration and verification, yet remains a major challenge in
+many regions.
+The scalability of blockchain systems, particularly when dealing
+with large volumes of data over extended periods, remains a DIAR is designed to align with the European Digital Creden-
+significant hurdle. Layer-2 solutions like Arbitrum, zkSync, and tials for Learning (EDC) framework, embracing the issuance of
+Polygon offer greater scalability, lower costs and faster diploma verifiable, tamper-proof diplomas that meet EU standards for
+processing. However, their integration with DIAR introduces digital credentials [ 43 ]. By adopting EDC data and JSON-LD sig-
+challenges such as complex data transfer between L1 and L2, off- natures, DIAR ensures that diplomas are interoperable and easily
+chain data handling, and the need for standardisation and stable verifiable by employers, institutions, and stakeholders across
+cryptographic protocols. This limitation stems partly from the Europe. Furthermore, DIAR’s implementation supports compli-
+inherent constraints of current blockchain platforms. Addition- ance with accreditation requirements and leverages accreditation
+ally, the practical implementation of blockchain for managing big databases, such as Qualification Dataset Register (QDR) and
+data presents its own set of difficulties, potentially hampering the Database for External Quality Assurance Result (DEQAR), so that
+long-term sustainability of these solutions in the education sector. only degrees from externally validated, accredited programmes or
+institutions can be issued through DIAR [ 44 ]. This approach not
+When it comes to the implications, the same are more diverse; only guarantees trust and transparency but also enables cross-
+however, as far as technological implications are concerned, border authentication and mobility, fully supporting the goals
+DIAR has an efficient performance in terms of the testing we have of the European Commission’s digital transformation agenda for
+done in the Sepolia test network. How will DIAR’s performance higher education.
+be in generating and verifying diplomas in large quantities, it
+remains a challenge for the future to be explored in terms of The ethical implications of DIAR, in contrast to centralised
+testing with particular HEIs. What is more important, with regard systems, are significantly enhanced due to the decentralisation
+to interoperability with existing platforms, is that DIAR can of data; yet, there is an increasing focus on the automation
+easily be integrated into existing platforms as a subdomain of of services, which diminishes human involvement and access
+LMS (Learning Management System) and existing systems, but within these systems [ 45, 46 ].
+obviously, for its operation, hardware upgrades and additional
+tools need to be installed in HEI networks.
+6.1 Future Work and Limitations
+The practical implementation and evaluation of DIAR reveal
+clear benefits over existing blockchain credentialing systems. Unlike other practical solutions included in Table 1 and [ 1, 2 ],
+DIAR’s capacity to encapsulate the complete diploma as a the DIAR system also has its own limitations in terms of cost,
+single, verifiable token allows for instant and secure verification, blockchain platform, lack of developers and users of blockchain
+bypassing the delays inherent to models like VerDe [ 9 ], where systems, adaptation and transfer of data from current systems,
+each course credit must be validated individually. Compared to and lack of database for management of larger quantities of
+Educert-chain [ 11 ], BeCertify [ 14 ], and other solutions listed in diplomas. The DIAR system works on the Ethereum platform,
+Table 4 , DIAR’s architecture simplifies both integration and day- a platform that is more open, more flexible, more transparent,
+to-day institutional workflows by providing flexible user roles, secure and allows for easier integration into centralised systems.
+automated digital signing, and comprehensive auditing tools.
+Additionally, by supporting advanced encryption and privacy Analysis, comparisons and the implementation of the DIAR
+measures (e.g., zero-knowledge proofs and one-way hash func- reveal that the real use of blockchain is more complex than
+tions), DIAR mitigates data leakage and upholds the privacy it seems in principle. The practical application faces several
+of diploma holders, addressing gaps in existing platforms. Its problems, namely the absence of a blockchain database capable of
+adaptability as either a standalone module or a subdomain storing substantial volumes of data. IPFS is especially appropriate
+for institutional IT ecosystems further underscores its practical for situations where conventional centralised servers can struggle
+value. Thus, DIAR establishes itself as a future-ready solution, to manage substantial data volumes or when redundancy and
+uniquely responsive to evolving educational practices and regu- availability are critical [ 47, 48 ]. In this regard, it may serve as a
+latory expectations, while maintaining operational efficiency and resolution to significant data difficulties. Nevertheless, it is not
+enhancing trust in digital credentials. just designed for large data. IPFS serves other functions beyond
+16of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 17
+large data storage, including site hosting, content distribution and processing. By creating a nationwide blockchain platform, we
+the development of decentralised apps. IPFS can manage large could effectively manage all higher education institutions, both
+data sets; it is not its only function. This is a limitation of DIAR, public and private. This would help address issues related to data
+but, in reality, none of the blockchain systems provide a superior misuse, fraudulent scientific papers and the improper awarding
+alternative, except for a few that use centralised databases. of academic titles, ultimately benefiting both students and faculty
+across various HEIs. As further work remains:
+The second limitation of blockchain solutions is that they cannot
+update or save data and display it on demand [ 49, 50 ]. This is ∙ The general implementation of DIAR, which requires a lot
+because practically all the data, before being stored in the form of teamwork and interaction with education institutions,
+of tables, classes, each of them has a unique hash value that is high costs for practical implementation, and comprehensive
+generated in the network. Each unique hash value is linked to implementation in LMS and current systems to be gradually
+the corresponding hash value of the previously entered data, thus replaced with blockchain systems.
+creating an interconnected network, which, unlike centralised ∙
+The implementation of various intelligent agents, in order to
+systems, is much more difficult to manage, and access to the data
+prevent various attacks, but above all to help the main actors
+is much more difficult. Even in the DIAR framework, a diploma,
+in using the system, easier identification and creating easier
+if stored as a token, is impossible to modify or delete.
+and more attractive, yet more secure interfaces that guar-
+antee privacy and protection from various attacks through
+Third, in terms of data security, blockchain systems are much
+intelligent algorithms.
+safer because it is not possible to change the data and not to
+∙ confirm it with other nodes in the network [ 51, 52 ]. Unlike Performance analysis of the DIAR system is currently lim-
+traditional systems, which can be changed directly from the ited to testnet results. Future work will focus on practical
+database, it is very difficult to distinguish such a change. So, implementation within a higher education institution, where
+any change to the data in the network must be confirmed by all detailed evaluations, including scalability stress tests, plat-
+nodes that are part of the network, and only then can the data be form cost comparisons, gas usage for diploma operations and
+added, while practically the process of taking away diplomas is other key performance metrics, will be conducted under real
+impossible, and it is generated again with the same hash value. conditions.
+Revoking of diplomas is only expressed by the regeneration of the ∙
+Through the combination of edge intelligence, BT and AI
+diplomas, with another unique hash value.
+techniques, security, transparency and efficiency can be
+increased, but above all, low-latency and critical-computation
+DIAR provides a streamlined approach for generating and ver-
+can be affected. Above all, in this direction, the scalability
+ifying diplomas using blockchain. Instead of direct revocation,
+of the DIAR system can be affected, because in addition
+DIAR handles updates by regenerating the diploma with a new
+to the system being able to effectively manage the quantity
+hash value and making the previous version inaccessible; the old
+of academic credentials generated or verified, it can also
+diploma remains on the blockchain but is no longer valid. To keep
+guarantee the capacity to handle large volumes of data.
+costs manageable for higher education institutions, only minimal
+∙
+data, hashes and content identifiers, are kept on-chain, while A usability survey and structured user feedback are planned
+all supporting details are stored off-chain. This structure makes in future DIAR deployments to systematically evaluate user
+diploma verification fast and allows updates or invalidations experience and identify potential improvements for both
+without changing the system’s architecture, as only off-chain administrators and students. In addition, Nielsen’s usability
+metadata and hashes need to be refreshed. For students and heuristics will be applied to rigorously assess interface design
+verifiers, the process is seamless; they receive the new diploma’s and functionality [ 53 ].
+hash and need not interact with revoked records. Administrators
+update the relevant data and issue a new hash via smart con- In summary, the successful comprehensive scaling of DIAR
+tracts, ensuring invalid diplomas cannot be accessed or verified. necessitates navigating a fundamental philosophical challenge
+While DIAR does not solve all practical blockchain challenges, inherent in decentralised ledger technologies: the enduring
+it specifically addresses HEIs’ difficulties with secure, efficient tension between immutable integrity and the pragmatic man-
+diploma generation and integration with legacy systems. DIAR agement of substantial data volumes, a hurdle amplified by
+can even function as a separate system specifically for this service, the current absence of a dedicated, high-capacity blockchain
+not integrating it at all into the LMS and other systems that database. The current architecture addresses this by maximising
+HEIs possess. Moreover, DIAR can be implemented even only in efficiency, utilising IPFS for decentralised storage and minimising
+the diploma generation offices, which would make the work of transaction costs by tokenising the diploma as a single NFT. Our
+many administrators, but also the university management itself, next task remains to determine whether DIAR will be integrated
+easier. Through practical implementation, we have verified that within the LMS as a plugin or widget, allowing students and
+the system is fully functional. Our next step is to conduct tests administrators to interact through a simple interface, or function
+using specific case studies, where we will take real diplomas as a standalone system that can be connected as a subdomain
+and evaluate the real-time generation and verification process for to existing infrastructure. For future large-scale growth, DIAR
+multiple documents. is planned to integrate edge intelligence, BT and AI techniques
+to enhance efficiency and manage big data volume, aiming
+This blockchain system has the potential to extend beyond higher toward high Layer-2 throughput. To further improve scalability
+education; it can be applied in fields such as medicine, finance and reduce costs, future work will explore integration of Layer-
+and any area that requires robust data management and real-time 2 solutions. Approaches such as Arbitrum, zkSync and Polygon
+IETBlockchain,2026 17of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 18
+offer greater efficiency, but implementation will require address- Funding
+ing data transfer, standardisation and integration complexity No funding was received to assist with the preparation of this manuscript.
+between on-chain and off-chain components. In the short term,
+the system can be deployed in phases, either as a separate
+diploma service or within diploma generation offices at HEIs. Conflicts of Interest
+The immediate next step involves conducting real-time tests using The authors declare no conflicts of interest.
+specific case studies with multiple real diplomas. Ultimately,
+achieving robust national scalability depends on both ongoing
+Data Availability Statement
+technological advancement and resolving policy heterogeneity
+through the standardisation of diplomas across higher education All data generated or analysed during this study are included in this
+article.
+institutions, simplifying the legal and operational compliance
+necessary for widespread, consistent deployment.
+References
+7 Conclusion
+1 . A. Rustemi, F. Dalipi, V. Atanasovski, and A. Risteski, “A Systematic
+Literature Review on Blockchain-Based Systems for Academic Certificate
+The creation of blockchain systems for managing big data Verification,”IEEE Access 11 (2023): 64679–64696, https://doi.org/10.1109/
+remains a significant challenge in education, particularly for ACCESS.2023.3289598 .
+higher education institutions. Diplomas are high-value docu- 2 . A. Rustemi, F. Dalipi, V. Atanasovski, and A. Risteski, “DIAR: A
+ments and are frequently targeted for abuse and fraud. Only Blockchain-Based System for Generation and Verification of Academic
+blockchain technology, with its attributes of immutability, trace- Diplomas,” Discover Applied Sciences 6 (2024): 297, https://doi.org/10.
+1007/s42452-024- 05984- 1 . ability and consensus, can robustly safeguard diplomas and
+related data from misuse within and outside institutions. 3 . M. A. Hemairy, M. Abu Talib, A. Khalil, A. Zulfiqar, and T. Mohamed,
+“Blockchain-Based Framework and Platform for Validation, Authen-
+tication & Equivalency of Academic Certification and Institution’s This study provides a simplified, cost-effective approach for
+Accreditation: UAE Case Study and System Performance,”Education and
+diploma administration using blockchain, acknowledging both
+Information Technologies 29 (2024): 18203–18232, https://doi.org/10.1007/
+the advantages and present limitations of such systems. While
+s10639-024-12493-6 .
+obstacles to wide-scale deployment persist, the DIAR system
+4 . R. Salama and F. Al-Turjman, “Blockchain Technology, Artificial
+streamlines diploma generation and verification for HEIs, lever-
+Intelligence, and Big Data in Education,”in Machine Learning and the
+aging the essential strengths of blockchain while minimising Internet of Things in Education. Studies in Computational Intelligence , ed.
+implementation difficulty and cost. J. B. Idoko and R. Abiyev (Springer, 2023), 245–253, https://doi.org/10.
+1007/978- 3- 031- 42924- 8_16 .
+Our work documents the full technical process, including practi- 5 . S. Rouhani and R. Deters, “Security, Performance, and Applications of
+cal architecture and code sequences, which are often missing in Smart Contracts: A Systematic Survey,”IEEE Access 7 (2019): 50759–50779,
+similar research. Actual implementation steps and tested scenar- https://doi.org/10.1109/ACCESS.2019.2911031 .
+ios offer clear guidance to future developers and HEI managers 6 . S. M. Alshahrani, “Disrupting the Status Quo: Blockchain’s Potential
+seeking modern credential solutions. A central innovation of for Overhauling Conventional Academic Systems,” Arabian Journal
+DIAR is the tokenisation of the entire diploma as a single, for Science and Engineering 50 (2025): 951–971, https://doi.org/10.1007/
+indivisible digital asset on the blockchain via smart contracts s13369-024-09065-8 .
+and IPFS. This whole-diploma approach significantly simplifies 7 . A. M. San, N. Chotikakamthorn, and C. Sathitwiriyawong,
+integration with existing data management systems, reduces “Blockchain-Based Learning Credential Verification System With
+Recipient Privacy Control,” in 2019 IEEE International Conference
+operational steps, and allows instant, tamper-proof verification
+on Engineering, Technology and Education (TALE) , (IEEE, 2019), 1–5,
+for all stakeholders. With this design, DIAR guarantees strong
+https://doi.org/10.1109/TALE48000.2019.9225878 .
+immutability, integrity and secure diploma issuance, while offer-
+8 . A. Tariq, H. Binte Haq, and S. T. Ali, “Cerberus: A Blockchain-Based
+ing rapid, fraud-resistant verification that sets it apart from other
+Accreditation and Degree Verification System,” IEEE Transactions on
+methods.
+Computational Social Systems 10, no. 4 (2023): 1503–1514, https://doi.org/
+10.1109/TCSS.2022.3188453 .
+DIAR’s practical design demonstrates a future-ready path for
+9 . N. Nousias, G. Tsakalidis, G. Michoulis, S. Petridou, and K. Vergidis, “A
+digitising diplomas and may extend to other fields needing secure Process-Aware Approach for Blockchain-Based Verification of Academic
+digital documents. However, comprehensive performance testing Qualifications,” Simulation Modelling Practice and Theory 121 (2022):
+in live HEI environments, shaped by regional regulations and 102642, https://doi.org/10.1016/j.simpat.2022.102642 .
+ethics, remains a priority for future research. With continued
+10 . O. S. Saleh, O. Ghazali, and N. B. Idris, “Enhancing Academic
+refinement, DIAR has the potential to transform academic cre- Certificate Privacy With a Hyperledger Fabric Blockchain-Based Access
+dential management and support greater trust, transparency and Control Approach,”SN Computer Science 4 (2023): 602, https://doi.org/
+efficiency in higher education. 10.1007/s42979-023-02060-0 .
+11 . P. Rani, R. K. Sachan, and S. Kukreja, “Educert-Chain: A Secure
+and Notarized Educational Certificate Authentication and Verification
+System Using Permissioned Blockchain,”Cluster Computing Journal 27
+Author Contributions (2024): 10169–10196, https://doi.org/10.1007/s10586-024- 04469- 5 .
+Avni Rustemi: conceptualisation, writing – original draft, reviewing 12 . B. M. Nguyen, T. Dao, and B. Do, “Towards a Blockchain-Based
+and editing. Fisnik Dalipi: conceptualisation, reviewing and editing, Certificate Authentication System in Vietnam,”PeerJ Computer Science
+supervision. Journal 6 (2020): e266, https://doi.org/10.7717/peerj-cs.266 .
+18of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 19
+13 . H. Saidi, N. Labraoui, S. Benfriha, and Z. Houhamdi, “DVD: Decentral- State of the Art Review,”EURASIP J Wireless Commun Netw 2020, no.
+ized Verification of Diplomas in Smart Universities,”in 24th International 1 (2020): 1–5, https://doi.org/10.1186/s13638- 020- 01665- w.
+Arab Conference on Information Technology (ACIT) , (IEEE, 2023), 1–7,
+27 . “How Blockchain is Used for Compliance & Governance,”
+https://doi.org/10.1109/ACIT58888.2023.10453893 .
+Virtualness, Inc., accessed March 01, 2025, https://www.verix.io/blog/
+14 . R. J. Maestre, J. B. Higuera, and N. G. Gómez, “The Application of blockchain-for-compliance# :∼ :text=What%20is%20compliance%20in%
+Blockchain Algorithms to the Management of Education Certificates,” 20blockchain,guidelines%2C%20policies%2C%20and%20standards .
+Evolutionary Intelligence Journal 16 (2023): 1967–1984, https://doi.org/10.
+28 . P. Rani, R. K. Sachan, and S. Kukreja, “A Systematic Study on
+1007/s12065-022- 00812- 0 .
+Blockchain Technology in Education: Initiatives, Products, Applications,
+15 . S. Narongsak and S. Nonsiri, “Digital Token: Token-Based Degree Benefits, Challenges and Research Direction,” Computing journal 106
+Certificates With Credit Transfer System,”in 8th International Conference (2024): 405–447, https://doi.org/10.1007/s00607-023-01228-z .
+on Business and Industrial Research (ICBIR) , (IEEE, 2023), 1312–1317,
+29 . T. Chandra, M. Kaur, and N. Rakesh, “Novel Blockchain-Based
+https://doi.org/10.1109/ICBIR57571.2023.10147481 .
+Framework to Publish, Verify, and Store Digital Academic Credentials of
+16 . D. V. S. Castillo, C. N. B. Co, K. G. R. Maranan, D. J. Quinio, and J. R. Universities,”International Journal of Information Technology 16 (2024):
+I. Pedrasa, “Creducate: Blockchain-Based Academic Record Management 3273–3281, https://doi.org/10.1007/s41870-024- 01842- w.
+and Verification System Built in the Solana Network,”in TENCON 2022
+30 . A. Pinna, S. Ibba, G. Baralla, R. Tonelli, and M. Marchesi, “A
+- 2022 IEEE Region 10 Conference (TENCON) , (IEEE, 2022), 1–6, https://
+Massive Analysis of Ethereum Smart Contracts Empirical Study and
+doi.org/10.1109/TENCON55691.2022.9977896 .
+Code Metrics,”IEEE Access 7 (2019): 78194–78213, https://doi.org/10.1109/
+17 . D. Serranito, A. Vasconcelos, S. Guerreiro, and M. Correia, ACCESS.2019.2921936 .
+“Blockchain Ecosystem for Verifiable Qualifications,”in 2 nd Conference
+31 . H. Ko, S. Lee, and J. Seo, “Ethereum Smart Contract Account
+on Blockchain Research & Applications for Innovative Networks and
+Classification and Transaction Prediction Using the Graph Attention
+Services (BRAINS) , (IEEE, 2022), 192–199, https://doi.org/10.1109/ Network,”Journal of Web Engineering 23, no. 5 (2024): 657–680, https://
+BRAINS49436.2020.9223305 .
+doi.org/10.13052/jwe1540-9589.2353 .
+18 . M.-Q. Le, H.-D. Le, A. V. Dinh-Duc, and T.-T. Tran, “IU-TransCert: A
+32 . ETH vs SOL, "Institutional Adoption Barriers and the
+Blockchain-Based System for Academic Credentials With Auditability,”
+Road Ahead," Martin Leinweber, accessed May 05, 2024,
+in P roceedings of the 12th International Symposium on Information and
+https://www.marketvector.com/insights/mvis- onehundred/eth- vs-
+Communication Technology (SOICT ’23) , (ACM, 2023), 746–753, https:// sol #: ∼ :text = Solana’s%20Technological%20Edge%20Over%20Ethereum&
+doi.org/10.1145/3628797.3628822 . text = Solana%20processes%203%2C000%25%20more%20transactions,
+19 . C. H. E. Pulmano, M. R. J. E. Estuar, M. M. De Leon, et al., potential%20efficiency%20and%20scalability%20advantages.
+“CREDERE: A Modular Blockchain Implementation for the Issuance,
+33 . M. Kuzlu, M. Pipattanasomporn, L. Gurses, and S. Rahman, “Per-
+Sharing, and Verification of Digital Credentials,”in Proceedings of the 2023
+formance Analysis of a Hyperledger Fabric Blockchain Framework:
+6th International Conference on Software Engineering and Information
+Throughput, Latency and Scalability,”in 2019 IEEE International Confer-
+Management (ICSIM ’23) , (ACM, 2023), 228–233, https://doi.org/10.1145/
+ence on Blockchain (Blockchain) , (IEEE, 2019), 536–540, https://doi.org/
+3584871.3584904 . 10.1109/Blockchain.2019.00003 .
+20 . B.-L. Do, H.-N. Dinh, V.-T. Nguyen, M.-H. Tran, T.-L. Le, and V.-T.
+34 . A. Amiruddin, “Micropayments Interoperability With Blockchain and
+Nghiem, “B4E: A System for Creating and Validating Digital Credentials
+off-Chain Data Store to Improve Transaction Throughputs,”in Science
+Using Remote Signing and Blockchain,”in Proceedings of the 11th Interna-
+and Technologies for Smart Cities. SmartCity 360, 2021. Lecture Notes of
+tional Symposium on Information and Communication Technology (SoICT
+the Institute for Computer Sciences, Social Informatics and Telecommuni-
+’22) , (ACM, 2022), 420–426, https://doi.org/10.1145/3568562.3568656 .
+cations Engineering , ed. S. Paiva, X. Li, S. I. Lopes, N. Gupta, D. B. Rawat,
+21 . P. Soares, R. Saraiva, I. Fernandes, J. Souza, and R. Loiola, “DocStone: A. Patel, and H. R. Karimi (Springer, 2022), https://doi.org/10.1007/978-3-
+A Blockchain-Based Architecture for a Customizable Document Registra- 031-06371-8_34 .
+tion Service,”in Proceedings of the 16th Brazilian Symposium on Software
+35 . Digital Signature Standard (DSS), "National Institute of Standards and
+Components, Architectures, and Reuse (SBCARS ’22) , (ACM, 2022), 1–10,
+Technology," published February 3, 2023, https://doi.org/10.6028/NIST.
+https://doi.org/10.1145/3559712.355972 .
+FIPS.186-5 .
+22 . L. K. Ramasamy and F. Khan, “Utilizing Blockchain for a Decen-
+36 . A. Yeboah-Ofori, S. K. Sadat, and I. Darvishi, “Blockchain Security
+tralized Database of Educational Credentials,”in Blockchain for Global
+Encryption to Preserve Data Privacy and Integrity in Cloud Environ-
+Education (Springer, 2024).
+ment,”in 2023 10th International Conference on Future Internet of Things
+23 . N. K. Dumpeti and R. Kavuri, “A Blockchain Based Decentralized and Cloud (FiCloud) , (IEEE, 2023), 344–351, https://doi.org/10.1109/
+Certificate Management System Using Hyperledger Fabric,”in Proceed- FiCloud58648.2023.00057 .
+ings of the 14th International Conference on Soft Computing and Pattern
+37 . Q. Razi, A. Devrani, H. Abhyankar, G. S. S. Chalapathi, V. Hassija,
+Recognition (SoCPaR 2022). SoCPaR 2022. Lecture Notes in Networks and
+and M. Guizani, “Non-Fungible Tokens (NFTs)- Survey of Current
+Systems , ed. A. Abraham, T. Hanne, N. Gandhi, P. Manghirmalani Mishra,
+Applications, Evolution, and Future Directions,”IEEE Open Journal of
+A. Bajaj, and P. Siarry (Springer, 2023), https://doi.org/10.1007/978- 3- 031-
+the Communications Society 5 (2024): 2765–2791, https://doi.org/10.1109/
+27524-1_45 .
+OJCOMS.2023.3343926 .
+24 . S. Pathak, V. Gupta, N. Malsa, A. Ghosh, and R. N. Shaw, “Blockchain-
+38 . A. Barbon and A. Ranaldo, “Non-Fungible Tokens,”in The Fintech
+Based Academic Certificate Verification System—A Review,” in
+Disruption. Palgrave Studies in Financial Services Technology , ed. T.
+Advanced Computing and Intelligent Technologies. Lecture Notes in
+Walker, E. Nikbakht, and M. Kooli (Palgrave Macmillan, 2023), https://
+Electrical Engineering , ed. R. N. Shaw, S. Das, V. Piuri, and M. Bianchini
+doi.org/10.1007/978- 3- 031- 23069- 1_6 .
+(Springer, 2023), https://doi.org/10.1007/978- 981- 19- 2980- 9_42 .
+39 . M. Ashraf and C. Heavey, “A Prototype of Supply Chain Traceability
+25 . A. Rustemi, V. Atanasovski, and A. Risteski, “Design of the Blockchain
+Using Solana as Blockchain and IoT,” Procedia Computer Science 217
+System for the Generation and Verification of Diplomas,” in XXXII
+(2023): 948–959, https://doi.org/10.1016/j.procs.2022.12.292 .
+International Scientific Conference Electronics (ET) , (IEEE, 2023), 1–6,
+https://doi.org/10.1109/ET59121.2023.10279743 . 40 . M. Bartoletti, L. Benetollo, M. Bugliesi, et al., “Smart Contract Lan-
+guages: A Comparative Analysis,”Future Generation Computer Systems
+26 . W. Fang, W. Chen, W. Zhang, J. Pei, W. Gao, and G. Wang, “Digital
+164 (2025): 107563, https://doi.org/10.1016/j.future.2024.107563 .
+Signature Scheme for Information Non-Repudiation in Blockchain: A
+IETBlockchain,2026 19of20
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+PAGE 20
+41 . S. Guerreiro, J. F. Ferreira, T. Fonseca, and M. Correia, “Integrating
+an Academic Management System With Blockchain: A Case Study,”
+Blockchain: Research and Applications 3, no. 4 (2022): 100099, https://doi.
+org/10.1016/j.bcra.2022.100099 .
+42 . C. Dhasarathan, D. Rajaguruand, and J. S. C. Bose, “Blockchain-Based
+Intelligent Digital Credentialing System for Participatory Governance:
+Design, Implementation, and Potential Implications. Springer Nature,”
+Computer Science Journal 5 (2024): 1051, https://doi.org/10.1007/s42979-
+024-03399-8 .
+43 . European Digital Credentials, "Europass European Union," accessed
+October 25, 2025 https://europass.europa.eu/en/european-digital-
+credentials .
+44 . Accreditation in the QDR, "Europass European Union," accessed
+October 25, 2025, https://europass.europa.eu/en/stakeholders/qdr/
+accreditation .
+45 . M. D’Eusanio and L. Petti, “Blockchain Technology and Social Life
+Cycle Assessment: Synergies and Implications,”The International Jour-
+nal of Life Cycle Assessment 30 (2024): 2337–2348, https://doi.org/10.1007/
+s11367- 024- 02338- 2 .
+46 . T. Mirza, S. More, A. More, and C. Mahajan, “Etherdocs: Student
+Document Management Using Ethereum Blockchain and IPFS,”in ICT
+for Intelligent Systems. ICTIS 2024. Lecture Notes in Networks and Systems
+(Springer, 2024), https://doi.org/10.1007/978- 981- 97- 6675-8_19 .
+47 . A. El Koshiry, E. Eliwa, T. A. El-Hafeez, and M. Y. Shams, “Unlocking
+the Power of Blockchain in Education: An Overview of Innovations
+and Outcomes. Blockchain: Research and Applications,”Science Direct-
+Elsevier 4, no. 4 (2023): 100165, https://doi.org/10.1016/j.bcra.2023.100165 .
+48 . Q. Tang, “Towards Using Blockchain Technology to Prevent Diploma
+Fraud,” IEEE Access 9 (2021): 168678–168688, https://doi.org/10.1109/
+ACCESS.2021.3137901 .
+49 . A. Brezulianu, I. Popa, O. Geman, I. Chiuchisan, and C. Nastase,
+“Gre enChain: A Solana Blockchain-Based Management Platform for Aca-
+demic/Commercial Areas,” in E-Health and Bioengineering Conference
+(EHB) , (IEEE, 2022), 1–5, https://doi.org/10.1109/EHB55594.2022.9991630 .
+50 . H. R. Hasan, K. Salah, I. Yaqoob, R. Jayaraman, S. Pesic, and M.
+Omar, “Trustworthy IoT Data Streaming Using Blockchain and IPFS,”
+IEEE Access 10 (2022): 17707–17721, https://doi.org/10.1109/ACCESS.2022.
+3149312 .
+51 . T. A. Alghamdi, R. Khalid, and N. Javaid, “A Survey of Blockchain
+Based Systems: Scalability Issues and Solutions, Applications and Future
+Challenges,”IEEE Access 12 (2024): 79626–79651, https://doi.org/10.1109/
+ACCESS.2024.3408868 .
+52 . M. N. M. Bhutta, A. Khwaja, A. H. A. Nadeem, et al., “A Sur-
+vey on Blockchain Technology: Evolution, Architecture and Security,”
+IEEE Access 9 (2021): 61048–61073, https://doi.org/10.1109/ACCESS.2021.
+3072849 .
+53 . J. Nielsen, "10 Usability Heuristics for User Interface Design,"
+accessed October 25, 2025, https://www.nngroup.com/articles/ten-
+usability-heuristics/ .
+20of20 IETBlockchain,2026
+26341573,
+2026,
+1,
+Downloaded
+from
+https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/blc2.70030,
+Wiley
+Online
+Library
+on
+[20/09/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License

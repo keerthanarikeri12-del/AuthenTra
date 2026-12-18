@@ -1,0 +1,1723 @@
+PAGE 1
+Article
+Design, Implementation and Practical Energy-Efficiency
+Evaluation of a Blockchain Based Academic Credential
+Verification System for Low-Power Nodes
+GabrielFernández-Blanco1,2 ,IvánFroiz-Míguez1,2 ,PaulaFraga-Lamas1,2,*
+andTiagoM.Fernández-Caramés1,2
+1 DepartmentofComputerEngineering,FacultyofComputerScience,UniversidadedaCoruña,
+15071ACoruña,Spain;g.fblanco@udc.es(G.F.-B.);ivan.froiz@udc.es(I.F.-M.);
+tiago.fernandez@udc.es(T.M.F.-C.)
+2 CentrodeInvestigaciónCITIC,UniversidadedaCoruña,15071ACoruña,Spain
+* Correspondence:paula.fraga@udc.es;Tel.:+34-981167000
+Abstract: The educational system manages extensive documentation and paperwork,
+whichcanleadtohumanerrorsandsometimesabuseorfraud,suchasthefalsification
+of diplomas, certificates or other credentials. In fact, in recent years, multiple cases of
+fraud have been detected, representing a significant cost to society, since fraud harms
+thetrustworthinessofcertificatesandacademicinstitutions. Totacklesuchanissue,this
+articleproposesasolutionaimedatrecordingandverifyingacademicrecordsthrougha
+decentralizedapplicationthatissupportedbyasmartcontractdeployedintheEthereum
+blockchainandbyadecentralizedstoragesystembasedonInter-PlanetaryFileSystem
+(IPFS).Theproposedsolutionisevaluatedintermsofperformanceandenergyefficiency,
+comparingtheresultsobtainedwithatraditionalProof-of-Work(PoW)consensusprotocol
+andthenewProof-of-Authority(PoA)protocol. Theresultsshowninthispaperindicate
+thatthelatterisclearlygreeneranddemandslessCPUload.Moreover,thisarticlecompares
+AcademicEditors:AnaM.Madureira, the performance of a traditional computer and two Single-Board Computers (SBCs) (a
+IvoPereira,FilipeSá,Christophe
+RaspberryPi4andanOrangePiOne),showingthatispossibletomakeuseofthelatter
+SoaresandRuiHumbertoPereira
+low-powerdevicestoimplementblockchainnodesbutatthecostofhigherresponselatency.
+Received:1April2025
+Furthermore,theimpactofEthereumgaslimitisevaluated,demonstratingitssignificant
+Revised:1June2025
+influenceontheblockchainnetworkperformance. Thus,thisarticleprovidesguidelines,
+Accepted:3June2025
+usefulpracticalevaluationsandkeyfindingsthatwillhelpthenextgenerationofgreen
+Published:12June2025
+blockchaindevelopersandresearchers.
+Citation: Fernández-Blanco,G.;
+Froiz-Míguez,I.;Fraga-Lamas,P.;
+Keywords: blockchain;distributedledgertechnologies;education;CV;academicforgery;
+Fernández-Caramés,T.M.Design,
+ImplementationandPractical energyefficiency;decentralizedapplication;DApp
+Energy-EfficiencyEvaluationofa
+BlockchainBasedAcademic
+CredentialVerificationSystemfor
+Low-PowerNodes.Appl.Sci.2025,15, 1. Introduction
+6596. https://doi.org/10.3390/
+Theeducationalsystemmanagesmultipletypesofdocumentationandpaperwork,
+app15126596
+whichopensupthepossibilityforhumanerrorsandsometimesabuseorfraud,suchas
+Copyright:©2025bytheauthors.
+thefalsificationofdiplomas,certificatesorothercredentials. Today,itiscommontofind
+LicenseeMDPI,Basel,Switzerland.
+newsrelatedtoacademicfraudandtotheriseofdiplomamills[1]. Itisalsoestimatedthan
+Thisarticleisanopenaccessarticle
+distributedunderthetermsand morethanhalfofallpeopleclaiminganewPhDactuallyhaveafakedegree[2]. These
+conditionsoftheCreativeCommons incidentscauseseriousdamagetosociety,especiallybecauseoftheundeniablevalueofa
+Attribution(CCBY)license universitydegree. Inadditiontodamagingthereputationofeducationalinstitutions,this
+(https://creativecommons.org/
+typeoffraudcancauseproblemsoflaborintrusionifthepersonpresentingafakedegree
+licenses/by/4.0/).
+Appl.Sci.2025,15,6596 https://doi.org/10.3390/app15126596
+PAGE 2
+Appl.Sci.2025,15,6596 2of42
+commitsusurpationoffunctionsthatrequireahigherdegreeoftrainingorspecialization,
+asitoccurs,forexample,inthemedicalfield.
+However,thelackofefficienttoolsforbackgroundverificationandtheadministrative
+bureaucracy, which are expensive and time-consuming, discourage the necessary con-
+sultationandverificationtasksbytheentitiesthatareresponsiblefortheveracityofthe
+providedinformation.
+Stakeholderslikeinstitutions(e.g.,schools,universities),organizations,companies
+andindividuals(e.g.,students)facemultiplelanguageandadministrativebarriersinthe
+verificationofdiplomas,degreesorothercredentials,thetranslationandcomparisonof
+degreesatdifferenteducationalinstitutionsand/orsharinginformationamongthemdueto
+thelackofinteroperability.Moreover,therearenoglobalstandardsacceptedbyeducational
+institutions,whichmakesitdifficulttoevaluatecredentialsinahomogeneouswayand
+cancauseissuesbothinacademiaandinthelabormarket. Therefore,itisnecessaryto
+haveatrustworthyelectronicverificationofcredentialstoimprovetheverificationandthe
+validationprocessofknowledge/skillsacquiredduringtheeducationalprocess. Infact,it
+isimportanttodevelopastudent-centeredmodelthatgivesstudentsownershipoftheir
+dataandthatallowsthemtocontroltheiracademicidentityandtheinformationabout
+themthatanemployerorotherstakeholderscanaccess. Inadditiontothecomplexityof
+currentproceduresandsystems,theinfrastructurewherethestudentinformationisstored
+isusuallycompletelycentralizedinapplicationswherenotrackingorhistoryofthestudent
+gradesisusuallyprovided,soanyonewithaccesstothesystemcanmakechangestothe
+information(inmanycaseswithoutleavingatrace).
+Overthelastdecade,DistributedLedgerTechnology(DLT),specificallyblockchain[3–6],
+havebeenseenasanopportunitytoaddressmajorproblemsaffectingsecurity,privacyand
+fraudcontrolineducationduetoitsfeatures:decentralization,traceability,immutabilityandau-
+thenticity.Therefore,theproblemofcounterfeitingdiplomas,academicrecordsoracurriculum
+vitae(CV)isaproblemthatcanbeaddressedbyusingblockchaintechnologies[7–9].
+Ablockchainisadistributedrecordthatisshared,replicatedandsynchronizedby
+multiplecomputationalnodesinadecentralizednetwork[10]. Transactionsthattakeplace
+throughouttheentirenetworkareverifiedandenteredintotheregistrybyconsensusof
+allparticipants,withoutthecontrolofcentralauthoritiesorintermediaries[11]. Sucha
+consensusprotocol,togetherwiththeuseofasymmetriccryptography,resultsinahigh
+level of information security and tamper resistance [12]. Moreover, Decentralized Ap-
+plications (DApps) are applications whose backend is executed in a blockchain, unlike
+traditionalapplicationswherethebackendrunsoncentralizedservers[13–15]. DApps
+acquireallthedecentralizationpropertiesprovidedbytheblockchain,resultinginapplica-
+tionsthatpreservedataprivacyandaretransparentandresistanttoDenialofService(DoS)
+attacks[16].
+Blockchains also introduced the concept of smart contracts, which are code stored
+intheblockchainthatisexecutedafterreachingcertainconditions,withouttheneedfor
+trustfulentitiesorthird-partysupervision. Incontrasttoclassicalapplications,thebackend
+ofaDAppreliesonsuchcontracts,whichareimmutableandindisputable. Thesecurity
+providedbyablockchainprovidessmartcontractswithagreatpotentialforimplementing
+multiplepracticalapplications[17],buttheyneedtobesecureagainstpossibleattacks[18].
+AsitwillbelaterdetailedinSection2,therehavebeenpreviousattemptstoimplement
+blockchain-basedsolutionsforacademicdocumentverification. However,mostofsuch
+solutionsfocusontheverificationofacademiccertificates,notconsideringthecontinuous
+monitoringoftheAcademicRecords(ARs). Suchacademichistorycanbetrackedand
+verified,asitbecomesclearthatfraudcancomethroughthestudent’scareerandnotonly
+atitsend.
+PAGE 3
+Appl.Sci.2025,15,6596 3of42
+Althoughinrecentyearsblockchainapplicationshavebecomepopular,theyhavealso
+beencriticizedforhavinglowperformance,beingtooenergyintensiveornotdecentralized
+enough[19]. Thelatestresearchhasbeendevotedtotheanalysisofdifferenttechniquesto
+benchmarkandtooptimizeitsoperation,leadingtowhatiscalledgreenblockchain[20–22].
+Thesenoveltechniquespavethewaytomassadoption,asthesewouldturnblockchain
+technologiesasefficientasmanycentralizedsystems, aswellasbenefitingfromallthe
+advantagesprovidedbydecentralization. Inaddition,evaluationsinvolvinglow-power
+devicesinproof-of-conceptimplementationsarestillscarceinthecurrentliteratureandare
+rarelyexploredindepth.
+In contrast, while recent research has made significant contributions to academic
+verification, it still presents certain gaps and limitations. Specifically, there are areas
+thathavenotbeenfullyexploredoradequatelyaddressed,openingtheopportunityfor
+newapplications. Consideringthepreviouslymentionedissues,thisarticledescribesa
+blockchain-basedsolutionforverifyingtheauthenticityofARsandprofessionalmerits.
+SuchasolutionreliesonaDAppthatmakesuseofadecentralizeddatabase[23]basedon
+theInter-PlanetaryFileSystem(IPFS)protocol[24],whichstorestherawoff-chaindata.
+Suchdataidentifyandtracktheacademicinformationthroughtheuseofhashesthatare
+storedintheblockchain[25]. ThetraceabilityandimmutabilityofARsisguaranteedwith
+ahashthatrepresentsanykindofrawdata(inthiscase,off-chaindata)andthatrepresents
+thechangesinthedatathroughtheirupdates.
+ThedevelopedDAppcanverifynotonlyacademiccertificates,butalsothecomplete
+academic career of a student. The low complexity and time required by the proposed
+solutiontoperformtheverificationavoidsthevastamountofbureaucracyusuallyinvolved
+inthiskindofvalidation. Moreover,theserecordscanalsobeverifiedaftertheissueofan
+academiccertificate,aswellasbeforethestudentobtainshis/herdegree.
+Overall,theproposedsystemallows:
+• StudentstosharetheirARswithanythird-party,sothattheycanbeverified.
+• Administratorstocustodythevalidityofthechanges. Withthehashingtechnique,
+anyminorchangeinanARstoredinthedatabasewillcompletelytransformitshash,
+soadministratorswillalwaysbeawareofsuchchanges.
+• Third-partiestoeasilyandefficientlyverifyanAR,astheysimplyneedtointroduce
+theARprovidedbyastudent.
+The performance of the proposed approach was evaluated as described later in
+Section5, emphasizingenergyefficiencyandscalability. Allthecodeofthedeveloped
+DAppisavailableasopen-source(underGPL-3.0license),soitcanbedownloadedfrom
+GitHub[26]andthenbeusedand/ormodifiedbyfutureresearchersanddevelopers.
+Itisimportanttonotethatapreliminaryversionoftheworkpresentedinthisarticle
+waspreviouslypublishedasaconferencepaper[27]. Thatpaperhadalimitedscope,focus-
+ingprimarilyonpresentingafewexperiments. Incontrast,thisarticlesignificantlyextends
+thatpriorwork,providingathoroughoverviewoftheoveralldesign,implementationand
+detailedvalidation.
+In summary, this article presents a blockchain-based solution with the following
+maincontributions:
+• Itincludesathoroughanalysisofstate-of-the-artsystemsthatmakeuseofblockchain
+fordocumentverification.
+• A detailed description is provided on the design and implementation of a novel
+blockchain-basedsystemforARandCVverification.
+• Adetailedevaluationoftheproposedsolutionispresentedintermsofperformance
+(latency,throughputandgaslimit)andenergyconsumption,whenusingatraditional
+computerandtwodifferentlow-powerSingle-BoardComputers(SBCs).
+PAGE 4
+Appl.Sci.2025,15,6596 4of42
+Theremainderofthisarticleisstructuredasfollows. Section2reviewsthestateof
+theartoftraditionalandblockchain-basedsystemsaimedatdocumentverificationand
+academicanti-forgery,anddescribesthebasicsofblockchain. Section3presentsthedesign
+oftheproposedsystem,detailingthecommunicationsarchitecture,aswellasthemain
+functionality of the proposed system, whose implementation is described in Section 4.
+Next,Section5presentstheresultsoftheperformedexperiments,whichwereaimedat
+quantifying the system performance and its energy consumption when executing it in
+traditionalandlow-powercomputers. Finally,Section6summarizesthekeyfindingsof
+theexperiments,aswellasthemainopenchallengesandfuturework,whileSection7is
+devotedtoconclusions.
+2. StateoftheArt
+2.1. TraditionalSystemsforDocumentVerification
+Inrecentyears,governments,companies,andinstitutionshavetriedtoachieveahigh
+degreeoftrustintheircertificatesandfightcounterfeits[28]. Infact,manyuniversities
+around the world make use of their own systems to verify their diplomas and certifi-
+cates. However,thesesystemsarebasedoncentralizedmodels,whichhavewell-known
+securityissues:
+• They introduce Single Points of Failure (SPoFs), so they are prone to DoS attacks,
+whichimpactdataavailability.
+• Theyusuallydonotprovidesecuretraceability,so,ifanattackermanagestoimper-
+sonatesomeone,he/shewillbeabletoperformunauthorizedmodificationswithout
+leavingatrace.
+• Theyimplytheexistenceofcentralauthorities,whicharenotnecessarilytrustworthy
+regardingthewaytheymanageuserprivatedata.
+• Theyarepronetodataleaks,whichisacriticalconcerninindustrieslikehealthcare,
+insuranceoreducation.
+Untilrecently,moststakeholdershadtoacceptthepreviouslymentionedrisksasa
+trade-offfortheeasierandfasteroperationofcentralizedsystems. However,consequences
+arebecomingincreasinglydangerousascompaniesgathermoredata[29].
+2.2. BlockchainBasics
+DLTslikeblockchainsrepresentanovelapproachtoaddressthemajordrawbacks
+mentionedintheprevioussubsection. Ablockchainisasequenceoftimestampedblocks
+linked through cryptographic hashes [30]. In a blockchain, data are synchronized and
+shared among all nodes in a Peer-to-Peer (P2P) network [10]. The blockchain utilizes
+asymmetriccryptography, meaningeachnetworknodeisassignedtwokeys: aprivate
+keyforsigningblockchaintransactions, andapublickeythatactsastheuser’sunique
+identifier[31]. Onceanodeinitiatesatransaction,itsignsitandbroadcastsittoitspeers.
+Thetransaction’ssignatureservesforauthenticationandasguaranteeofintegrity(any
+datatransmissionerrorspreventsuccessfuldecryption). Asthepeersofthebroadcasting
+node receive the signed transaction, they verify its validity before retransmitting it to
+otherpeers.
+Transactionsvalidatedthroughthisprocessandacceptedbythenetworkareorganized
+and grouped into a timestamped block by specialized nodes usually known as miners.
+Theselectionofminersandthedataincludedintheblockaredeterminedbyaconsensus
+algorithm(amorecomprehensivedefinitionisprovidedlaterinSection2.3). Onceaminer
+hascompiledtheblocks,theyarebroadcastbackintothenetwork. Thenodesproceedto
+confirmthevalidityofthetransactionswithinthebroadcastblockandensureitreferences
+thepreviousblockinthechainthroughthecorrespondinghash. Ifbothrequirementsare
+PAGE 5
+Appl.Sci.2025,15,6596 5of42
+met,theblockisaddedtotheirchain,thusupdatingthetransaction. Otherwise,theblock
+isdiscarded. Thus,thedescribedmechanismensurestheintegrityofthestoreddata,asno
+onecanmodifytheinformationwithoutnetworkconsensus[11].
+Blockchainscanbecategorizedbasedonthetypeofdatatheymanage,theavailability
+ofsuchdata,andtheactionsausercanperform. Thisleadstoadistinctionbetweenpub-
+lic/privateaswellaspermissioned/permissionlessblockchains[30]. Itisworthnotingthat
+someauthorsusethetermspublic/permissionlessandprivate/permissionedinterchange-
+ably. Whilethismaybeapplicableinthecontextofcryptocurrencies,itdoesnotholdtrue
+forotherapplications. Insomecases,itiscrucialtodistinguishbetweenauthentication(i.e.,
+whocanaccess)andauthorization(i.e.,whatcanbedone). However,thesedistinctionsare
+stillunderdebate,andtheirdefinitionvariesintheliterature.
+Publicblockchainsallowanyonetojoinwithoutthird-partyapproval,enablingthem
+toactasasimplenodeorasaminer/validator. Economicincentivesaretypicallyprovided
+to miners/validators in public blockchains such as Ethereum (one of the most popular
+blockchains) or Litecoin. In contrast, private blockchains limit network access. Many
+privateblockchainsarealsopermissioned,dictatingwhichuserscanconducttransactions,
+execute smart contracts (self-executing code operated over the blockchain), or serve as
+networkminers(forexample,inaconsortiumblockchainwhereapredeterminedgroupof
+nodescontrolstheconsensusprocess). However,notallprivateblockchainsarenecessarily
+permissioned. For instance, an organization could establish a permissionless private
+blockchainusingEthereum.
+Finally, it is also worth mentioning that blockchains can also be classified based
+ontheirintendeduse,withsomesolelydesignedfortrackingdigitalassets,andothers
+facilitatingtheexecutionofspecificlogic. Moreover,somesystemsemploytokens(e.g.,
+Ripple,Ethereum),whileothersdonot(e.g.,Hyperledger,Corda).
+Adetailedexplanationoftheinnerworkingsofblockchaintechnologyisbeyondthe
+scopeofthisarticle,buttheinterestedreaderscanexplorefurtherinformationin[30,32].
+Consideringthepreviouslydescribedfeatures,Ethereumwasselectedfordeveloping
+theanti-forgerysystemdescribedinthisarticle.Ethereumcanbebothdeployedinaprivate
+orpublicblockchainand,beingpermissionless,itallowsanyonetoverifypotentiallyforged
+documents. Inaddition,smartcontractsenableautomatingtheverificationfunctionality
+throughcodewritteninahigh-levellanguage(Solidity). However,itmustbenotedthat,
+fortheproposedapplication,Ethereumhasfourlimitationsthathadtobeaddressedby
+thesolutionproposedinthisarticle:
+• Itisnecessarytodeployanefficientandsecureoff-chainstoragesubsystemforstoring
+arelativelylargeamountofstructureddata.
+• It is necessary to study the restrictions related to parameters like gas to create an
+efficientsolution.
+• Since consensus protocols based on Proof-of-Work (PoW) have been traditionally
+energyhungry,itisnecessarytoanalyzeitspowerconsumptionandcompareitwith
+anenergy-efficientconsensusprotocolsuchasProof-of-Authority(PoA).
+• To demonstrate the effectiveness of the overall solution, it would be ideal to try it
+whenusinglow-poweraffordabledevicesasblockchainnodes.
+2.3. ConsensusProtocolsforEthereumandEnergyEfficiency
+Asitwasindicatedintheprevioussubsection,consensusprotocolsareusedtoreach
+anagreementamongtheblockchainnodes. Thefirstconsensusprotocolmadeuseofa
+PoWmechanismthatwasutilizedbyBitcoin. AlthoughPoWprovidestrustandsecurity,
+itsmassiveenergyconsumptionbroughtinrecentyearsdiscussionsaboutitslong-term
+sustainability[33–35]. Forinstance,TheCambridgeBitcoinElectricityConsumptionIndex
+PAGE 6
+Appl.Sci.2025,15,6596 6of42
+(CBECI)[36]estimatedthatPoWconsumptioninvolvedaround147terawatt-hoursand
+74 metric tons of CO a year [37], which is the same consumption as a small country
+2
+likeDenmark. Asaconsequence,ithasbeensuccessfullydeprecatedinrecentyearsby
+newconsensusprotocolsthatareabletomaximizeenergyefficiencywithoutlosingthe
+trustworthinessprovidedbyPoW[38–40].
+Ingeneral,thetrade-offforincreasingenergyefficiencyistodecreasedecentralization.
+Inpractice,PoWcannotalwaysprovidecompletedecentralizationeither,since,whenthe
+networkisnotbigenough,afewnodeswithhighminingcapacitycanmonopolizethe
+validationprocess.
+Inapermissionedscenario,thenetworkispopulatedwithnodesthathaveacertain
+degreeoftrustineachother. Therefore,thereisnoneedtoprovidecomputationalcompeti-
+tionamongtheparticipatingpartiestoensuretheyarefollowingtherulesofthenetwork.
+Hence,inpermissionedblockchains,theuseofanalternativeprotocolcanaccelerateblock
+creation,sincethereisnoneedforkeepingahighblocktime. Moreover,inthistypeofnet-
+works,blockscanbelargerthaninamainnet,resultinginahighertransactionthroughput.
+Totacklethepreviousissues,differentconsensusprotocolshavebeenproposedinrecent
+yearstodecreaseenergyconsumption.
+Proof-of-Stake(PoS)andPoAaretwoprotocolsthatprovideagoodbalancebetween
+efficiencyandperformancewithoutlosingexcessivedecentralization. Inaddition,they
+aresuitableforenvironmentswheretheinvolvedpartieshavesimilarinterests(likethe
+validationofARsproposedinthisarticle):
+• Proof-of-Stake (PoS). It is the protocol currently supported by the mainnet of the
+Ethereumnetworkandoneofthemostpopular. Thereisalotofresearchwithre-
+specttoitsenergyconsumptionand,asdemonstratedbytheCryptoCarbonRatings
+Institute[41], itsenergyconsumptionisordersofmagnitudebelowBitcoin’sPoW
+mechanism. InPoS,validatornodes(i.e.,theonesresponsibleforvalidatingtransac-
+tionsandforcreatingnewblocks)donotcometoanagreementthroughtheresolution
+ofacomputationalproblemasinPoW,butbymakinguseoftheamountofstakethey
+possess. Thiseventuallycanleadtoanimbalanceonthevalidationprocesswherethe
+nodeswithmoststakearealwaysselected,soparameterslikerandomnessorcoin
+agecanbeadjustedtokeepthevalidationdecentralized. Thus,PoSmayinvolvenew
+securityrisks,butitpreventsothertypeofattacks,sinceanattackerneedstogetstake
+toperformfraudulenttransactions.
+• Proof-of-Authority(PoA).PoAestablishesapoolofknownandtrustworthyvalida-
+tor nodes. The guarantor element is not the amount of stake the validator nodes
+contributewith,buttheirpublicidentity. Thisactsasanincentivetoimprovetheir
+standingonthenetworktokeepthemasvalidators[42]. Moreover,validatorsneed
+to comply with pre-requisites and regulations present in a smart contract. These
+rules and the lack of competition among the stakeholders provide a good level of
+trust. Furthermore,PoAismoreresistantthanPoWto51%attacks[38],sinceitisfar
+morecomplicatedtocontrolhalfofthenodesthanhalfofthecomputationalpower.
+Currentanalysesonconsensusalgorithms’carbonfootprintindicatethatPoAstands
+outasthemostcarbon-efficientalgorithm,asitoperatesintrustedenvironmentswith
+limitednodesandvalidations[43,44]. Ontheotherhand, PoAkeepsbeingoneof
+themostusedconsensusalgorithmsforpermissionedandprivatescenariosinthe
+literature[45]. Forexample,thesuitabilityofPoAforthesupplychainisexplored
+in[46],wheretheyuseQuorumasaprivateledgerforadairyproductionfactory.Quo-
+rumisanEthereumforkthatprovidespermissionedorprivateaccesstoblockchain
+dataandsmartcontractsandmaintainsinteroperabilityandcompatibilitywiththe
+Ethereumecosystem.
+PAGE 7
+Appl.Sci.2025,15,6596 7of42
+Finally,itisworthindicatingthatEthereum’sclientslikeGethofferedthepossibility
+ofalternatingbetweenPoWandaspecificimplementationofPoAcalledCliqueinprevious
+versions. Thankstosuchafeature,inthisarticleitwaspossibletocomparePoAandPoW
+inafairwaythroughmultipletests,whicharelaterdetailedinSection5.
+Itisimportanttonotethatthescopeofthisarticleiscenteredinaresourceconsumption
+analysisbetweenPoAandPoW,aimingatquantifyingtheresourcesavingsofusingan
+energy-efficientconsensusprotocol. Consequently,otheressentialaspectsofblockchain
+performance such as scalability or security are beyond the scope of this work and are
+thereforenotexaminedindetail. Nevertheless,recognizingtherelevanceofthesetopics,
+wehaveincludedselectedreferencestoguideinterestedreaderstowardfurtherexploration.
+For instance, in [47], the authors conduct a more extensive performance analysis
+and comparison of the three main algorithm implementations of PoA: Clique, Istanbul
+ByzantineFaultTolerance(IBFT)2.0andQuorumByzantineFaultTolerance(QBFT).This
+comparisonwasperformedintermsoftransactionthroughput,latency,resourceutilization
+andscalabilitywithinaHyperledgerBesuprivatesetting. Theauthorsfindthattheblock
+sizeisoneofthemostsignificantvariableswhenitcomestoperformance,whichisafact
+thatwasalsovalidatedinSection5. Althoughref. [47]providesvaluableinsightsintothe
+impactofPoAalgorithmsonvariousparameters,theworkhascertainlimitationswhen
+itcomestoassessingtheirpracticalapplicabilityinreal-worldenvironments,specifically,
+networkscomprisingtensofvalidatorsandthousandsofgeographicallydistributednodes.
+In[48],theauthorsexplorescalability,arguingthatasthenumberofauthoritiesgrows,
+transaction throughput in Aura and Clique drops significantly. They find that Clique
+achievesthegreatestavailability,Auraensuresthemostrobustsecurity,andtheirsolution
+deliversthequickesttransactionprocessingalongwiththeshortestconsensustime.
+In addition, future researchers and developers should be aware of the security of
+vanillaPoAalgorithms. Forexample,inordertopreventkeycompromise,redundancycan
+beintroducedbyreplicatingkeysacrossmultiplenodesandconductingroutingfailure
+tests to identify compromised nodes [49]. In [50], a comparison of PoA and Practical
+ByzantineFaultTolerance(PBFT)ismadeintermsofconsistency,availabilityandpartition
+tolerance(CAP),findingoutthataPBFTalgorithmismoresuitablethanPoAforpermis-
+sionedblockchainsdeployedovertheinternet. However,PBFTisnotdesignedtoscale
+outsideasmallnetwork,asitreliesonaleadernodetocoordinateconsensus,andasthe
+numberofnodesincreases,communicationandcoordinationbecomemuchmorecomplex
+andslower[48]. Accordingto[51],PoAhastwomainsecurityvulnerabilities: network
+synchronizationandpotentialcentralizationofauthorities. Forexample,clocksynchro-
+nizationissuesmaysplitthenetworkintotwogroups. Thegroupwiththemajorityof
+authoritiesneededtomakedecisionswouldhavetheabilitytooutvotetheothergroup.
+On the other hand, the fact of having a limited number of identified authorized nodes
+tovalidateblocksgeneratesadegreeofcentralizationthatcannotbedismissed. Infact,
+PoAsacrificessomesecurityandfaulttolerancetoachievesimpler,fasterconsensuswith
+knownvalidators,whilefullByzantineFaultTolerance(BFT)algorithmsprovideastronger
+guarantee against malicious participants. This is why PoA is considered less robust in
+adversarialenvironments,wherecollusion,andthereforecentralization,ismorelikelyto
+arise[48].
+Toreducetheprobabilityofcollusion,furthermechanismsneedtobeadded. Forex-
+ample,in[48],theauthorsproposetoaddaVerifiableRandomFunctiontotheauthority
+electiontointroducerandomnessintheauthorityselection. Asitwasmentioned,therisks
+of PoA greatly depend on the type of network. For example, for IoT networks, the au-
+thorsof[52]proposeanimplementationofCliquethatenablestosubstitutedormantor
+misbehavingvalidatornodesbyredundantonestoavoidcentralizationandslowblock
+PAGE 8
+Appl.Sci.2025,15,6596 8of42
+production. In[53],theauthorsproposeapermissionedblockchainsystemforclustered
+WirelessSensorNetworks(WSNs)usingPoA.Itintroducestwomaininnovations: (1)an
+energy-aware PoA mechanism that rotates block proposers to extend network lifetime,
+and(2)aMulti-LevelBlockchainModel(MLBM)thatorganizesWSNclustersintolocaland
+masterblockchains. Eachclustermaintainsitsownblockchainandperiodicallysubmits
+block headers to the main chain, improving data integrity and block production. The
+obtainedresultsshowthattheproposedapproachoutperformstraditionalPoAinboth
+networklifetimeandblockproduction.
+After reviewing the state of the art, it can be concluded that, in general, vanilla
+algorithmsofPoAarecurrentlynotsufficientlyrobusttobeimplemented“asis”inpro-
+duction systems, and that countermeasures adapted to the specific domain need to be
+implemented. Forexample,across-domainapproachwouldtypicallyimplyadynamic
+validator selection based on specific parameters (e.g., reputation, security score, online
+aging,performance[54,55]).
+2.4. BlockchainforDocumentVerification
+Certificate forgery is a problem that has been previously addressed by different
+blockchain-based solutions [56–60]. For instance, Tellew and Kuo proposed to manage
+healthcaretrainingcertificatesthroughtheuseofsmartcontractsandablockchaincalled
+CertificateChain[61]. Specifically,theauthorsexploredthefeasibilityofstoringfullfiles
+intotheblockchainbybreakingthemintoslices. Todemonstratethefeasibilityofthepro-
+posedapproach,CertificateChainwasevaluatedintermsofscalabilityandperformance.
+Theobtainedresultsshowthattheoperationofthesystembecomesunviableinmainnets
+(i.e.,fullyoperationalblockchainnetworks)wherethesizeofthetransactionsisdirectly
+proportionaltothetransactioncosts,butitcanworkwellinprivateblockchains.
+Regardingacademicfraud,therearecurrentlymanystudiesandproofsofconcept
+available,manyofwhichhavebeenanalyzedbytheliterature[7,62].Forinstance,theMas-
+sachusetts Institute of Technology (MIT) [8] developed an application where students’
+diplomaswerestored,managedandverifiedthroughtheBitcoinblockchain. However,
+Bitcoinlimitssignificantlythepotentialusecasesofthiskindofapplicationsincomparison
+tootherblockchainslikeEthereum[13]. Forexample,Greschetal.[25]tookadvantageof
+Ethereumandstoredencryptedstudentdiplomasintheirblockchain. Insuchasystem,the
+verificationonlyconsistsofencryptingtheprovideddiplomaandthencheckingwhether
+theresultanthashmatchesoneofthehashesstoredintheblockchain.
+Turkannovicetal.[63]proposedamoreglobalapproachthataimstobeusedacross
+European universities. The proposed system is based on the use of a token akin to the
+Europeancredits(EuropeanCreditTransferandAccumulationSystem,ECTS)andona
+verificationprocessthatconsistsincheckingtheamountoftokensofastudent. Asthe
+authorspointout,thesystemcouldbefurtherimprovedbyintroducingthestandardization
+oftheARsamonguniversities.
+Chenetal. [4]proposedtouseverifiablecreditsincross-universitycourses. Thus,
+thecreditsearnedbythestudentsandthehashvalueoftherecordswouldbestoredin
+ablockchain. Moreover, datawouldbemaintainedjointlybytheuniversities, andone
+universitywouldbecapableofverifyingthefinalexaminationofstudents,thusrecognizing
+thecreditsfromotheruniversities,andatthesametime,effectivelyprotectingstudents’
+privacyusingEllipticCurveDigitalSignatureAlgorithm(ECDSA).Inthedescribedsys-
+tem,theproposedarchitectureisconceivedtomakeuseofaconsortiumblockchainlike
+HyperledgerFabric,whichcanoutperformotherrelevantsolutionsintermsofcostand
+security[64–66].
+PAGE 9
+Appl.Sci.2025,15,6596 9of42
+In[67],theprocessoffetchingtheacademiccertificateisenforcedbyseveralsmart
+contracts,andtheacademicdataisstoredonacentralizedsubsystemtocomplywiththe
+GeneralDataProtectionRegulation(GDPR).Thesmartcontractcanbeusedbytheholder
+of the academic certificate to grant or revoke access to third parties. The same authors
+tookasimilarapproachin[68],usingtheblockchainsmartcontracttocreateNon-Fungible
+Tokens(NFTs)that,whenissued,allowowners(e.g.,third-parties)toaccessstudent’sdata.
+The authors provide a novel approach to GDPR compliance with [67,68], but the main
+focusoftheseworksistheacademiccertificateordiploma.
+Itisalsoworthmentioningthatonlyafewpreviousworksproposefullydecentralized
+approaches. Forinstance,inthesystemdescribedin[69],anadministratorisresponsible
+forencryptingthestudent’sdata,whicharethenuploadedtoIPFS.Thesedataneedto
+betamper-proofandnotmodifiable,sociphertextsareuploadedtoablockchainsotheir
+authenticitycouldbeverified. Theencrypteddatacanbedecryptedanddisplayedtothe
+studentfromIPFSusingthepropercredentials. Unfortunately,in[69]noimplementation
+detailsareprovided,andthesystemusesthemainnetofEthereum,whichsignificantly
+degradesperformanceandusability. In[70],theprogressofanARisconsidered,asthey
+createasmartcontractcalled“Progress,”whereauniversitywiththeappropriateaccess
+levelintheplatformrecordseventsonlyinrelationtoitsstudents.However,thecentralized
+databaseisnotbackedupbyanOracle,andthecodeisnotopen-source.
+Asareference,Table1comparesthefeaturesofsomeofthemostrelevantstate-of-
+the-art blockchain-based solutions with the ones provided by the system presented in
+thisarticle. AsitcanbeobservedinTable1,thereareothersolutionsaimedatverifying
+certificates and academic data, but only a few of them have been explicitly devised to
+verifytheprogressionoftheindividualactivitiescarriedoutbyastudentthroughouta
+subjectoracourse. Moreover,althoughmanysystemssupportthestorageofoff-chain
+data, unfortunately such information is in general stored in centralized legacy systems
+(e.g.,universitylocaldatabases),whicharepronetocyberattackslikeDoSattacks,leaksor
+untracedmodifications. Furthermore,mostsystemsprovideintheirrespectivearticlesa
+gooddescriptionoftheirinnerworkings,butonlysomeofthemquantifytheirperformance
+andbarelynoneconsidersenergyconsumption(speciallyforlow-powerdevices). Finally,
+itisalsorelevanttopointoutthatmanyoftheplatformsarenotavailableasopen-source
+software,althoughsomeofthemhaveanofficialGitHubrepository.
+Therefore, after a thorough review of the state of the art, it was not found any
+blockchain-basedsolutionthatprovidedtogetherallthefeaturesofthesystempresented
+inthisarticle.
+PAGE 10
+Appl.Sci.2025,15,6596 10of42
+Table1.Comparisonoftheproposedworkwithsomeofthemostrelevantstate-of-the-artsystems.
+Criterion
+Verificationof
+Verified Verification Consensus Decentralized Multi-Node Performance Low-Power
+Progressing Blockchain IPFSSupport OpenSource
+Documentation Method Protocol Off-ChainStorage Evaluation Evaluation Evaluation
+Activities
+Platform
+Ethereum ✓ ×
+(designedfor (butallcodeis
+CertificateChain[61] Heal c t e h r c t a ifi re ca tr te a s ining Per to m w an e e b n s t it l e ink × privatenetworks, PoW × × n ( o u d p es t ; o te 2 s l t o e c d al in Throughput × availablein
+testedinRopsten) Zenodoand
+Ropsten)
+GitHub)
+× × ×
+MITBlockcerts[8] Digitalcredentials T w h e r b o s u i g te h (no b n u a t ti c v o e u s ld up b p e ort, Sup b p lo o c r k ts ch m a u in lt s iple u D s e e p d e b n l d o s ck o c n h t a h in e bu ( t of n f o -c n h a a t i i n v s e t s o u ra p g p e o , rt sup (n p o o t rt n , a b t u iv t e can ✓ × × ✓
+implemented) foritsdecentralization) be
+implemented)
+×
+Univ B er lo si c t k y c o h f a Z in urich High d e ip r l e o d m u a ca s tion T w h e r b o s u i g te h × Ethereum Notspecified bu ( t of n f o -c n h a a t i i n v s e t s o u ra p g p e o , rt × × × × ×
+(conceptualdesign)[25]
+foritsdecentralization)
+×
+Requiresto ✓
+EduCTX[63] Highe c r re e d d i u ts cation implementan (atcreditlevel) ARK DPoS bu ( t of n f o -c n h a a t i i n v s e t s o u ra p g p e o , rt × × × × ✓
+API
+foritsdecentralization)
+Chenetal. Academicrecords im R p eq le u m ir e e n s t to an ✓ HyperledgerFabric Notindicated ✓ × × × × ×
+(conceptualdesign)[4] (atactivitylevel) (proposed) (proposed)
+API
+Sultanaetal.[69] Academiccertificates Through × Ethereum PoW ✓ ✓ ✓ Throughput, ✓ ×
+website latency
+× × ×
+Requiresto
+PriFoB[71] Digitalcredentials implementan (nonativesupport, Proprietarypublic PoA (off-chainstorage, × ✓ Throughput, × (butcode
+butcouldbe permissioned butnonativesupport latency availablein
+API
+implemented) foritsdecentralization) GitHub)
+Academicrecords ✓ Performance,
+ThisWork (atactivitylevel(e.g., T w h e r b o s u i g te h ✓ Ethereum PoWandPoA ✓ ✓ (upto16local latency,gas ✓ ✓
+exam,lab)) nodes) limit
+PAGE 11
+Appl.Sci.2025,15,6596 11of42
+2.5. OngoingEffortsinStandardizationandInteroperability
+TheWorldWideWebConsortium(W3C)standardsforDecentralizedIdentities(DIDs)
+and Verifiable Credentials (VCs) represent a promising approach that could transform
+interactionsforindividuals,applicationsandseveralindustrialdomains[72].Theacademic
+credential verification is a paradigmatic use case for this novel identity management
+standard. Infact,thesolutionproposedinthisarticleallowsfordirectintegrationofDIDs
+andVCs. Specifically,theuseofDIDsandVCsforanacademicverificationsystemwould
+requireanissuer(e.g.,auniversity)toissueaVCforholders(e.g.,astudent),allowing
+verifiers(e.g.,third-parties,companies)toverifysuchVC.
+The issuer has its own DID, which represents the organization identity. When a
+studentreachesamilestone(e.g., completingadegree), theuniversityissuesaVCthat
+includesthecorrespondingmerits,signedwiththeprivatekeyassociatedwithitsDID.
+ThecompleteVCisstoredoff-chain(e.g.,inadecentralizeddatabase)anditshashwould
+bestoredontheblockchain. ToverifythisVC,athirdpartycancheck:
+• ThattheVC’sDIDistheDIDoftheuniversity.
+• ThevalidityoftheVC’ssignatureusingtheuniversity’spublickey.
+• TheVC’shash,whichiseffectivelystoredontheblockchain.
+AsitisdetailedinthenextSections, theapproachproposedbytheDIDsandVCs
+standardsissimilartotheoneofthesolutiondescribedinthisarticle,soitsfutureadapta-
+tiontotheuseofVCsandDIDsisstraightforward. Infact,severalpapershavealready
+demonstratedsimilarapproaches,showingthepotentialapplicabilityofDIDsandVCsto
+diversescenarios[73,74].
+Finally,itisworthmentioninginitiativessuchastheElectronicIdentification,Authen-
+ticationandTrustServicesRegulation(eIDAS)[75]ortheEuropeanBlockchainServices
+Infrastructure(EBSI)[76],whichareanongoingefforttoprovidethenecessaryinterop-
+erabilityforthecreationofcross-borderplatformsthatcanbeformedbyagreatnumber
+ofstakeholders(e.g.,privatecompanies,academicinstitutions). However,thepresence
+ofsuchinitiativesintheliteratureisscarce[77]. Fortheinterestedreader,Tanetal.[76]
+provide a comprehensive review on these initiatives, showing that such interoperabil-
+ityrequiresnotonlyacompleximplementation, butalsoabigeffortfromthedifferent
+institutionstoimplementasuccessfulEuropeanplatform.
+2.6. RegulatoryComplianceRegardingtoDataPrivacy
+Despitethepotentialusecasesofblockchaininfieldslikeeducation,healthcareor
+industry,theconcernofprivacyandregulatorycomplianceofDLTsisarelevantproblem
+thatiscurrentlyunderdiscussion[78,79]. Forinstance,accordingtotheGDPR,storing
+datainpermanentstoragesubsystems(e.g.,IPFS,OrbitDB,DLTs),evenifencrypted,is
+forbidden. Totacklethisproblem,authorslikeVonEitzenetal.[68]proposetouseNFTsas
+keystoaccessthestoredacademicinformation. Withsuchamechanism,storingprivate
+data (e.g., grades, names and surnames) on-chain is avoided and the blockchain smart
+contractsareusedtodefinetheNFTs. Thus,theacademicinstitutionisabletolimitthe
+accesstothesharedinformationwiththirdpartiesaccordingtothestudents’preferences.
+Thesourceofthedatakeepsbeingattheuniversity’scentralizeddatabase,sotheapproach
+ofthissolutioniscompatiblewithexistingsystems.
+Zero-Knowledge Proofs (ZKPs) [80] can enhance blockchain by enabling privacy-
+preserving verification without revealing data, resolving many identification processes
+whilekeepingsensitiveinformationconfidential[81]. Asaresult,ZKPshaveunlocked
+manynewapplicationsindecentralizedsystems[82]. Theproof-of-conceptpresentedin
+thisarticlewasdesignedtobeeasilyenhancedbyZKPs,asitisdescribedasfollows:
+PAGE 12
+Appl.Sci.2025,15,6596 12of42
+Letthecasewhereathird-partywantstoconfirmthatastudentcompletedhis/her
+degree. Thestudentwantstoprovethat"theComputerSciencedegreewassuccessfully
+completed"withoutrevealingotherpersonaldetailsincludedintheAR:
+AR: The full Academic Record (i.e., Name: Alice, ..., DegreeCompleted: true).
+Thus, ARcanbestructuredas:
+AR =Alice|...|true
+K: Acryptographichashfunction(e.g.,SHA-256).
+H = K(AR): ThehashoftheAR.Forinstance:
+H = K(AR) =3ac225168df54212a25c1c0...
+Thehash H ispublishedontheblockchain. Thenastudentmayneedtoprovethe
+followingstatementwithoutrevealinganyotherpartof AR:
+“Iknowanacademicrecord ARsuchasthatK(AR) = Hand AR =true.”
+DegreeCompleted
+AZero-KnowledgeProof pisgeneratedthatprovesthisstatement:
+p =Prove(AR,H,AR =true)
+DegreeCompleted
+Thestudentorinstitutionpublishes:
+TheARhashH = K(AR)
+TheZero-KnowledgeProof p
+Thepublicstatement: “ThecommittedARindicatesthatthedegreeiscompleted.”
+Thenanyonecanverify:
+Thattheproof pisvalid,
+ThatitcorrespondstothecommitmentH,
+ThatitconfirmsthattheDegreeCompletedfieldistrue,
+Withoutlearninganythingelsein AR
+Verify(p,H,“DegreeCompleted=true”) =true
+WiththisviableimplementationofZKPs,thestudentisabletoproveoneofhis/her
+merits. Moreover,thisselectivedisclosuregivesstudentstotalcontroloftheirdata,com-
+plyingwiththeGDPR.
+WithoutshowingthecompleteAR,thirdparties(e.g.,employers,companies)caninde-
+pendentlyverifytheclaimtruth. However,thisimplieshavingtheARstoredsomewhere.
+AsnopersonaldatacanbestoredindecentralizedsubsystemsaccordingtotheGDPR,
+aninitialapproachofthisZKP-baseddesignwouldimplyhavingsuchARsinacentralized
+subsystem. Thiscanbeseenasaninitialstepwherecurrentcentralizedacademicsystems
+couldbecomplementedwithaZKP-basedverificationsystemwithoutrequiringacomplete
+movetowardsadecentralizedapproach.
+3. DesignoftheProposedSystem
+3.1. CommunicationsArchitecture
+Figure1showsthecommunicationsarchitectureoftheproposedsystem,whosemain
+subsystems(highlightedingreeninFigure1)are:
+PAGE 13
+Appl.Sci.2025,15,6596 13of42
+• DecentralizedApp. Theapplicationenablesusersandprofessorstointeractwiththe
+blockchainthroughasimpleinterface. StudentscanseethecurrentstateoftheirARs,
+whereasadministratorshavetheabilitytoupdatethem. Inaddition,thissubsystem
+providesaninputfieldthatcanbeusedbyanyuserthatwantstoverifyanAReasily.
+• Blockchain. It keeps the traceability of the students’ ARs through their hashes.
+Withthisstrategy,theamountofinformationstoredintheblockchainissignificantly
+reduced,butitrequireskeepingrawinformationoutsidethechain(off-chain). This
+increases transaction speed and cost savings, since operational cost decrease (e.g.,
+thegasspentonEthereum-basedapplicationsisreduced).
+• DecentralizedDatabase. Thisdatabasestorestheprivateinformationofprofessors
+and students in a decentralized manner, as well as their public keys. The DApp
+interactswiththisdatabaseinordertologinstudentsandadministrators,andallows
+fordetectingnewchangesintheARs. Itisimportanttonotethatsomedecentralized
+databaseslikeOrbitDBstoretheinformationinplainbydefault[83],sodevelopers
+havetotakeprivacy-protectionactionstocomplywithlawsregardingdataprivacy.
+Figure1.Relationshipsbetweenactorsandsubsystems.
+Figure1alsoshowsthedifferentactorsthatinteractwiththesystem(highlightedin
+purple),whoare:
+• Students. Onceregistered,studentsareabletoseetheevolutionoftheirARsafter
+theirperiodicexamsandcourses. Wheneverastudentneedsit,his/herARcanbe
+downloaded(typicallyinaPDFfile)andsharedwithathird-party,likeanorganization
+interestedinhiringhim/herthatwantstovalidatethestudentacademicmerits.
+• Administrators. Afterexams,professorsregisterthemarksobtainedbythestudents
+inthedecentralizeddatabase. However,suchmarksneedtobeverifiedbeforegetting
+traced in the blockchain. Administrators can be seen as permissioned professors,
+who are responsible for looking into mark changes and update the hashes in the
+blockchain. Specifically,thedevelopedDAppdetectswhentheARsstateischanged
+bytheprofessorsandcreatesalistwiththeupdatedARs,whichwillbeshowntothe
+administrator(e.g.,totheheadofthedepartmentortoapersonthatworksforthe
+university/schooladministration)and,ifhe/sheapprovesthechanges,he/shewill
+createatransactiontoupdatetheARhashesontheblockchain. Suchanupdatecanbe
+performedindividuallyforeachARorinbatch(i.e.,forseveralARsatthesametime)
+toacceleratetheprocess. Itisimportanttonotethat,asitwaspreviouslymentioned,
+eachtransactiononlyuploadstheARhashtotheblockchain(nottheARrawdata).
+• Third-party. ItisanyexternaluserthatwantstoverifythevalidityofanAR.Thisis
+simplyperformedbyuploadingtheprovidedARdocumenttotheDApp,whichwill
+PAGE 14
+Appl.Sci.2025,15,6596 14of42
+showalmostinstantlywhethertheintroducedARispartoftheblockchainornot(by
+comparingitshashwithallofthehashesstoredintheblockchain).
+To deploy the devised architecture, every participating entity needs a full node to
+interactwiththeblockchain. However,theprocessofsettingupafullnodeisnotstraight-
+forwardformostusers. Asthiswouldnotfavortheadoptionoftheproposedsolution,
+thereareotherwaystoaccesstheblockchainsuchasusingnodeproviders. Forinstance,
+therearethird-partyintermediateservicesthatprovidealreadyconfiguredfullnodesable
+tointeractwiththeDAppandwiththeblockchainnetwork[84]. InthecaseofMetamask
+wallets[85],theyalreadyusetheseservicestoemittransactions,sosimplyusingaMeta-
+maskwallethidesthecomplexityoftheinfrastructuretonon-technicalusersalthoughit
+presentsotherlimitationsfromanusabilitystandpoint,asitwillbediscussedinSection4.3.
+Figure2providesalow-levelperspectiveofthethreemainsubsystemsoftheDApp
+andhowtheycommunicate. SuchaFiguredepictsanarchitecturethatfollowsaRemote
+ProcedureCall(RPC)model,wheretheDAppistheclientandtheRPCnodeistheserver.
+TheclientjustsendsrequeststotheRPCnode,allowinganeasyreal-timeinteractionwith
+theblockchaindata.
+Figure2.MainsubsystemsoftheproposedDAppandtheirinterconnections.
+3.2. MainFunctionalityoftheSystem
+3.2.1. EthereumAuthentication
+Inordertodescribehowuserauthenticationisperformed,itmustbefirstindicated
+thatthestateofanEthereumblockchainconsistsofaccountsandcontracts. Useraccounts
+arerepresentedbyprivate(SK)andpublickeys(PK),whicharenecessarytointeractwith
+theblockchain. Wallets[84,85]allowuserstoeasilygenerateaccountstosignmessages,
+holdassetsorperformtransactionsinthenetwork.
+ToaccessanAR,itisnecessarytologinintotheDApp.Amongthedifferenttechniques
+tologinusersintoWeb3applications,thedevelopedapplicationimplementsastandardized
+loginsystemthatinvolvesasignatureverificationusinganECDSA[86]todeterminethat
+thePK/SKholdsthelegitimacyoftheuser. Forsuchapurpose, theuserneedstosign
+astringwithhis/herSK,resultinginacipheredstring. Then,tomakesurethattheuser
+isthelegitimateholderoftheSK,he/sheneedstointroducetheaforementionedstring,
+thecipherstringandhis/herPK.Withthesethreevalues,theDAppcandeterminewhether
+theuserusedhis/herSKtosignthemessage,withoutactuallyknowingorstoringtheSK.
+3.2.2. AccesstotheARs
+Allstudentshavetheirdatastoredinthedatabase,sotheirARsarelinkedtotheir
+PKs. However,initially,ARhashesarenotincludedintheblockchain. Forsuchapurpose,
+everystudenthastoaskforaninitialtransactiontogethis/herARhashtrackedbythe
+PAGE 15
+Appl.Sci.2025,15,6596 15of42
+blockchainthefirsttimetheyloginintotheDApp. OnceaDAppadministratorperforms
+suchaninitialtransaction,theresultingtransactionhashwillbeappendedtothestudent
+ARinthedatabase(i.e.,aflagthatindicatesthattheARistrackedintheblockchain). Thus,
+aftertheinitialtransactiontheARcanbedisplayedtothestudentuponrequest. Forthe
+sake of clarity, the previously described process is illustrated in the sequence diagram
+showninFigure3,whereOrbitDBisthedecentralizeddatabase.
+3.2.3. ARUpdate
+After every exam period, professors update student ARs with the corresponding
+marks. Thesechangesneedtobeconfirmedbyagroupofadministrators. Eventhoughthe
+implementationprovidedinthepublicopen-sourcerepository[26]justusesoneadminis-
+tratoraccountfordemonstrationpurposes,itisnecessarymorethanonefortheupdate
+processinarealdeployment. Themoreadministratorsvalidatingtheseupdates,theless
+thechancesoftamperingorbribery.
+TheadministratorswillhaveaccesstoallthemodifiedARsofthedatabase. Once
+checked by the administrator, a transaction is performed to update the ARs stored in
+theblockchain(i.e.,theARshashesareupdated). Allblockchaintransactionsarepublic,
+so anyone with access to a web browser-based block inspector can see the transaction
+information[87]. Allthepreviouslydescribedupdatingprocessisdetailedstep-by-stepin
+thesequencediagramshowninFigure4.
+Figure3.IssueofanARforthefirsttime.
+PAGE 16
+Appl.Sci.2025,15,6596 16of42
+Figure4.ARupdateprocess.
+3.2.4. ARVerification
+StudentscandownloadandsharetheirARswithanythird-partyinordertoprove
+theirmerits. AsitisillustratedinFigure5,theverificationprocesssimplytakestheARfile
+(introducedbythethird-party)andcheckswhetheritscorrespondinghashisstoredinthe
+blockchain. Ifsuchahashmatchesanyofthestoredhashes,thenthesystemcanconfirm
+thattheARistrackedbytheblockchain;therefore,itisvalidandtamper-proof.
+Figure5.ARverificationprocess.
+PAGE 17
+Appl.Sci.2025,15,6596 17of42
+4. ImplementationoftheSystem
+4.1. DApp
+The main functionality of the DApp described in Section 3.2 was implemented
+asfollows:
+• Authentication. Theapplicationfirstaskstheusertoverifyhis/heridentitythrough
+his/herMetamaskwallet(illustratedinFigure6). Then,userscansignthemessages
+or the transactions that will be submitted to the network (an example is shown in
+Figure7).
+• ARaccess/firstissue. AfterasuccessfulPK/SKverification,theapplicationwilllook
+forthestudent’sPKintheoff-chainstorage.Notethat,asitwaspreviouslymentioned,
+thestudent’sdatamustbealreadypresentinthedatabase(i.e.,theARdatabaseis
+indexedbythePKs,astheyareuniquevalues). Oncefound,theapplicationchecks
+thetransactionhashofthestudent’sAR.Ifthetransactionhashfieldisnotempty,
+thentheARisalreadyrecordedintheblockchain,sotheapplicationcandisplaythe
+ARtothestudentdirectly(anexampleofaretrievedARrecordisshowninFigure8).
+Onthecontrary,ifthetransactionhashfieldisempty,thatmeansthattheARisstored
+inthedatabase,butitisnotrecordedintheblockchain. Therefore,theadministration
+wouldperformatransactiontotraceitintheblockchainforthefirsttime.
+• ARupdate. AnyslightmodificationontheARfilewillcompletelychangeitshash.
+Therefore,anewhashrepresentsanARupdate(oranewAR)thatisnottracedin
+theblockchain. Whenthishappens,theapplicationaddstheAR(andalltheupdated
+ARs) to a ‘pending AR list’. This list of ARs is what the administrator will see on
+his/herinterface(anexampleisshowninFigure9),waitingtobeconfirmedafterthe
+validationprocess.
+• ARverification. Asitwaspreviouslymentioned,astudentcandownloadhis/her
+ARtoshareitwiththirdparties,typically,anentitythatwantstoverifyaCV.Such
+a downloading can be performed through a link that is enabled once the student
+has gained access to his/her information (such a link can be observed at the top
+of Figure 10). Then, the mentioned third-party would validate the CV merits by
+introducingtheARfileintotheapplicationthroughthemenushowninFigure11.
+Theverificationprocessisveryfast(justafewseconds),astheapplicationonlyneeds
+toencrypttheAR(usingthekeccak256function)andthentocheckwhetheritshash
+matchesoneofthehashesstoredintheblockchain.
+Figure6.MetamasksignaturerequestintheDApp.
+PAGE 18
+Appl.Sci.2025,15,6596 18of42
+Figure7.MessagesignedsuccessfullywiththedevelopedDApp.
+Figure8.ExampleofaretrievedARshownbytheDApp,whereseveralsubjectsarenotyetevaluated.
+Figure9.PendingARlistshowntotheadministrator.
+PAGE 19
+Appl.Sci.2025,15,6596 19of42
+Figure10.Aftertheupdatingprocess,studentscanseetheaddedmarks.
+Figure11.SuccessfulverificationofanAR.
+4.2. SubsystemImplementation
+4.2.1. BlockchainLogicSmartContract
+Thecoreoftheblockchain-basedsystemreliesonasmartcontractthatmakesuseof
+twoessentialfunctions. Thefirstoneisthe‘store’function,whichintroducestheARhash
+toanarray. Thesecondoneisthe‘check’function,whichverifieswhetherthesubmitted
+hashispresentonthearrayornot. Notethatthecriticaloperationinthesmartcontractis
+the‘check’function,whichwillbeexecutedbythird-partyproviderswhowanttoverify
+specificmerits. Theexecutionofsuchanoperationischeap,energyefficientandveryfast,
+becauseitisasimplereadfromtheblockchain[88],whichmakesitsuitableforcontexts
+withagreatnumberofread-typerequests(asitwillbeillustratedinSection5). Similarly,
+itcanbeeasilyinferredthatthegasconsumptionofthe‘store’functionwillbeminimal.
+Precisely,suchafunctionjustinvolvesasingleSSTOREoperationontheEVMtosetthe
+valueofahashtotrue. Theefficiencyofsuchawriteoperationwillbedemonstratedin
+Section5bydeployingthecontracttoapublictestnet.
+The technique used in the proposed smart contract provides a flexible verification
+mechanismapplicabletomanykindsofdomainswheredataneedtobemonitoredcontin-
+uously. Infact,thistechniqueisalsousedtotrackthehistoryofsmallblockchainsthrough
+their Merkle trees (i.e., their state). This architecture is called a dual-chain system [46],
+whereaprivatenetworkorsidechaincouldbedevotedtostoreacademicdata(i.e.,ARs
+hashes),andapublicblockchaintoregistertheMerkletreesofsuchaprivateblockchain.
+Toverifythesecurityofthedevelopedsmartcontract, itwasevaluatedusingtwo
+widelyrecognizedtoolsforsmartcontractauditing: Slither[89]andMythril[90]. Theob-
+tainedresultsindicatethatnoadditionalsecuritymeasuresarerequired,sincethecurrent
+method of storing hashes is sufficiently robust against potential attacks. The security
+challengesmayariseonotheraspectsoftheapplicationthatneedtobeaddressedfora
+production-readydecentralizedplatform. Forexample,theuseofthesamesetofkeysmay
+increasetheriskofphysicallinkabilityofastudenttohis/heraddress[91]. Moreover,cases
+oflostorstolenkeyshavetobeconsideredinaproductionenvironment. Furthermore,
+PAGE 20
+Appl.Sci.2025,15,6596 20of42
+ifthirdpartiesdonotmanagetheARprovidedbyastudentcorrectly,thereisariskofdata
+leak. ThiscanbepreventedasdescribedinSection2.6,whereselectivedisclosurethrough
+ZKPspermitscomplyingwiththeGDPR.TheauthorizationcontroloftheDAppshould
+alsobeenforced,asonlyauthorizedaccountsshouldbeabletoconfirmthechangesinthe
+database. Thisdemandsathoroughcontrolaccessthatcanbeachievedbyintroducinga
+smartcontractforrolemanagement[92]tocomplywithcurrentsecuritystandards.
+4.2.2. DecentralizedDatabase
+OrbitDB[23]wasselectedasdecentralizeddatabase. ItisbasedonIPFSandprovides
+aneasywaytostoreandretrieveinformationthroughCreate,Retrieve,Update,Delete
+(CRUD)operators. Thedecentralizeddatabaseoperatesinasimilarwaytoablockchain,so
+everypeerinthenetworkhasasynchronizedviewofthedatabase. Moreover,thestored
+dataarescatteredamongtheparticipatingpeersandaretrackedbyanaddressandahash
+table. OrbitDBoffersdevelopersfivepredefinedtypesofdatabases(log,feed,keyvalue,
+docstoreandcounter),eachwithitsownAPIandCRUDoperators. Thedocstoredatabase
+storesinformationwithJSONformat,soitisagoodfitformanagingstructureddata. Or-
+bitDBdatabasesalsoprovideacontrolaccesssystemtomanagetheread/writepermissions
+oftheusers. However,itmustberemarkedthatdecentralizeddatabasessuchasOrbitDB
+donotimplementprivacybydefault[83],sodevelopershavetotakeprivacy-protection
+actionstoachieveregulatorycompliance.
+ItmustbeindicatedthatOrbitDBperformancecanbetestedintermsofresponsetime.
+Althoughsuchanevaluationisoutofthescopeofthisarticle,theinterestedreaderhas
+further information in [93], where OrbitDB was used for a healthcare DApp. In such a
+paper,OrbitDBnodesweredeployedlocallyandremotely(inFogandCloudcomputing
+environments), anditwasfoundthatresponsetimeswereintheorderofmilliseconds,
+which demonstrates that OrbitDB is suitable even for scenarios where response time
+iscritical.
+4.3. UsabilityandUserExperience
+A well-designed User Experience (UX) is crucial for the widespread adoption of
+DLT-based applications. The development of such applications is usually challenging
+because, beyondadheringtoestablishedbestpracticesandmodernstandards(suchas
+user-centricdesign,intuitivenavigation,consistencyorresponsiveness),itmustalsoensure
+thatinteractionswithDLTsareasseamlessandtransparentaspossibletoencourageuser
+adoption [94]. Since the solution proposed in this article was conceived as a technical
+demonstrationforpractitioners,developersandresearchers,noUIframeworkswereused.
+Inaddition,thenumberofinterfaceelementsandavailableoptionswaskeptassmallas
+possibletocreateaneasy-to-useverificationsystem.
+In order to evaluate the UX of the developed interface, an exploratory assessment
+wascarriedouttoobtainfeedbackfrompotentialusersoftheplatform. Theinterviewees
+represented a range of backgrounds, encompassing the three different roles: students
+(aged18–25),professors(aged28–35),administrators(aged35–40)andhumanresource
+managers (aged 35–40). The list of available tasks for the students, professors and the
+humanresourcesmanagertoevaluatetheapplicationisshowninTables2, 3and4, re-
+spectively. Thegroupsamplesizewassmall,buttheirfeedbackwasreallyvaluablefor
+obtaining an initial exploratory understanding of the UX and for identifying potential
+issuesatanearlystage.
+PAGE 21
+Appl.Sci.2025,15,6596 21of42
+Table2.Evaluationtasksforstudents.
+No. Task Explanation
+1 InstallMetamask ClickonthelinktoinstallthebrowserextensionofMetamask.
+2 Createanaccount UseMetamasktocreateanEthereumaccount.
+3 ChangetheEthereumnetwork OpenMetamaskandchangetheEthereumnetworkoftheaccountfrom
+theMainnettoatestnet.
+4 ConnectMetamaskwiththeDApp UsethebuttonConnectwithMetamasklocatedatthetoprightcornerof
+theDApp’swebsite.
+5 Signamessage Authenticatebysigningamessageandfillingthreeinputfieldsinthemenu.
+7 VisualizeARs AccesstheARsdetails.
+8 DownloadARs GetthefileoftheaccessedAR.
+Table3.Evaluationtasksforadministrators.
+No. Task Explanation
+1 InstallMetamask ClickonthelinktoinstallthebrowserextensionofMetamask.
+2 Createanaccount UseMetamasktocreateanEthereumaccount.
+3 ChangetheEthereumnetwork OpenMetamaskandchangetheEthereumnetworkoftheaccountfrom
+theMainnettoatestnet.
+4 ConnectMetamaskwiththeDApp UsethebuttonConnectwithMetamasklocatedatthetoprightcornerof
+theDApp’swebsite.
+5 Signamessage Authenticatebysigningamessageandfillingthreeinputfieldsinthemenu.
+6 ValidateARs ConfirmrecentchangesinARsbysendingatransactiontotheblockchain.
+Table4.Evaluationtasksforthehumanresourcesmanager.
+No. Task Explanation
+1 GetasetofARs InspectasetofARs,someofwhichhavebeenfraudulentlymodified.
+2 VerifyARs IntroducetheARintheapplicationandreacttotheresult.
+The participants raised several interesting points. First, the use of a decentralized
+applicationrequirestheuseofawalletandeventhoughwalletprovidershavedetailed
+instructionsintheirwebsitesonhowtosetthemup,itwasabarrierfortheinterviewed
+users,whowonderedwhytheyhadtoleavetheapplicationinordertoinstallit(Tasks1–4
+inTables2and3).
+Second,asitwasmentionedinSection3.2.1,usersarerequiredtosignamessagein
+ordertolog-inintheapplication(Task5inTables2and3). Wordslike“Signtext”,“Verify
+signature”, “Public key” (Figure 7) were not familiar for both students and professors.
+Moreover, it was suggested that a step-by-step guidance would be better than having
+all the input fields in the same place. This modification is straightforward and can be
+easily achieved by integrating a progress bar with tool tips, descriptive texts and help
+iconstoexplaintherequiredinputsandtheirpurpose. Thus,aftercompletingtheaccount
+validationprocess,studentswereabletoseetheirAR(Figure8). Inthispanel,thereisonly
+onebuttonthatallowsfordownloadingtheAR(Figure11). Thesimplicityofinspecting
+andsharingtheARwashighlyappreciated,butwascomplementedwiththesuggestionto
+supportadditionaluser-friendlyandwidelyrecognizedfileformats,suchasPDF(Task8
+inTable2).
+Regarding the administrators, their panel showed a set of ARs that changed since
+thelastupdate,andabuttontoconfirmsuchchangesintheblockchain. Althoughthey
+knew that their function was to confirm the changes that took place in the database of
+theuniversity,theywantedtounderstandwhatimpliedthetransactiontotheblockchain
+(Task6 in Table 3). Some testers acknowledged that managing up to a high number
+of ARs could become difficult with the current implementation. They appreciated the
+systemtechnicalscalabilityandidentifiedanopportunitytoimprovescalabilityfromaUX
+PAGE 22
+Appl.Sci.2025,15,6596 22of42
+standpoint. Theyalsowonderedwhydidtheyhavetopayfortransactions,eventhough
+theydidnothavetoobtainnativetokenbythemselves. Suchacommentunderscoresthe
+needforimprovingusereducationonblockchain/DLTs,specificallyregardingtheroleof
+transactionfees.
+Finally,thehumanresourcesmanagerwasgivensomeARssohecouldverifythem
+throughtheplatform(Task1inTable4). SomeARswereintentionallymodifiedsimulating
+amaliciouspractice. Theplatformdoesnotrequiretolog-inortoconnectawallettoverify
+theARs,soanyonewithanARfilecanuseit. TheARverificationinterfaceisverysimilar
+to the one provided by MIT’s Blockcerts [8]. After the verification process, the human
+resourcesmanagerwasgladtoseethesimplicityandtheease-of-useoftheplatform,which
+actually resolved his problems with current procedures, when struggling to effectively
+verifytheclaimedmeritsofapplicants(Table4,number2).
+Despitethatsometestersdidnotfullyunderstandtheunderlyingtechnology,they
+recognized a great interest for this kind of platform. Our insights were very similar to
+thosefoundin[95]. Forexample,theneedofconfirmingandpayingtransactionsforevery
+interaction,andthenon-familiaritywithlow-leveltermssuchasgasprice,gasfee,block
+sizeareabarrierevenfortech-savvyusers.Infact,mostDLT-basedapplicationsrequirethe
+purchaseandmanagementofnativetokensinordertointeractwithsmartcontractsand
+executetransactions. SuchKnowYourCustomer(KYC)processestoacquiretherelevant
+nativetokencanbeamajorbarrierforpotentialadoption. Inthisregard,theconceptof
+meta-transactionsaroseinrecentyearstoallowuserstoexecutetransactionsdelegating
+thepaymentofthegasfeestoathird-party[96]. Thus,theprocessofsendingtransactions
+to the blockchain would be completely transparent for end-users, something specially
+valuableforacademicplatformswheretheuseoftokenisnotnecessaryinmanytypesof
+interactions. However,suchtechniquesarestillemergingandarenotfullystandardized.
+TheusabilityandUXchallengespreviouslydiscussedremainongoingissueswithin
+theblockchainecosystem,particularlywhenitcomestodesigningDAppsfornon-technical
+users. Although the carried out small-scale evaluation provided valuable insights for
+current development and practical considerations, future improvements in UX design
+andinterfacedevelopmentarenecessary. Specifically,futureworkshouldbuildonthis
+evaluationthroughadditionaldirectuserfeedback,structuredusabilitytestinganditerative
+designimprovementstoalignwithbestpracticesandpromoteuseradoptionwithinthe
+blockchainecosystem.
+5. Experiments
+5.1. ExperimentalSetup
+The devised experiments were carried out to evaluate the performance of the pro-
+posedsystemintermsofquerylatency,transactionthroughput,resourceusageandenergy
+consumption. Itisworthpointingoutthattheaimofthetestswasnottoprovideanex-
+tensiveanalysisoneveryfactorthatimpactsblockchainperformanceorefficiency[97–99],
+buttoshowtheoverallperformanceofthesysteminarealisticbutlimitedpermissioned
+scenario. Inaddition,thetestswerealsoaimedatevaluatingtheperformanceofthesystem
+inresource-constraineddevices,wherepowerconsumptioniscrucial[100]. Furthermore,
+itmustbeindicatedthattheresultsshowninthenextsectionsdependontheunderly-
+inghardwareandontheexistingresourceconstraints(e.g.,limitationsinCPU,memory
+ordiskI/O),whichcanintroducevariabilityinperformanceandenergymeasurements.
+Nonetheless,intheperformedexperiments,thankstoaveragingouttheobtainedmeasure-
+ments,onlysmallvariationswereobserved,whichdonotimpacttheoveralltendencyfor
+eachexperiment(e.g.,theoveralltendencyofthedifferenceinperformancebetweenPoA
+andPoW).
+PAGE 23
+Appl.Sci.2025,15,6596 23of42
+Specifically,thefollowingparametersareevaluatedinthefollowingsubsections:
+• Latency of read operations, which allow for determining how fast the developed
+systemrespondstorequestssuchasARverifications.
+• Throughputofwriteoperations,whichenablesanalyzingthespeedoftheblockchainim-
+plementation.
+• CPUusageandCPUpowerconsumption.
+• Energyconsumptionwhendeployinganodeintwodifferentresource-constraineddevices.
+Forthesakeofbrevity,theperformedexperimentswerefocusedonevaluatingthe
+powerconsumptionoftheconsensusprotocol,whichusuallysupposesthemostenergy-
+hungrysubsystemofaDApp.
+Theexperimentswerecarriedoutinalocalnetwork,soitwasnecessarytouseaclient
+framework. Suchaframeworkallowsforconfiguringandforexecutinganodeableto
+accessthenetwork. TheusedframeworkwasGeth,whichwasselectedduetoitsflexibility
+andgooddocumentation. However,itisworthnotingthatthereispreviousresearchon
+otherpopularalternativeframeworksthatfocusonperformanceandefficiency[100–105],
+whichareinterestingforreal-worldapplicationsthatmakeuseofresource-constrainedde-
+vices.Forexample,Nimbus[106]andReth[107]aregoodalternativesforgreenblockchains,
+sincetheyprovideaconsensusandanexecutionclientfocusedonenergyefficiencyand
+InternetofThings(IoT)devices.
+5.2. LatencyofReadOperations
+Inordertomeasurethelatencyofreadoperations,Flood[108]wasusedto‘flood’the
+developedEthereum-basedapplicationwithread-onlyRPCrequests. Thelatencyofeach
+requestwasmeasuredasthetimethatgoesbybetweenthesubmissionofatransaction
+andtheconfirmationresponsethatitisvalid. Itmustbenotedthatlatencyisoneofthe
+metricsthatpotentialusersareusuallymoreconcernedaboutwhendeployingaDApp,
+essentiallyduetoitsimpactontheoverallperformanceandonuserexperience. Thehigher
+thenumberrequestspersecond(rps)areemitted,thehighertheloadoftheRPCnode(i.e.,
+theserver)intermsofCPUcycles,I/Ospeedandmemoryusage.
+Tocreatearealisticscenario,sixteennodeswereusedforthissetoftests. Theselected
+read-only operation for the tests was “eth_call”. As a reference, two out of the sixteen
+nodeswereevaluated(Node1andNode2). Testswereperformedfor10,100,500,1000,
+1500and2000rpswithadurationof60s(i.e.,foreachrate,thetoolmaintainedaspecific
+paceofrequestspersecondfor60s). Theresultsforeachratewereobtainedinascending
+orderaccordingtothenumberofrpsandthenthreepercentileswerecalculated(p50,p90
+andp99).
+TheobtainedresultsareshowninFigure12. Asitcanbeobserved,Figure12hasasort
+ofU-shapeforeachcurve,havingmorelatencyat10rpsthanfor500rps. Thisbehavior
+shouldbeignored,asitdoesnotrepresentrealisticnorreliableoutputsforthisrange. Since
+suchareportedissueisinherenttotheusedtesttool(Flood),ithasbeenpreservedinthe
+figuresothatfutureresearcherscanconsiderit. However,from500rpsthenodesstart
+behavingasexpected,havingasmoothincreaseinthelatencyasrpsincreases.
+PAGE 24
+Appl.Sci.2025,15,6596 24of42
+Figure12.Latencyresultswhenperformingupto2000transactionsofatypicalreadoperation.
+Moreover,itcanbeobservedinFigure12that,asexpected,thelowestlatencycanbe
+foundfor500rps,whichisarealisticrateinpracticalscenarios. Furthermore,fortheworst
+caseevaluated(i.e.,foramaximumof2000rps),latencyisstillverylow(intheorderof
+milliseconds). Loadsabove2000rpswillderiveintoarelevantincreaseinlatency,butsuch
+loadsarenotusualinatypicalacademicdataverificationapplication.
+5.3. ThroughputofWriteOperations
+Forevaluatingwriteoperationperformance,Pandoras[109]wasusedasstresstesting
+tool. Such a tool is able to automate sending transactions between externally-owned
+accounts. The experimental results were recorded through Geth, measuring different
+metricstoanalyzenodeperformanceandmemory/CPUconsumption.
+Thethroughput(T)ofwriteoperationswascalculatedasthenumberofsuccessful
+transactionspersecond(TPS),definedby:
+T = n /t (1)
+t t
+wheren isthetotalnumberofsuccessfultransactionsandt isthetotaltimeinseconds.
+t t
+Suchatotaltimereferstothetimerequiredtocreatetheblocksthatcontainn transactions
+t
+thatwillbeappendedtotheblockchain(i.e.,theworkloadhandledperunitoftime).
+5.3.1. Testnet
+The‘store’operationoftheproposedsmartcontractwasexecuted100timestoassess
+theresponsetimeofeachtransaction. Notethat11outof100transactionsfailedandwere
+notaddedtothedatasource. Thescriptofthistestcanbeinspectedin[26]. Theresponse
+timewascalculatedbyobtainingthedifferenceinsecondsbetweenthemomentofemission
+andthetimestampoftheblockwherethetransactionwasincludedandconvertedtoTPS
+PAGE 25
+Appl.Sci.2025,15,6596 25of42
+(i.e.,T =1/t ). TheresultsaredepictedinFigure13. Consideringthemassivetrafficofa
+t
+publicnetwork,the‘store’operationisfastenoughforanARverificationplatform,whereit
+isacceptabletowaitsomesecondsafteranupdatehasbeenproducedtobeabletoverifyit.
+Figure13.EvolutionoftheTPSforthetestedtestnet.
+5.3.2. LocalNetwork
+As a virtualized environment is more suitable for intensive testing, a greater load
+testwasperformedtoseethedifferencesbetweenPoAandPoWintermsofthroughput.
+The used tool [109] is able to send a batch of transactions between externally-owned
+accountsinanautomatedway. Theexperimentalresultswererecordedbycollectingthe
+dataofaGethnodeofthenetwork.
+Thenetworkwassetupwith16nodesand4validators,configuringthegaslimitto
+1millionunitsofgas. RegardingtheoptionsprovidedbyPandoras,thetransactionswere
+settoEOAtype,andthebatchsizewassetto1(i.e.,onetransactionatatime). Afixed
+numberoftransactionswasemitted(250,500,750and1000)andtheresultingtransactions
+persecond(TPS)wereaveraged100timesperpoint.
+ThefirstsetoftestsmeasuredtheTPSofthenetworkusingPoWandPoA,whenboth
+madeuseofthesamenetworkparameters. TheobtainedresultsareshowninFigure14. As
+itcanbeobserved,PoAperformsbetterwithamoderatenumberofemittedtransactions(up
+to1000). Asthenumberoftransactionsincreases,thedifferencesarereducedsignificantly,
+mainlybecauseofsettingthegaslimitto1Munits,whichbecomesrapidlyabottleneckfor
+thethroughputofthenetwork.
+The influence of the gas limit was analyzed in a second set of tests that explored
+how TPS evolved when using different gas limits (from 1 to 60 million units of gas),
+whilekeepingthesameconsensusprotocol(PoA)andnetworkparametersunchanged.
+The obtained results are shown in Figure 15, where it can be observed that increasing
+thegaslimitderivesintoincreasedTPS.However, thereisapointineachcurvewhere
+transactionthroughputstopsincreasing,whichismainlyduetothenumberofemitted
+transactionsandtotheimpactofotherblockchainparameters. Inanycase,inarealistic
+scenario,agaslimitof1Munitsofgasshouldbeenoughtodealwithaneventualcomplex
+datamanipulationforthisapplication(asofwriting,thepublicnetworkofEthereumuses
+30Masthegaslimit).
+It is important to acknowledge the limitations of the aforementioned experiments.
+Anetworkupto16nodescannotbeconsideredfullydecentralized. However,suchascale
+allowsresearchersanddeveloperstoeasilyperformspecifictests. Inthiscase,thescaleof
+thesenetworksallowsforfindingouttheperformanceandtheenergyconsumptiongap
+betweenbothconsensusalgorithmsandtolocalizebottlenecks.
+PAGE 26
+Appl.Sci.2025,15,6596 26of42
+Figure14.TransactionspersecondofthenetworkwithPoWandPoA.
+Figure15.TransactionspersecondforfourdifferentgaslimitsusingPoA.
+5.4. CPUUsageandCPUPowerConsumption
+AsetoftestswascarriedouttocomparetheCPUusageandtheenergyconsumption
+forPoWandPoA.Forsuchapurpose,ablockchainnetworkwasdeployedwith24nodes,
+threeofthemactingasvalidators/sealers.Suchanamountofnodeswasselectedtorecreate
+arealisticscenarioforthedevelopedDApp.
+Thesetestsconsideredtwoscenarios. Ononehand,thefirstonewasaimedatevaluat-
+ingthenetworkresourceconsumptionatidlestate(i.e.,withnotransactionload,justblock
+mining/sealing). Ontheotherhand, thesecondscenarioputunderstressthenetwork
+by launching different amounts of transactions (between 100 to 1000). CPU usage was
+measured using the Geth built-in metrics. Note that Geth measures CPU usage as the
+percentageofuseofoneprocessingcore(i.e.,100%meansthatoneprocessingcoreisfully
+dedicated). TheelectricalconsumptionwasmeasuredusingHWiNFO[110],awell-known
+softwarethatprovidesreal-timeCPUinformation. Moreprecisely,themetricrecordedby
+thistoolwas“CPUPackagePower”,whichprovidesthetotalenergyconsumedbyaCPU.
+PAGE 27
+Appl.Sci.2025,15,6596 27of42
+Figure16showstheCPUusageforthefirstscenario(i.e.,undernoload). Asitcanbe
+observed,eveninidlePoWclearlyrequiresmuchmoreCPUusagethanPoA.However,
+suchadifferencebetweenPoWandPoAisnarrowerintermsofpowerconsumption,asit
+isshowninFigure17,although,overall,PoAhasalowerCPUpowerconsumption.
+Figure16.CPUusageinidleforPoWandPoA.
+Figure17.CPUpowerconsumptioninidleforPoWandPoA.
+Whenthenetworkisputunderstress, theobtainedresultsdiffer, asitisshownin
+Figures18and19. Asitcanbeobserved,PoACPUusageisclearlylowerthanforPoW
+(specifically,PoWaverageCPUusageis66%higherthanforPoA).However,duringvery
+specifichigh-transactionloadpeaks,powerconsumptionishigherforPoAthanforPoW.
+Infact,PoWaveragepowerconsumptionisonly23%higherthanforPoAduetosuchpeaks.
+Inanycase,itisimportanttotakesuchapowerconsumptionpercentagewithcaution,
+sinceCPUpowermeasurementsarenotperformedinanisolatedway,sootherprocesses
+canbeexecutedinparallelbytheCPU(e.g.,bytheoperatingsystem)andthereforecan
+impacttheobtainedresults.
+Figure18.CPUusageforPoWandPoAunderstress.
+PAGE 28
+Appl.Sci.2025,15,6596 28of42
+Figure19.CPUpowerconsumptionforPoWandPoAunderstress.
+5.5. PracticalEvaluationonResource-ConstrainedDevices
+OneofthefoundationsofDLTsaredistributedcommunications. Inthisaspect,oneof
+themostpopularcurrenttrendsconsistinperformingdataandrequestprocessingcloseto
+theenduser(e.g.,EdgeorFogComputing[111]),thusoffloadingpartoftheworkloadof
+thecloudservers. Moreover,duetotheneedfordeployingalargenumberofdevicesin
+certainapplications,Single-BoardComputers(SBCs)arecommonlyusedduetotheirsmall
+size,reducedpowerconsumptionandlowcost.
+5.5.1. ResponseLatency
+Theperformedlatencytestsallowedfordeterminingthemaximumrequestloadthateach
+SBCcanhandlewithoutdegradingresponsetime.Figures20and21showthereadoperation
+latencyobtainedfortwodifferentSBCdevices(OrangePiOneandRaspberryPi4,whosemain
+specificationsareshowninTable5)underdifferentworkloads.Specifically,Figure20showsthe
+resultsobtainedfortheRaspberryPi4forupto1000requestspersecond(withadurationof
+60spereachtest),whileFigure21showsthereadoperationlatencyobtainedfortheOrangePi
+Onewhenperformingupto50requestspersecond.
+Table5.MaincharacteristicsofthetestedSBChardware.
+CPUClock
+Board SoC Memory(GB) Ethernet
+(GHz)
+Quad-CortexA72
+RaspberryPi4 1.8 1+1.1Swap Gigabit
+(ARM64)
+H6Quad-coreA53
+OrangePiOne+ 1.8 1+1.1Swap Gigabit
+(ARM64)
+As it can be observed in Figure 20, the Raspberry Pi 4 (Raspberry Pi Trading
+Ltd., Cambridge, UK) offers response times similar to those shown in Figure 12 up to
+500requestspersecond,despitebeingthelatterfigureobtainedonahigherperformance
+computer. InthecaseoftheRaspberry4,aftertheinitialspike(preservedinthefigurefor
+thesakeoftransparency,butduetothebehavioroftheusedmeasurementtool,asitwas
+previouslydescribedinSection5.2),latencyremainsunder10msupto600requestsper
+second. Aftersuchanumberofrequestspersecond,latencyincreasessignificantlywith
+thenumberofrequestsexceptforthe50thpercentile,whereitremainslowthroughout
+alltests.
+InthecaseoftheOrangePiOne(ShenzhenXunlongSoftwareCo.,Ltd.,Shenzhen,
+China),duetothehardwaredifferenceswiththeRaspberryPi4,responsetimesareclearly
+higher,asitcanbeseeninFigure21. ForsuchaSBC,themaximumnumberofevaluated
+requestspersecondwas50sincethelatencywasnotablyhigh,reachingvaluesofupto
+PAGE 29
+Appl.Sci.2025,15,6596 29of42
+10s. Inthecaseofthe50thpercentile,itremainsstableunder10msuntil40requestsper
+second,exceeding100msfor50requestspersecond.
+Figure20.Latencyresultswhenperformingupto1000transactionsontheRaspberryPi4.
+Figure21.Latencyresultswhenperformingupto50transactionsontheOrangePiOne.
+PAGE 30
+Appl.Sci.2025,15,6596 30of42
+5.5.2. NetworkPerformance
+TheRaspberryPi4wasselectedforcarryingoutnetworkperformancetestsasprevi-
+ouslydescribedinSection5.3. ThiswasduetothefactthattheOrangePi,althoughitwas
+abletorunbothconsensusprotocols,didnothaveenoughpowertoperformhigh-load
+stresstests.
+Thus,Figures22and23showtheTPSobtainedunderdifferentworkloadlevelsforthe
+RaspberryPi4inanetworkoffournodesandonevalidator. Specifically,Figure22shows
+theperformanceoftheRaspberryPi4forPoAatdifferentgaslimits. Forobtainingsucha
+figure,thesamenumberoftransactionsemployedinSection5.3wassentbuteachpointwas
+averagedonly20timesduetothenotabledifferenceinhardwareperformance. Inaddition,
+itshouldbeindicatedthat,whenusingresource-constraineddevices,thegaslimitcannot
+betoohigh: ahighgaslimitallowsforagreaterallocationofcomputationalresources,thus
+avoidingnetworkcongestion,butduetothelowercomputationalcapacityoftheSBCs,
+thesynchronizationprocessbecomesslowerwhenmoretransactionsarevalidatedforeach
+block. Incontrast,suchacomputationallimitationimpliesthatsettingthegaslimittoolow
+maycausetransactionstorunoutofgasduetotheirintrinsiccomplexity.
+For such reasons, during the tests, the minimum gas limit was set to 5 M and the
+maximumto30M.Theobtainedresultsshowasimilarbehaviortotheonesdepictedin
+Figure15,butwithalowerTPSperformance,demonstratingthatincreasingthegaslimit
+leadstoanincreaseinTPS.
+120
+100
+80
+60
+40
+20
+0
+0 250 500 750 1000
+# Transactions
+SPT
+5M
+10M
+20M
+30M
+Figure22.NetworkperformanceforPoAwithdifferentgaslimitsontheRaspberryPi4.
+Figure23showsthedifferenceinperformanceofPoWandPoAwiththepreviously
+describedtestnetworkusingagaslimitof20M.Likeinthenon-SBC-basedcase,theFigure
+shows,fordifferentamountsoftransactions,theremarkabledifferenceinTPSbetween
+PoAandPoW,thusindicatingthat,undertheselectedexperimentalconditions,PoAisa
+betterfitfortheevaluatedSBCs.
+5.5.3. EnergyConsumption
+In order to perform an energy consumption analysis of PoW and PoA for the se-
+lected resource-constrained devices, highly accurate hardware was used to carry out
+measurementsonthetwoSBCmodelsevaluated. Specifically,theenergyconsumption
+measurementswereperformedwithaJoulescope[112],whichisahigh-precisionpower
+PAGE 31
+Appl.Sci.2025,15,6596 31of42
+meter with a 1.5 nA resolution that is able to measure voltage and current at 2 million
+samplespersecondwitha250KHzbandwidth.
+80
+60
+40
+20
+0
+0 250 500 750 1000
+# Transactions
+SPT
+PoW
+PoA
+Figure23.NetworkperformanceforPoWandPoAfora20MgaslimitontheRaspberryPi4.
+Duringtheenergyconsumptiontests,differentamountsofworkloadweregenerated
+forbothSBCs. InthecaseoftheOrangePi,sinceitislesspowerful,onlyonepeerwas
+included for both PoA and PoW. For the Raspberry Pi 4, two tests were performed for
+comparingPoAandPoWenergyconsumption: onefortwopeersandanotheronewith
+eightpeers.
+Figures24–26showtheenergyconsumptionobtainedbytheSBCsforPoWandPoA.
+In particular, Figure 24 shows an example of the evolution of the energy consumption
+ontheOrangePiduringtheexecutionofthePoAalgorithm. Insuchafiguredifferent
+noticeable peaks with similar maximum values and duration can be observed, which
+correspondtotheperformedblockvalidations. Forexample,theintervaldefinedasP1in
+Figure24(delimitedbytwoverticalreddashedlines),containsapeakthathasaduration
+ofapproximately1.8sandanaveragecurrentconsumptionof600mA.
+Figure24.PowerconsumptionforthePoAalgorithmontheOrangePibysimulatingonepeer.
+PAGE 32
+Appl.Sci.2025,15,6596 32of42
+Figure25. PowerconsumptionforthePoAvsPoWalgorithmontheRaspberryPibysimulating
+twopeers.
+Figure26.PowerconsumptionforthePoAvsthePoWalgorithmontheRaspberryPibysimulating
+eightpeers.
+Figure 25 shows a comparison between PoW and PoA when executing two peers
+on the Raspberry Pi 4. In this case, it can be first observed the considerable difference
+in consumption between PoW and PoA. It can be also observed that the performance
+exhibitedbytheRaspberryPisignificantlysurpassestheonedeliveredbytheOrangePi:
+theRaspberryPiisabletovalidateblocksapproximatelyevery4s,comparedtothe10s
+neededbytheOrangePi. Moreover,thetimerequiredbyeveryvalidationisconsiderably
+smaller(about250ms,asindicatedthroughintervalP1),whichisduetothecomputational
+powerdifferencebetweenbothSBCs.
+RegardingtheenergyconsumptiondifferencebetweenPoWandPoA,Figure25allows
+forobservingthatPoWissignificantlymoreenergy-intensive. Infact,itcanbestatedthat
+PoW is not suitable for low computational power devices like the Orange Pi. It is also
+interestingtoobservethroughFigure25thatthereisanidleintervalofapproximatelyone
+second (labeled as P2), which corresponds to the search of PoW for new peers prior to
+initiatingtheminingoperation. TherestofthetimePoWenergyconsumptionremains
+constant,withvaluesrangingbetween0.9and1A.
+Theincreaseinthenumberofpeersexhibitsacomparabletrendinbothalgorithms.
+Themain difference isa slightincreasein theiraverage consumption. Asillustrated in
+PAGE 33
+Appl.Sci.2025,15,6596 33of42
+Figure25,forPoAwithtwopeers,theaverageconsumptionwas0.68mA,whileonly0.72
+mAwereconsumedonaverageforeightpeers(thisisshowninFigure26). Inthecaseof
+PoW,0.92mAwereconsumedfortwopeersand0.96mAforeightpeers.
+Finally, regarding PoA performance, it can be observed in Figure 26 that, despite
+increasingfromtwotoeightpeers,theobtainedtimeintervalsaresimilar(approximately
+220ms,asillustratedbyP1andP2insuchafigure),withvalidationsoccurringevery4s.
+Theincreaseinthenumberofpeersthatisrequiredtohandleoperationrequestsfrom
+agloballydistributeduserbasewouldnecessitatetheadoptionofahybridarchitecture.
+Thisarchitecturewouldinvolvethesynchronizationofresource-constraineddeviceswith
+multiple public blockchain networks. Such a setup introduces new challenges related
+energyefficiency. Toassessthesustainabilityofthisscenario,futureevaluationsshouldin-
+corporatestandardizedenergyconsumptionmetricswidelyusedintheliterature[113]like
+annualpowerconsumption(MWh)orenergyconsumedpertransaction(Wh/Tx). These
+indicatorsenableobjectivecomparisonsacrossdifferentblockchainplatformsandconsen-
+susmechanisms. Forinstance,recentadvancements,suchasthetransitionofEthereumto
+PoSthroughEthereum2.0,haveledtoadrasticreductioninenergyusage,significantly
+enhancingtheenergyefficiencyofDApps.Nonetheless,existingenergyassessmentmodels
+primarilydesignedforPoWsystemsarebecomingincreasinglyinadequateforcharacter-
+izing modern blockchain architectures. As noted in [43], evaluating the environmental
+footprint of PoS-based platforms, Layer 2 scaling solutions (e.g., rollups), and sharded
+architecturesrequiresupdatedmodelsthataccountfortheirreducedcomputationalover-
+head[114].
+6. KeyFindings
+6.1. ExperimentalResults
+Afterperformingthetheoreticalandpracticalanalysesdescribedthisarticle,several
+keyfindingscanbehighlighted:
+• Thereadandwriteoperationlatencyoftheproposeddecentralizedsystemcanbe
+reallylow,inthesameorderassimilarcentralizedapplicationsbutprovidinghigher
+levelsofcybersecurity. Thisfactindicatesthatapplicationsforscenarioswherelowre-
+sponsetimesarenotcriticalcanbenefitfromtheuseofblockchain,sincethedifference
+intermsofuserexperienceisnegligible.
+• Onthesameconditions,theuseofPoAsignificantlyincreasesTPSwithrespecttothe
+useofPoW.Therefore,theuseofPoAincludesbenefitsintermsofefficiency,energy
+consumptionandspeed.
+• Settinganappropriategaslimitisessentialwhenitcomestodeterminetheblockchain
+behavior. As it was observed in the previously described experiments, increasing
+thegaslimitsignificantlyincreasesTPS,sinceblockscanincludemoretransactions.
+However,thisrequiresnodestohavemorecomputationalresourcestoverifythese
+transactions, and it would take longer to propagate blocks through the network
+(i.e., more overhead would be involved). Therefore, resource-constrained devices
+wouldnotbeabletovalidateblocksontime,losingthecapacitytokeepthenetwork
+synchronizedandeventuallyleadingtocentralization.
+Accordingtotheresultsoftheexperimentspresentedinthisarticle,bothforlowand
+highgaslimits,andevenwithhightransactionloads(e.g.,250transactionspersecond
+is considered a high load for the application described in this paper), the system
+maintainedacceptablerequestrates. Therefore,lowgaslimitsareeffectiveintermsof
+performanceandincreasedecentralization,whichisessentialwhenusingconsensus
+protocolssuchasPoA.
+PAGE 34
+Appl.Sci.2025,15,6596 34of42
+• WithrespecttoCPUusageandCPUpowerconsumption,thebehaviorofPoWsub-
+stantiatestheonedescribedin[98],wheretheplateauofPoWisassociatedwiththe
+constantminingprocessforsecuringtheblockchain. Inanycase,itmustbenoted
+thatthepreviouslydescribedCPUusageandpowerconsumptionresultsareactually
+unlikelyinpractice,sincethesimulatedworkloads(i.e.,aprogressiveloadthatranged
+progressivelyfrom100to1000transactions)wereaimedattestingtheperformanceof
+thesystemratherthantorecreatearealisticscenariofortheapplicationdescribedin
+thisarticle.
+• AsforthedeploymentinSBCdevices,itsusecanbebeneficialforthegreaterproxim-
+itytotheendusers. TheexperimentsperformedconfirmthattheuseofSBCsisviable
+forimplementingbothPoAandPoW-basedblockchainnodes,butitisnecessaryto
+consider the limitations of such devices in terms of computational power to make
+properuseofthesystemandtonottodegradetheirperformance. Specifically,theex-
+perimentsshowedthat,toprovideanadequateperformancelevel,devicesrequired
+atleast1GBofRAM(combinedwithatleast1GBofswapmemory)togetherwitha
+CPUwithatleastfourcoresofarelativelypowerfulARMprocessor.
+6.2. OpenChallengesandFutureWork
+6.2.1. InteroperabilityAmongInstitutionswithDifferentLegalFrameworks
+In a case where interoperability is required in an ecosystem of universities with
+differentregulatoryframeworks,thesolutionproposedinthisarticlecanbescaledsothat
+eachinstitutioncanhaveitsownprivateblockchain. Theflexibilityoftheproposedsmart
+contractwouldprovidethenecessaryinteroperabilityamongtheinvolvedorganizations.
+Alltheoperationsperformedonthestudents’ARswouldbetrackedineachuniversity
+private blockchain. The history of changes of a specific student could be retrieved by
+performing a simple query to the blockchain history. Thus, the stored history could
+be hashed and such hash could be uploaded through the proposed smart contract to
+a public blockchain (the use of a public blockchain is key to increase the security and
+trustworthinessoftheprocess). Thisway,theplatform,whichwouldbecommontothe
+internationaluniversityconsortium,wouldtrackthestateofeachstudent’sAR,regardless
+oftheuniversitytheybelongto.
+6.2.2. SmartContractEnhancements
+Regardlessoftheirnature,databasesdonothaveaninherentverificationmechanism.
+Theproposedsmartcontractsolvesthisbytrackingtheoff-chaininformationwithhashes,
+allowingittodetectfraudulentchanges,actingasawatchdog. However,theflexibility
+of Solidity smart contracts allows for the consideration of several academic processes.
+Forexample,themodificationstotheARcouldbeperformedon-chain,thatis,directlyin
+thesmartcontract. Anexampleofsuchenhancementwouldbetocreateasmartcontract
+persubject. Such‘subject’smartcontractswouldsharethesamestructure,soaManager
+or Factory pattern could be used [115]. This way, subjects would be identified by their
+contractaddress,andtheywouldbeeffectivelyidentifiedbytheirparentsmartcontract
+(e.g.,asmartcontractthatrepresentsaspecificdegree). Additionally,thecomplexityof
+theeducationregulationsshouldbeconsidered. Forexample,theBolognaProcessrules
+maychangeannually. Suchchangeswouldrequirethesmartcontractstobe‘upgradable’,
+afeaturethatwouldmakethecontractsustainableforthelong-term[116].
+Theaforementionedsmartcontractscouldhandledifferentkindsofprocessesthat
+affecttheAR,rangingfromacademicresultstoreputationsystemsbasedondifferentkinds
+of actions. For example, the subject smart contracts would typically contain a method
+tolinkstudentstoachievedmarks,notonlyforfinalexamsbutalsoforthecompletion
+PAGE 35
+Appl.Sci.2025,15,6596 35of42
+ofothertasks. Suchresultswouldnotbestoredforeverystudent,asthiswouldcreate
+a massive on-chain structure that would increase the gas fees to an unfeasible extent.
+Rather,eventtrackingcanbeused. Suchmethodswouldtriggereventswheneverthey
+arecalled, soverifyingtheresultsofstudentswouldsimplyrequirereadoperationsto
+the blockchain history, avoiding expensive data structures such as mappings or arrays
+andprovidinga‘green’andscalablesolutiontotheacademicfield. Otherexamplesof
+suchfunctionsmayincludeamethodtoaddnewmemberstothevalidationcommittee
+(e.g.,newprofessors,programdirectors). ThisisalignedwiththeconceptofDAOsmart
+contracts,wheredifferentkindoforganizationaldecisionscouldbetakeninatransparent
+manner. ThescopeoftheseDAOscouldrangefromthesubjectdepartmentstoamulti-
+party,cross-borderconsortiumofinstitutions.
+Withtheproposednewsystem,professorswouldbeabletoindependentlytrigger
+transactions involving students’ results. Therefore, these transactions would publicly
+registerdatasuchastheauthorofsuchassessment(i.e.,themessagesender),themoment
+ofsuchassessment(blocktimestamp),theaffectedstudentandthefinalscore,amongother
+possibledata. Thisevidenceintheformofblockchaintransactionswouldmaketheprocess
+completelyauditable,potentiallypreventingfraud. Also,suchtransparencyintheprocess
+wouldavoidthecurrentvalidationprocess,whereasetofadministratorsneedstosupervise
+everyoff-chainchange. Infact,avoidingsuchavalidationprocesswouldbealignedwith
+reality,whereprofessorsareassigneddifferentsubsetofexamsandtheydonotrespondto
+correctionsperformedbyothers.
+Inaddition,theproposedsmartcontractenhancementwouldaddresscasesofpub-
+lic/private key pair loss. Such a matter is an important concern within decentralized
+systems,asitdeterminestheresilienceoftheoverallsystemtoattackssuchaskeyhijacking.
+Inthecurrentsystem,suchlosswouldimpedethestudenttoaccesshis/herAR,while
+administratorswouldnotbeabletoaccesshis/hervalidationpanel. Totacklethisissue,
+apossiblesolutionwouldinvolvenotifyingthelosstotheadministrativedepartmentof
+theuniversity,alongwithsomephysicalverificationevidence. Thepublickeyfieldofthe
+ARwouldrequiretobechangedoff-chainandthenbeconfirmedbytheadministrative
+departmentoftheuniversity.Thisway,theARassociatedtothelostkeypairwouldbecome
+invalidandanypotentialaccessfromsuchlostkeytotheinformationwouldbeprevented.
+6.2.3. RevocationofCertificates
+Mostoftheanalyzedstate-of-the-artacademicplatformsincludethepossibilityof
+invalidating previously issued certificates, something which is challenging due to the
+immutablenatureofablockchain. However,theplatformproposedinthisarticlemakes
+thisprocessseamless. Thisisbecausetherevocationcanbeseenasanotherupdateinthe
+stateofanARthatitisaimedatcorrectinganerror. Therefore,aspecificdepartmentofthe
+universitywouldamendtheerrorontheoff-chainARofthestudent.
+Forinstance,anexampleofusecasecanoccurwhenthecompletionofadegreeneeds
+tobeamended,whichintheproposedplatformwouldinvolvetosetthecorresponding
+boolean field to false. Such a change would be confirmed in the validation process by
+a specific commission of administrators. Once confirmed, the prior AR hash would be
+overwrittenwiththeamendedone. Thismeansthatifathird-partyintroducestheARthat
+specifiesthecompletionofadegreemarkedastrue,theplatformwouldnotfindsuchAR
+hashinthesmartcontract,soitwouldmarkitasinvalid. Thisprocesswouldbeenabled
+thankstotheenhancementproposedinSection6.2.2,wherestudentaddresseswouldbe
+linkedtotheirARhash.
+PAGE 36
+Appl.Sci.2025,15,6596 36of42
+6.2.4. DecentralizedReputationandIncentives
+It must be remarked that decentralized networks must be driven by some kind of
+rewardtoensurelong-termactivity. Whenconsortiumsarecompetitiveandledbyprofit,
+acommonincentiveisthedatasharedbythedifferentstakeholders. However,theincen-
+tivesofacademicenvironmentsaredifferent. Infact,theaforementionedissuesregarding
+the current verification procedures and the lack of trust are an important incentive for
+academicinstitutionsandorganizationstomaintaintrustaroundtheirdata.
+Theliteraturehasextensivelystudiedtheimpactofincentiveswithindecentralized
+networks. Forexample,in[117]theauthorsclassifiedincentivesintothreesubcategories:
+reputation,tokensandstakingrevenues. Precisely,thereputation-basedweightedvoting
+incentives the individual to gain additional (non-tradeable) reputation, which leads to
+more influence in voting. Surprisingly enough, after reviewing 220 public DAOs, they
+found out that the existence of incentives do not positively influence DAO long term
+viability. However,thisisnotanempiricalconclusion,andmoreresearchisrequiredto
+fullyunderstandtheimpactofreputationmechanisms.
+The ERC20 (Fungible Token Standard) can enable a reputation mechanism, where
+universities or certifying bodies (i.e., a certificate scenario could go beyond academia)
+couldearntokensformaintainingthetrustinthenetwork(e.g.,adaptingtotheconsensus
+algorithm,transparentissueofrecords). However,thetradeablenatureofERC20tokens
+makesitunsuitableformanycases,asreputationshouldnotbetraded.
+Reputationandpenaltyalgorithmscanbesetbasedontheperformanceofparticipants.
+Forinstance,areputationalgorithmcouldassessanorganizationreputationconsidering
+itsCO emissionsortheprovider’spunctualityofcommoditydeliveryinasupplychain
+2
+management scenario. In the case of the platform presented in this article, reputation
+couldbebasedonthetotalnumberofcredentialsissuedbythesystem,onthenumberof
+verificationrequestsorontheinstitutionrevocationrate.
+Finally,itisalsoworthmentioningthattheERC721standardunlocksmanypossibili-
+tieswithinseveraldomains,speciallyintheacademicfield[118]. NFTscanbemodified
+so that, once transferred, they cannot be exchanged again. Thus, NFTs can represent
+badges,trophiesorachievementsrelatedtoacademicmeritsandthatwouldbepublicly
+visible. Studentswouldbeencouragedtoearnthem,astheywouldberepresentativeof
+thestudent’sperformanceorskills[119]. Thisisrelatedwiththeconceptofgamification,
+whichcanbeappliedtootherdomains[120]. Thetradeablenatureofthetokensmaymake
+them unsuitable for certain use cases. In recent years, some authors have explored the
+useofsoulboundtokens,atypeofNFTthatremainsinthepossessionofanindividual
+orentitypermanently[121,122]. Therefore,theconceptofsoulboundtokenscouldbetter
+fitanacademicplatformliketheoneproposed. Forexample,trustcertificationscanbe
+assignedtocertainactorsintheformofsoulboundtokens,whicharenon-transferable.
+6.2.5. AdditionalImprovements
+Aftercarryingoutthepreviouslydescribedwork,otherpotentialenhancementshave
+beenidentifiedthatcouldsignificantlyincreasethevalueoftheproposedverificationplatform:
+• Usersappreciatedtheimplementedfunctionalityforitsstraightforwardoperation.
+Section4.3providedinsightfulareasofimprovementtothecurrentstateofthefront-
+end. Afutureversionoftheplatformshouldbealignednotonlywithstandardized
+UX practices, but also with the aim of making DLTs as transparent as possible for
+non-experiencedandnon-technicalusers,whichiscrucialforfutureadoptionand
+potentialuse.
+• Section 2.5 analyzed the standardization efforts for digital identity and credential
+management. It was demonstrated that DIDs and VCs standards could be easily
+PAGE 37
+Appl.Sci.2025,15,6596 37of42
+addedtotheplatformtostandardizethecurrentoperation. Additionally, afuture
+versionoftheplatformcouldaimforcross-borderinteroperabilitybybeingdeployed
+ininitiativessuchastheEBSI,asthegradeoftrustinDLT-basedapplicationsisdirectly
+proportionaltothenumberofstakeholdersthattakepartofthenetwork.
+• Acomprehensivesmartcontractauditextendingbeyondtheformalassessmentof
+the proposed system should be performed. For instance, Section 2.6 analyzed the
+regulatorycomplianceoftheplatform,whichcanbefullyachievedwithZKPs. Thein-
+tegrationofsuchtechniquewithintheplatformwasdemonstrated.
+• Athoroughdesignshouldbecarriedouttoexplorethelatestarchitectureproposalsof
+theliteraturethataimforsustainability,performanceandotherscalabilitymechanisms
+inordertomakethesystemrobustforrealscenarios.
+• Athoroughaccesscontrolwithstandardizedlibrariesshouldbeaddedtostrengthen
+thesecurityoftheplatform.
+• Thedatabaseactivitycouldbesecuredbytheuseofanoracle[123]. Suchanoracle
+couldbeconnectedtothesmartcontract,soeveryinteractiontothedatabasewould
+beregisteredonthedecentralizedledger. Hence, thiswouldprovideanincreased
+securitytocentralizeddatabases,allowingforaprogressivedecentralizationofcurrent
+centralizedsystems.
+7. Conclusions
+This article presented the design, implementation and evaluation of a solution for
+recordingandverifyingacademicrecordsthroughaDAppdeployedonanEthereum-based
+blockchain. TheapplicationusesadecentralizedstoragesystembasedonIPFStomanage
+off-chain data. The proposed implementation is open-source (under GPL-3.0 license),
+so it can serve as a reference for future researchers and developers to carry out further
+improvementsandtests.
+Todemonstratetheefficiencyofthedevelopedsolution,itwasevaluatedintermsof
+performance(transactionlatencyandthroughput)andefficiency(CPUusageandenergy
+consumption)onbothtraditionalcomputersandSBCs. Fortraditionalcomputer-based
+nodesandnormalworkloads(under250requestspersecond),readoperationlatencywas
+approximately1ms,whilesuchalatencyincreasedtoroughly5msforaRaspberryPi4,
+buttoalmost10sinsomesituationsfortheleastpowerfulSBCevaluated(anOrangePi
+One). WhencomparingtheresultsbetweenPoAandPoW,itisclearthatthePoAprotocol
+ismoreenvironmentallyfriendlyandrequireslessCPUloadforbothtraditionalcomputers
+andSBCs. Moreover,theimpactofEthereum’sgaslimitwasanalyzed,observingitsclear
+influenceonthesystemperformance.
+AuthorContributions:Conceptualization,T.M.F.-C.;methodology,P.F.-L.andT.M.F.-C.;investiga-
+tion,G.F.-B.,I.F.-M.,P.F.-L.andT.M.F.-C.;writing—originaldraftpreparation,G.F.-B.,I.F.-M.and
+T.M.F.-C.;writing—reviewandediting,G.F.-B.,I.F.-M.,P.F.-L.andT.M.F.-C.;supervision,P.F.-L.and
+T.M.F.-C.;projectadministration,T.M.F.-C.;fundingacquisition,T.M.F.-C.Allauthorshavereadand
+agreedtothepublishedversionofthemanuscript.
+Funding: This work has been funded by grant TED2021-129433A-C22 (HELENE) funded by
+MCIN/AEI/10.13039/501100011033andtheEuropeanUnionNextGenerationEU/PRTR.
+InstitutionalReviewBoardStatement:Notapplicable.
+InformedConsentStatement:Notapplicable.
+DataAvailabilityStatement:Theoriginalcontributionspresentedinthisstudyareincludedinthe
+article.Furtherinquiriescanbedirectedtothecorrespondingauthor.
+ConflictsofInterest:Theauthorsdeclarenoconflictsofinterest.
+PAGE 38
+Appl.Sci.2025,15,6596 38of42
+References
+1. Carmichael,J.;Eaton,S. FakeDegreesandFraudulentCredentialsinHigherEducation:ConclusionsandFutureDirections.In
+EthicsandIntegrityinEducationalContexts;Springer:Berlin/Heidelberg,Germany,2023; pp.269–285.[CrossRef]
+2. Ezell,A.;Bear,J. DegreeMills:TheBillion-DollarIndustrythatHasSoldoveraMillionFakeDiplomas2005. Availableonline:
+https://api.semanticscholar.org/CorpusID:109604213(accessedon1April2025).
+3. Alammary,A.;Alhazmi,S.;Almasri,M.;Gilani,S. Blockchain-BasedApplicationsinEducation:ASystematicReview. Appl.Sci.
+2019,9,2400.[CrossRef]
+4. Chen,C.L.;Wang,T.;Tsaur,W.J.;Weng,W.;Deng,Y.Y.;Cui,J.;Leng,J. BasedonConsortiumBlockchaintoDesignaCredit
+VerifiableCrossUniversityCourseLearningSystem. Secur.Commun.Netw.2021,2021.[CrossRef]
+5. Jovovic´, B.; Popovic´, T.; Šandi, S.; Djikanovic´, Z. A Blockchain-Based Approach to Management of University Diploma
+Authenticity. InProceedingsofthe202327thInternationalConferenceonInformationTechnology(IT),Zabljak,Montenegro,
+15–18February2023;pp.1–4. [CrossRef]
+6. Varriale, V.; Cammarano, A.; Michelino, F.; Caputo, M. Industry 5.0 and Triple Bottom Line Approach in Supply Chain
+Management:TheState-of-the-Art. Sustainability2023,15,5712.[CrossRef]
+7. Silaghi,D.L.;Popescu,D.E. ASystematicReviewofBlockchain-BasedInitiativesinComparisontoBestPracticesUsedinHigher
+EducationInstitutions. Computers2025,14,141.[CrossRef]
+8. Blockcerts—The Open Standard for Blockchain Credentials. Available online: https://www.blockcerts.org (accessed on 1
+April2025).
+9. BCDiplomaOfficialWebpage. Availableonline:https://www.bcdiploma.com(accessedon1April2025).
+10. Nakamoto,S. Bitcoin:APeer-to-PeerElectronicCashSystem. Availableonline:https://bitcoin.org/bitcoin.pdf(accessedon1
+April2025).
+11. Buterin,V. Ethereum: ANext-GenerationSmartContractandDecentralizedApplicationPlatform. Availableonline: https:
+//ethereum.org/es/whitepaper/(accessedon1April2025).
+12. Li,X.;Jiang,P.;Chen,T.;Luo,X.;Wen,Q. Asurveyonthesecurityofblockchainsystems. FutureGener. Comput. Syst. 2020,
+107,841–853.[CrossRef]
+13. Taherdoost,H. SmartContractsinBlockchainTechnology:ACriticalReview. Information2023,14,117.[CrossRef]
+14. Marchesi,L.;Marchesi,M.;Tonelli,R.;Lunesu,M.I. Ablockchainarchitectureforindustrialapplications. BlockchainRes.Appl.
+2022,3,100088.[CrossRef]
+15. Farnaghi, M.; Mansourian, A. Blockchain, an enabling technology for transparent and accountable decentralized public
+participatoryGIS. Cities2020,105,102850.[CrossRef]
+16. Fraga-Lamas, P.; Fernández-Caramés, T.M. A Review on Blockchain Technologies for an Advanced and Cyber-Resilient
+AutomotiveIndustry. IEEEAccess2019,7,17578–17598.[CrossRef]
+17. Fraga-Lamas,P.;Fernández-Caramés,T.M.;RosadodaCruz,A.M.;Lopes,S.I. AnOverviewofBlockchainforIndustry5.0:
+TowardsHuman-Centric,SustainableandResilientApplications. IEEEAccess2024,12,116162–116201.[CrossRef]
+18. Sayeed,S.;Marco-Gisbert,H.;Caira,T. SmartContract:AttacksandProtections. IEEEAccess2020,8,24416–24427.[CrossRef]
+19. Heinonen,H.T.;Semenov,A.;Veijalainen,J.;Hämäläinen,T. ASurveyonTechnologiesWhichMakeBitcoinGreenerorMore
+Justified. IEEEAccess2022,10,74792–74814.[CrossRef]
+20. Fernández-Caramés,T.;Fraga-Lamas,P. AComprehensiveSurveyonGreenBlockchain:DevelopingtheNextGenerationof
+EnergyEfficientandSustainableBlockchainSystems.arXiv2024,arXiv:2410.20581.[CrossRef]
+21. Qian,K.;Liu,Y.;Shu,C.;Sun,Y.;Wang,K.Fine-GrainedBenchmarkingandTargetedOptimization:EnablingGreenIoT-Oriented
+Blockchaininthe6GEra. IEEETrans.GreenCommun.Netw.2023,7,1036–1051.[CrossRef]
+22. Escobar,C.C.;Roy,S.;Kreidl,O.P.;Dutta,A.;Bölöni,L. TowardaGreenBlockchain:EngineeringMerkleTreeandProofofWork
+forEnergyOptimization. IEEETrans.Netw.Serv.Manag.2022,19,3847–3857.[CrossRef]
+23. OrbitDBOfficialRepository. Availableonline:https://github.com/orbitdb/(accessedon1April2025).
+24. InterPlanetaryFileSystem. Availableonline:https://ipfs.io/(accessedon1April2025).
+25. Gresch,J.;Rodrigues,B.;JohnScheid,E.;Kanhere,S.;Stiller,B. TheProposalofaBlockchain-BasedArchitectureforTransparent
+CertificateHandling.InProceedingsoftheBIS2018InternationalWorkshops,Berlin,Germany,18–20July2018;pp.185–196.
+[CrossRef]
+26. DAppforCredentialVerification. Availableonline: https://gitlab.com/helene-project1/decentralized-verification-system
+(accessedon1April2025).
+27. Fernández-Blanco,G.;Froiz-Míguez,I.;Fraga-Lamas,P.;Fernández-Caramés,T.M. ABlockchainBasedSystemforPreventing
+AcademicForgery:DesignandPracticalEvaluationforCPU-BasedandLow-PowerComputers. InProceedingsofthe20246th
+InternationalConferenceonBlockchainComputingandApplications(BCCA),Dubai,UnitedArabEmirates,26–29November
+2024;pp.406–413.[CrossRef]
+PAGE 39
+Appl.Sci.2025,15,6596 39of42
+28. Fraga-Lamas,P.;Fernández-Caramés,T.M. LeveragingBlockchainforSustainabilityandOpenInnovation:ACyber-Resilient
+ApproachtowardEUGreenDealandUNSustainableDevelopmentGoals.InComputerSecurityThreats;Thomas,C.,Fraga-Lamas,
+P.,Fernández-Caramés,T.M.,Eds.;IntechOpen:Rijeka,Croatia,2020;Chapter8.[CrossRef]
+29. Tariq,U.;Ahmed,I.;Bashir,A.;ShaukatDar,K. ACriticalCybersecurityAnalysisandFutureResearchDirectionsfortheInternet
+ofThings:AComprehensiveReview. Sensors2023,23,4117.[CrossRef][PubMed]
+30. Fernández-Caramés,T.M.;Fraga-Lamas,P. AReviewontheUseofBlockchainfortheInternetofThings. IEEEAccess2018,
+6,32979–33001.[CrossRef]
+31. Ebert,C.;Louridas,P.;Fernández-Caramés,T.M.;Fraga-Lamas,P.BlockchainTechnologiesinPractice. IEEESoftw.2020,37,17–25.
+[CrossRef]
+32. Nguyen,D.C.;Pathirana,P.N.;Ding,M.;Seneviratne,A. Blockchainfor5Gandbeyondnetworks: Astateoftheartsurvey.
+J.Netw.Comput.Appl.2020,166,102693.[CrossRef]
+33. Kshetri,N.;Voas,J. Blockchain’sCarbonandEnvironmentalFootprints. Computer2022,55,89–94.[CrossRef]
+34. Ghadertootoonchi,A.;Bararzadeh,M.;Fani,M.Long-andShort-TermPredictionofBitcoinEnergyConsumption. InProceedings
+ofthe20238thInternationalConferenceonTechnologyandEnergyManagement(ICTEM),Babol,Iran,8–9February2023;
+pp.1–5.[CrossRef]
+35. Khosravi,A.;Säämäki,F. BeyondBitcoin:EvaluatingEnergyConsumptionandEnvironmentalImpactacrossCryptocurrency
+Projects. Energies2023,16,6610.[CrossRef]
+36. CambridgeBitcoinElectricityConsumptionIndex. Availableonline:https://ccaf.io/cbeci/index(accessedon1April2025).
+37. BitcoinNetworkPowerDemand. Availableonline:https://ccaf.io/cbnsi/cbeci(accessedon1April2025).
+38. Kaur,S.;Chaturvedi,S.;Sharma,A.;Kar,J. AResearchSurveyonApplicationsofConsensusProtocolsinBlockchain. Secur.
+Commun.Netw.2021,2021,1–22.[CrossRef]
+39. Nguyen,C.T.;Hoang,D.T.;Nguyen,D.N.;Niyato,D.;Nguyen,H.T.;Dutkiewicz,E. Proof-of-StakeConsensusMechanismsfor
+FutureBlockchainNetworks:Fundamentals,ApplicationsandOpportunities. IEEEAccess2019,7,85727–85745.[CrossRef]
+40. Bada,A.O.;Damianou,A.;Angelopoulos,C.M.;Katos,V. TowardsaGreenBlockchain:AReviewofConsensusMechanisms
+andtheirEnergyConsumption. InProceedingsofthe202117thInternationalConferenceonDistributedComputinginSensor
+Systems(DCOSS),Pafos,Cyprus,14–16July2021;pp.503–511.[CrossRef]
+41. CCRI Crypto Carbon Ratings Institute: Determining the Electricity Consumption and Carbon Footprint of Proof of Stake
+Networks. Availableonline:https://carbon-ratings.com/dl/whitepaper-pos-methods-2024(accessedon1April2025).
+42. The Energy Web Chain. Available online: https://www.energyweb.org/wp-content/uploads/2019/05/EWF-Paper-
+TheEnergyWebChain-v2-201907-FINAL.pdf(accessedon1April2025).
+43. Pineda,M.; Jabba,D.; Nieto-Bernal,W.; Pérez,A. SustainableConsensusAlgorithmsAppliedtoBlockchain: ASystematic
+LiteratureReview. Sustainability2024,16,10552.[CrossRef]
+44. Energy Efficiency of Blockchain Technologies. Available online: https://blockchain-observatory.ec.europa.eu/document/
+download/4e612a85-eac1-44fd-b7b6-bf97e51abaea_en?filename=Energy%20Efficiency%20of%20Blockchain%20Technologies_
+1_0.pdf&prefLang=fi(accessedon1April2025).
+45. Henrichs,E.;Boller,M.L.;Stolz,J.;Krupitzer,C.QuantumofTrust:OverviewofBlockchainTechnologyforProductAuthentication
+inFoodandPharmaceuticalSupplyChains. TrendsFoodSci.Technol.2025,157,104892.[CrossRef]
+46. Melissari,F.;Papadakis,A.;Chatzitheodorou,D.;Tran,D.;Schouteten,J.;Athanasiou,G.;Zahariadis,T. ExperiencesUsing
+EthereumandQuorumBlockchainSmartContractsinDairyProduction. J.Sens.ActuatorNetw.2024,13,6.[CrossRef]
+47. Fan,C.;Lin,C.;Khazaei,H.;Musilek,P. PerformanceAnalysisofHyperledgerBesuinPrivateBlockchain. Computers2022,11,64.
+[CrossRef]
+48. Islam,M.M.;Merlec,M.M.;In,H.P. ProofofRandomLeader:AFastandManipulation-ResistantProof-of-AuthorityConsensus
+AlgorithmforPermissionedBlockchainsUsingVerifiableRandomFunction. IEEETrans.Serv.Comput.2025,1–14.[CrossRef]
+49. Siam,M.K.;Saha,B.;Hasan,M.M.;HossainFaruk,M.J.;Anjum,N.;Tahora,S.;Siddika,A.;Shahriar,H. SecuringDecentralized
+Ecosystems:AComprehensiveSystematicReviewofBlockchainVulnerabilities,Attacks,andCountermeasuresandMitigation
+Strategies. FutureInternet2025,17,183.[CrossRef]
+50. Angelis,S.;Aniello,L.;Baldoni,R.;Lombardi,F.;Margheri,A.;Sassone,V. PBFTvsProof-of-Authority: ApplyingtheCAP
+TheoremtoPermissionedBlockchain. InProceedingsoftheSecondItalianConferenceonCybersecurity, Milan, Italy, 6–9
+February2018.
+51. Rebello,G.A.F.;Camilo,G.F.;Guimarães,L.C.B.;deSouza,L.A.C.;Thomaz,G.A.;Duarte,O.C.M.B. Asecurityandperformance
+analysisofproof-basedconsensusprotocols. Ann.Telecommun.2022,77,517–537.[CrossRef]
+52. Kim,D.S.;Igboanusi,I.S.;ChijiokeAhakonye,L.A.;Anyanwu,G.O. Proof-of-Authority-and-AssociationConsensusAlgorithm
+forIoTBlockchainNetworks. InProceedingsofthe2025IEEEInternationalConferenceonConsumerElectronics(ICCE),Las
+Vegas,NV,USA,11–14January2025;pp.1–6.[CrossRef]
+PAGE 40
+Appl.Sci.2025,15,6596 40of42
+53. Hanggoro,D.;Windiatmaja,J.H.;Muis,A.;Sari,R.F.;Pournaras,E. Energy-awareproof-of-authority:Blockchainconsensusfor
+clusteredwirelesssensornetwork. BlockchainRes.Appl.2024,5,100211.[CrossRef]
+54. Alrubei,S.;Ball,E.;Rigelsford,J. HDPoA:Honesty-baseddistributedproofofauthorityviascalableworkconsensusprotocolfor
+IoT-blockchainapplications. Comput.Netw.2022,217,109337.[CrossRef]
+55. Nazir, A.; Singh, M.; Destefanis, G.; Memon, J.; Neykova, R.; Kassab, M.; Tonelli, R. An Optimized Concurrent Proof of
+AuthorityConsensusProtocol. InProceedingsofthe2023IEEEInternationalConferenceonSoftwareAnalysis,Evolutionand
+Reengineering(SANER),Taipa,Macao,21–24March2023;pp.874–877.[CrossRef]
+56. Pu,S.;Lam,J.S.L. Thebenefitsofblockchainfordigitalcertificates:Amultiplecasestudyanalysis. Technol.Soc.2023,72,102176.
+[CrossRef]
+57. Capece,G.;LevialdiGhiron,N.;Pasquale,F. BlockchainTechnology:RedefiningTrustforDigitalCertificates. Sustainability2020,
+12,8952.[CrossRef]
+58. Rustemi,A.;Dalipi,F.;Atanasovski,V.;Risteski,A. ASystematicLiteratureReviewonBlockchain-BasedSystemsforAcademic
+CertificateVerification. IEEEAccess2023,11,64679–64696.[CrossRef]
+59. Shukla,A.;Indra,S.;Trivedi,T.J.;Singh,U.;Catherine,M. AcademicCredentialVerificationTechniqueUsingBlockchain. Int.J.
+Adv.Sci.Technol.2020,29,4244–4254.
+60. Pfefferling, A.; Kehling, P. DesignDisclosureforBlockchain-basedApplicationusedinPublicEducationCertificateswith
+ElectronicHashes. Konf.ZumSci.TrackBlockchainAutumnSch.2021,5,34–41.
+61. Tellew,J.;Kuo,T.T. CertificateChain:Decentralizedhealthcaretrainingcertificatemanagementsystemusingblockchainand
+smartcontracts. JAMIAOpen2022,5,ooac019.[CrossRef]
+62. Gottlieb,M.;Deutsch,C.;Hoops,F.;Pongratz,H.;Krcmar,H. Expeditiontotheblockchainapplicationpotentialforhigher
+educationinstitutions. BlockchainRes.Appl.2024,5,100203.[CrossRef]
+63. Turkanovic´,M.;Hölbl,M.;Košicˇ,K.;Hericko,M.;Kamisalic,A. EduCTX:ABlockchain-BasedHigherEducationCreditPlatform.
+IEEEAccess2017,6,5112–5127.[CrossRef]
+64. Sharples,M.;Domingue,J. TheBlockchainandKudos:ADistributedSystemforEducationalRecord,ReputationandReward.
+InProceedingsofthe11thEuropeanConferenceonTechnologyEnhancedLearning(EC-TEL);Springer: Cham, Switzerland, 2016;
+pp.490–496. Availableonline:https://link.springer.com/chapter/10.1007/978-3-319-45153-4_48(accessedon2June2025).
+65. Mishra,R.A.;Kalla,A.;Braeken,A.;Liyanage,M. PrivacyProtectedBlockchainBasedArchitectureandImplementationfor
+SharingofStudents’Credentials. Inf.Process.Manag.2021,58,102512.[CrossRef]
+66. Jeong,J.;Kim,D.;Ihm,S.-Y.;Lee,Y.;Son,Y. MultilateralPersonalPortfolioAuthenticationSystemBasedonHyperledgerFabric.
+ACMTrans.InternetTechnol.2021,21,14.[CrossRef]
+67. Delgado-von-Eitzen,C.;Anido-Rifón,L.;Fernández-Iglesias,M.J. BlockchainfortheScalableIssuanceandVerificationofPrivate
+AcademicInformation. InProceedingsofthe2021InternationalConferenceonAdvancedLearningTechnologies(ICALT),Tartu,
+Estonia,12–15July2021;pp.436–438.[CrossRef]
+68. Delgado-vonEitzen,C.;Anido-Rifón,L.;Fernández-Iglesias,M.J. NFTsfortheIssuanceandValidationofAcademicInformation
+thatComplieswiththeGDPR. Appl.Sci.2024,14,706.[CrossRef]
+69. Sultana,S.A.;Rupa,C.;Malleswari,R.P.;Gadekallu,T.R. IPFS-BlockchainSmartContractsBasedConceptualFrameworkto
+ReduceCertificateFraudsintheAcademicField. Information2023,14,446.[CrossRef]
+70. Kistaubayev,Y.I.;Mutanov,G.;Mansurova,M.;Saxenbayeva,Z.;Shakan,Y. Ethereum-BasedInformationSystemforDigital
+HigherEducationRegistryandVerificationofStudentAchievementDocuments. FutureInternet2022,15,3.[CrossRef]
+71. Baniata,H.;Kertesz,A.PriFoB:APrivacy-AwareFog-EnhancedBlockchain-BasedSystemforGlobalAccreditationandCredential
+Verification. J.Netw.Comput.Appl.2022,205,103440.[CrossRef]
+72. Mazzocca,C.;Acar,A.;Uluagac,S.;Montanari,R.;Bellavista,P.;Conti,M. ASurveyonDecentralizedIdentifiersandVerifiable
+Credentials. IEEECommun.Surv.Tutor.2025,earlyaccess.[CrossRef]
+73. Feraudo, A.; Romandini, N.; Mazzocca, C.; Montanari, R.; Bellavista, P. DIVA: A DID-based reputation system for secure
+transmissioninVANETsusingIOTA. Comput.Netw.2024,244,110332.[CrossRef]
+74. Mazzocca,C.;Acar,A.;Uluagac,S.;Montanari,R. EVOKE:EfficientrevocationofverifiablecredentialsinIoTnetworks. In
+Proceedingsofthe33rdUSENIXConferenceonSecuritySymposium,Philadelphia,PA,USA,14–16August2024.
+75. Biedermann,B.;Scerri,M.;Kozlova,V.;Ellul,J. ASystematisationofKnowledge:ConnectingEuropeanDigitalIdentitieswith
+Web3. InProceedingsofthe2024IEEEInternationalConferenceonBlockchain(Blockchain),Copenhagen,Denmark,19–22
+August2024;pp.605–610.[CrossRef]
+76. Tan,E.;Lerouge,E.;DuCaju,J.;DuSeuil,D.VerificationofEducationCredentialsonEuropeanBlockchainServicesInfrastructure
+(EBSI):ActionResearchinaCross-BorderUseCaseBetweenBelgiumandItaly. BigDataCogn.Comput.2023,7,79.[CrossRef]
+77. Lax,G.;Nardone,R.;Russo,A. Enablingsecurehealthinformationsharingamonghealthcareorganizationsbypublicblockchain.
+Multimed.ToolsAppl.2024,83,64795–64811.[CrossRef]
+PAGE 41
+Appl.Sci.2025,15,6596 41of42
+78. Corte-Real, A.; Nunes, T.; da Cunha, P.R. Reflections About Blockchain in Health Data Sharing: Navigating a Disruptive
+Technology. Int.J.Environ.Res.PublicHealth2024,21,230.[CrossRef]
+79. Belen-Saglam,R.;Altuncu,E.;Lu,Y.;Li,S. AsystematicliteraturereviewofthetensionbetweentheGDPRandpublicblockchain
+systems. BlockchainRes.Appl.2023,4,100129.[CrossRef]
+80. Wang,Z.;Chaliasos,S.;Qin,K.;Zhou,L.;Gao,L.;Berrang,P.;Livshits,B.;Gervais,A.OnHowZero-KnowledgeProofBlockchain
+MixersImprove,andWorsenUserPrivacy. InProceedingsoftheACMWebConference2023,Austin,TX,USA,30April–4May
+2023;pp.2022–2032. [CrossRef]
+81. Fekete,D.L.;Kiss,A. TowardBuildingSmartContract-BasedHigherEducationSystemsUsingZero-KnowledgeEthereum
+VirtualMachine. Electronics2023,12,664.[CrossRef]
+82. Zhou,L.;Diro,A.;Saini,A.;Kaisar,S.;Hiep,P.C. Leveragingzeroknowledgeproofsforblockchain-basedidentitysharing:A
+surveyofadvancements,challengesandopportunities. J.Inf.Secur.Appl.2024,80,103678.[CrossRef]
+83. OrbitDBFieldManual. Availableonline:https://github.com/orbitdb/field-manual(accessedon1April2025).
+84. InfuraOfficialWebpage. Availableonline:https://docs.infura.io/infura(accessedon1April2025).
+85. Metamask. Availableonline:https://docs.metamask.io/guide/(accessedon1April2025).
+86. EthersKeySign. Availableonline:https://docs.ethers.org/v5/api/utils/signing-key/(accessedon1April2025).
+87. Etherscan. Availableonline:https://etherscan.io/(accessedon1April2025).
+88. Wood,G. Ethereum:Asecuredecentralisedgeneralisedtransactionledger. EthereumProj.YellowPap.2014,151,1–32.
+89. SlitherRepository. Availableonline:https://github.com/crytic/slither(accessedon1June2025).
+90. MythrilRepository. Availableonline:https://github.com/ConsenSysDiligence/mythril(accessedon1June2025).
+91. BernalBernabe,J.;Canovas,J.L.;Hernandez-Ramos,J.L.;TorresMoreno,R.;Skarmeta,A. Privacy-PreservingSolutionsfor
+Blockchain:ReviewandChallenges. IEEEAccess2019,7,164908–164940.[CrossRef]
+92. AccessControlOpenZeppelin. Availableonline:https://docs.openzeppelin.com/contracts/5.x/(accessedon1June2025).
+93. Fernández-Caramés,T.M.;Froiz-Míguez,I.;Blanco-Novoa,O.;Fraga-Lamas,P. EnablingtheInternetofMobileCrowdsourcing
+HealthThings: AMobileFogComputing, BlockchainandIoTBasedContinuousGlucoseMonitoringSystemforDiabetes
+MellitusResearchandCare. Sensors2019,19,3319.[CrossRef]
+94. Jang,H.;Han,S.H.;Kim,J.H. UserPerspectivesonBlockchainTechnology:User-CenteredEvaluationandDesignStrategiesfor
+DApps. IEEEAccess2020,8,226213–226223.[CrossRef]
+95. Saldivar,J.;Martínez-Vicente,E.;Rozas,D.;Valiente,M.C.;Hassan,S. Blockchain(not)forEveryone: DesignChallengesof
+Blockchain-basedApplications. InProceedingsoftheExtendedAbstractsofthe2023CHIConferenceonHumanFactorsin
+ComputingSystems,Hamburg,Germany,23–28April2023;CHIEA’23.[CrossRef]
+96. Santos,A.F.;Marinho,J.;Bernardino,J. Blockchain-BasedLoyaltyManagementSystem. FutureInternet2023,15,161.[CrossRef]
+97. Fan,C.;Ghaemi,S.;Khazaei,H.;Musilek,P. PerformanceEvaluationofBlockchainSystems:ASystematicSurvey. IEEEAccess
+2020,8,126927–126950.[CrossRef]
+98. Saingre,D.;Ledoux,T.;Menaud,J.M. MeasuringperformancesandfootprintofblockchainswithBCTMark:Acasestudyon
+Ethereumsmartcontractsenergyconsumption. Clust.Comput.2022,25,2819–2837.[CrossRef]
+99. Schäffer,M.;diAngelo,M.;Salzer,G. PerformanceandScalabilityofPrivateEthereumBlockchains. InProceedingsoftheBusiness
+ProcessManagement:BlockchainandCentralandEasternEuropeForum;DiCiccio,C.,Gabryelczyk,R.,García-Bañuelos,L.,Hernaus,
+T.,Hull,R.,IndiharŠtemberger,M.,Ko˝,A.,Staples,M.,Eds.;Springer:Cham,Switzerland,2019;pp.103–118.
+100. Rosa,M.;Núñez-Gómez,C.;Caminero,B.;Carrión,M. Exploringtheuseofblockchaininresource-constrainedfogcomputing
+environments. Softw.Pract.Exp.2023,53,971–987.[CrossRef]
+101. Mostarda,L.;Pinna,A.;Sestili,D.;Tonelli,R.PerformanceAnalysisofaBESUPermissionedBlockchain;Springer:Cham,Switzerland,
+2023;pp.279–291.[CrossRef]
+102. Pierro,G.A.;Cocco,L.;Tonelli,R. Besuvs.Quorum:ComparativeAnalysisintheContextofSimulatedEnergyCommunities. In
+ProceedingsoftheSixthDistributedLedgerTechnologyWorkshop(DLT2024),Turin,Italy,14–15May2024;Bartoletti,M.,Schifanella,C.,
+Vitaletti,A.,Eds.;CEUR-WS.org,RWTHAachenUniversity:Aachen,Germany,2024;Volume3791,CEURWorkshopProceedings.
+103. Capocasale,V.;Gotta,D.;Perboli,G. Comparativeanalysisofpermissionedblockchainframeworksforindustrialapplications.
+BlockchainRes.Appl.2022,4,100113.[CrossRef]
+104. Cortes-Goicoechea, M.; Franceschini, L.; Bautista-Gomez, L. Resource Analysis of Ethereum 2.0 Clients. arXiv 2020,
+arXiv:2012.14718.
+105. Samuel,C.N.;Glock,S.;Verdier,F.;Guitton-Ouhamou,P. ChoiceofEthereumClientsforPrivateBlockchain:Assessmentfrom
+ProofofAuthorityPerspective. InProceedingsofthe2021IEEEInternationalConferenceonBlockchainandCryptocurrency
+(ICBC),Sydney,Australia,3–6May2021;pp.1–5.[CrossRef]
+106. NimbusClient. Availableonline:https://nimbus.team/(accessedon1April2025).
+107. RethClientRepository. Availableonline:https://github.com/paradigmxyz/reth(accessedon1April2025).
+108. FloodRepository. Availableonline:https://github.com/paradigmxyz/flood(accessedon1April2025).
+PAGE 42
+Appl.Sci.2025,15,6596 42of42
+109. Pandoras-BoxRepository. Availableonline:https://github.com/madz-lab/pandoras-box(accessedon1April2025).
+110. HWiNFO. Availableonline:https://www.hwinfo.com/(accessedon1April2025).
+111. Fraga-Lamas,P.;Lopez-Iturri,P.;Celaya-Echarri,M.;Blanco-Novoa,O.;Azpilicueta,L.;Varela-Barbeito,J.;Falcone,F.;Fernández-
+Caramés,T.M. DesignandEmpiricalValidationofaBluetooth5FogComputingBasedIndustrialCPSArchitectureforIntelligent
+Industry4.0ShipyardWorkshops. IEEEAccess2020,8,45496–45511.[CrossRef]
+112. JoulescopeEnergyAnalyzer. Availableonline:https://www.joulescope.com/(accessedon1April2025).
+113. Alzoubi,Y.I.;Mishra,A. Greenblockchain—Amovetowardssustainability. J.Clean.Prod.2023,430,139541.[CrossRef]
+114. Zhang,X.;Zhu,X. JointOptimizationAlgorithmofTrainingDelayandEnergyEfficiencyforWirelessLarge-ScaleDistributed
+MachineLearningCombinedwithBlockchainfor6GNetworks. IEEEInternetThingsJ.2024,11,31602–31618.[CrossRef]
+115. Xu,X.;Pautasso,C.;Zhu,L.;Lu,Q.;Weber,I. APatternCollectionforBlockchain-basedApplications. InProceedingsofthe23rd
+EuropeanConferenceonPatternLanguagesofPrograms,Irsee,Germany,4–8July2018;EuroPLoP’18.[CrossRef]
+116. ALAmri,S.;Aniello,L.;Sassone,V. AReviewofUpgradeableSmartContractPatternsbasedonOpenZeppelinTechnique. J.Br.
+BlockchainAssoc.2023.[CrossRef]
+117. Rikken, O.; Janssen, M.; Kwee, Z. Governance impacts of blockchain-based decentralized autonomous organizations: An
+empiricalanalysis. PolicyDes.Pract.2023,6,465–487.[CrossRef]
+118. Chivu,R.G.;Popa,I.C.;Orzan,M.C.;Marinescu,C.;Florescu,M.S.;Orzan,A.O. TheRoleofBlockchainTechnologiesinthe
+SustainableDevelopmentofStudents’LearningProcess. Sustainability2022,14,1406.[CrossRef]
+119. Kontzinos,C.;Karakolis,E.;Kokkinakos,P.;Skalidakis,S.;Askounis,D.;Psarras,J. ApplicationandEvaluationofaBlockchain-
+CentricPlatformforSmartBadgeAccreditationinHigherEducationInstitutions. Appl.Sci.2024,14,5191.[CrossRef]
+120. Davies,J.;Sharifi,H.;Lyons,A.;Forster,R.;Elsayed,O.K.S.M. Non-fungibletokens: Themissingingredientforsustainable
+supplychainsinthemetaverseage? Transp.Res.PartELogist.Transp.Rev.2024,182,103412.[CrossRef]
+121. Pirani,M.;Cacopardo,A.;Cucchiarelli,A.;Spalazzi,L. ASoulboundToken-basedReputationSysteminSustainableSupply
+Chains. InProceedingsofthe2023InternationalConferenceonEmbeddedWirelessSystemsandNetworks,Rende,Italy,25–27
+September2023;pp.363–368.EWSN’23.
+122. Tumati,T.V.;Tian,Y.;Jiang,X. ASoulboundTokenCertificateVerificationSystem(SBTCert):DesignandImplementation. In
+Proceedingsofthe2024IEEE14thAnnualComputingandCommunicationWorkshopandConference(CCWC),LasVegas,NV,
+USA,8–10January2024;pp.345–350.[CrossRef]
+123. Caldarelli,G. BeforeEthereum.TheOriginandEvolutionofBlockchainOracles. IEEEAccess2023,11,50899–50917.[CrossRef]
+Disclaimer/Publisher’sNote: Thestatements, opinionsanddatacontainedinallpublicationsaresolelythoseoftheindividual
+author(s)andcontributor(s)andnotofMDPIand/ortheeditor(s).MDPIand/ortheeditor(s)disclaimresponsibilityforanyinjuryto
+peopleorpropertyresultingfromanyideas,methods,instructionsorproductsreferredtointhecontent.

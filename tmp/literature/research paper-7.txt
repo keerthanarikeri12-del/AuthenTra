@@ -1,0 +1,1054 @@
+PAGE 1
+Article
+A Zero-Knowledge Proof-Enabled Blockchain-Based Academic
+Record Verification System
+JuanAlamrioBerriosMoya1 ,JohnAyoade2,* andMdAshrafUddin2
+1 SchoolofEngineering,AucklandUniversityofTechnology,55WellesleyStreetEast,AucklandCentral,
+Auckland1010,NewZealand;wtm7791@autuni.ac.nz
+2 SchoolofInformationTechnology,CrownInstituteofHigherEducation,116PacificHighway,
+NorthSydney,NSW2060,Australia;ashraf.uddin@cihe.edu.au
+* Correspondence:john.ayoade@cihe.edu.au
+Abstract: Academiccredentialfraudpresentsasignificantchallengetotheglobalacademic
+andlabormarkets,underminingthecredibilityoflegitimatequalifications.Inthispaper,we
+introduceZKBAR-V,aZero-KnowledgeProof-EnabledBlockchain-BasedAcademicRecord
+VerificationSystem. Thissystemisdesignedtoprovideaprivacy-preserving,immutable,
+andsecureframeworkformanagingacademiccredentials. Theproposedsystemleverages
+zkEVM smart contracts on a blockchain-based infrastructure that enables credential
+verification without exposing underlying data. The approach integrates Decentralized
+Identifiers (DIDs) to standardize identity management while eliminating reliance on
+centralized authorities. We have used dual-blockchain, which separates public and
+private information, which can enhance both efficiency and privacy. In addition, this
+approach employs the Interplanetary File System (IPFS) for decentralized and secure
+documentstorage. ZKBAR-Visdesignedasanopen-source,interoperablesolutionwith
+a standardized Application Programming Interface (API) for seamless integration. We
+implementedthesystemandconductedcomprehensivetesting,whichdemonstratesits
+capabilitytomanagetransactionssecurely,maintainprivacy,andreducecostscompared
+to traditional Ethereum mainnet-based solutions. By combining advanced blockchain
+technologies, decentralized storage, and globally unique identifiers, ZKBAR-V offers a
+scalable,adaptable,androbustsolutionforacademiccredentialmanagement. Thisstrategy
+cansignificantlyenhancecredentialintegrity,promoteglobalstudentmobility,andprovide
+institutionsworldwidewithatrustworthyandefficientverificationsystem.
+AcademicEditor:HyoungshickKim
+Received:15April2025 Keywords: academic credential fraud; blockchain; interplanetary file systems; security
+Revised:8May2025
+andprivacy
+Accepted:23May2025
+Published: 30May2025
+Citation: BerriosMoya,J.A.;Ayoade,
+J.;Uddin,M.A.AZero-Knowledge
+1. Introduction
+Proof-EnabledBlockchain-Based
+AcademicRecordVerificationSystem. Academic credential fraud has become a widespread global issue, contributing to
+Sensors2025,25,3450. https:// a multi-billion-dollar black market for forged degrees and certificates [1]. The ease of
+doi.org/10.3390/s25113450 accessingfalsifiedcredentialsandtherisingcostofeducationcreateanincentivestructure
+Copyright:©2025bytheauthors. that is difficult to regulate [2]. This fraudulent ecosystem not only devalues legitimate
+LicenseeMDPI,Basel,Switzerland. qualificationsbutalsoerodestrustineducationalinstitutions,employers,andregulatory
+Thisarticleisanopenaccessarticle
+bodies [3]. The consequences extend beyond individual hiring decisions, impacting
+distributedunderthetermsand
+workforce competency, public safety, and economic stability. As academic institutions
+conditionsoftheCreativeCommons
+undergodigitaltransformation,theymustnavigatethreecriticalchallenges:
+Attribution(CCBY)license
+(https://creativecommons.org/ • Credentialfraud—Ensuringthatissueddegreesareauthenticandtamper-proof.
+licenses/by/4.0/).
+Sensors2025,25,3450 https://doi.org/10.3390/s25113450
+PAGE 2
+Sensors2025,25,3450 2of24
+• Dataprivacy—MaintainingcompliancewithregulationslikeGDPRandFERPAwhile
+securingstudentinformation.
+• Globalinteroperability—Creatingastandardizedsystemthatallowscredentialstobe
+verifiedseamlesslyacrossinstitutions,employers,andborders.
+The increasing prevalence of fake academic credentials has become a critical
+challenge in the education sector, raising concerns about the integrity of academic
+qualifications. Traditional verification methods—such as physical certificates, emailed
+transcripts,anddirectinstitutionalcommunication—areoftenmanual,time-consuming,
+and susceptible to forgery or manipulation, making it difficult for institutions and
+employers to authenticate credentials reliably [1]. As a result, there is a growing
+interest in blockchain technology as a solution to enhance the security, transparency,
+andinteroperabilityofacademicrecords. Blockchain-basedcredentialingsystemsprovide
+tamper-proof, decentralized verification mechanisms, ensuring the authenticity and
+credibilityofacademicqualificationsacrossinstitutionsandgeographicalboundaries[4].
+To address these challenges, various blockchain-based models have been proposed
+anddeveloped,includingBlockcerts[5],Hyperledger-basedsystems,andEthereum-based
+credential verification frameworks. However, despite the potential benefits, there are
+still significant hurdles, such as scalability, privacy concerns, and regulatory compliance
+(e.g.,GDPR).Whilesomesystems,suchasB-ACVSandBlockcerts,havebeensuccessfully
+implemented, many remain at the theoretical stage with no fully functional prototypes.
+Moreover, existing solutions often lack interoperability, making it difficult to establish a
+globalstandardforacademiccredentialverification.Researchsuggeststhatblockchain-based
+credentialverificationcanenhancetransparency,security,andefficiencyinacademicrecord
+management[6–8].However,severalchallengeshinderwidespreadadoption:
+• Scalabilityissuesduetohighgasfeesandtransactioncostsonpublicblockchains.
+• Lack of privacy mechanisms in existing blockchain solutions, exposing sensitive
+academicdata.
+• Interoperabilitybarrierscausedbydifferencesininstitutionalinfrastructureanddigital
+identitymanagement.
+Toovercometheselimitations,weproposeaZKBAR-V(Zero-KnowledgeProof-Enabled
+Blockchain-BasedAcademicRecordVerification)system,acomprehensive,privacy-preserving,
+andinteroperableframeworkformanagingacademiccredentials.ZKBAR-Visdesignedto
+enhancetrust,security,andefficiencyinacademicverificationprocessesbyleveragingthe
+followinginnovations:
+• Zero-KnowledgeProofs(ZKPs)—Enablescredentialverificationwithoutrevealing
+underlyingstudentdata[9,10],improvingprivacywhilemaintainingtrust.
+• Decentralized Identifiers (DIDs)—Establishes standardized, self-sovereign digital
+identities for students, facilitating global academic mobility without reliance on
+centralizedidentitysystems[11].
+• Dual-BlockchainArchitecture(PublicandPrivateChains)—Separatespubliclyverifiable
+credentialdatafromsensitiveacademicrecords,ensuringefficient,secure,andprivacy-
+preservingtransactions.
+• InterplanetaryFileSystem(IPFS)—Providessecure,decentralizedstorageforacademic
+documents, ensuring data integrity and tamper-proof verification in a distributed
+environment[12].
+• zk-SNARKEncryptioninzkEVMSmartContracts—Implementsprivacy-preserving
+smart contracts, allowing credentials to be validated without exposing student
+informationtothirdparties.
+PAGE 3
+Sensors2025,25,3450 3of24
+ZKBAR-VisbuiltupontheBlockchainAcademicCredentialInteroperabilityProtocol
+(BACIP),whichestablishesethical,legal,andtechnicalstandardsforacademiccredential
+management[13]. Theopen-sourcenatureofthesystemenablesscalability,affordability,
+and global adoption, ensuring a low-cost, high-performance distributed architecture
+for secure, privacy-enhanced, and universally verifiable academic credentialing. Our
+article proposes the ZKBAR-V framework, which leverages zkEVM smart contracts,
+dual-blockchainarchitecture(publicandprivate),decentralizedidentity(DID),andIPFS
+storagetosecurelymanageandverifyacademiccredentials. Unliketraditionalcentralized
+verification methods, ZKBAR-V enhances privacy and security using Zero-Knowledge
+Proofs(ZKPs),allowingcredentialverificationwithoutexposingsensitivedata. Ourmain
+contributionsareasfollows:
+• Privacy-PreservingVerificationviaZKPs: WeincorporateZero-KnowledgeProofsto
+allowinstitutionsandemployerstoverifytheauthenticityofacademiccredentials
+without revealing sensitive student data, offering stronger privacy than any
+existingsystem.
+• SupportforSelf-SovereignIdentitywithDIDs: ZKBAR-VleveragesDecentralized
+Identifiers (DIDs) to provide globally interoperable, self-sovereign identities that
+eliminatethedependencyoncentralizeddatabasesforstudentidentityverification.
+• Dual-BlockchainArchitecture: Wedesignahybridarchitecturethatseparatespublic
+andprivatedataacrosstwoblockchains,balancingtransparency(publicchain)with
+privacyandperformance(privatechain).
+• IPFSIntegrationforSecureDocumentStorage: Academicrecordsarestoredoff-chain
+usingIPFS,ensuringdecentralized,tamper-proof,andcost-effectivedatamanagement.
+• zk-SNARK-EnabledSmartContractsonzkEVM:Bydeployingsmartcontractsona
+zkEVM-compatibleenvironment,ZKBAR-Vallowsforon-chaincredentialvalidation
+whilemaintainingfullprivacyandcompliancewithregulationssuchasGDPR.
+• AUnifiedFrameworkforGlobalInteroperability:Unlikefragmentedexistingsystems,
+ZKBAR-V is designed as a comprehensive and extensible platform that facilitates
+internationalrecognitionandseamlessverificationofcredentials.
+Theremainderofthispaperisorganizedasfollows: Section2discussesrelatedwork.
+Section3describestheproposedframework,includingitsarchitecture. Section4presents
+theexperimentalsetupandresults,followedbyadetailedperformanceevaluation. Finally,
+Section6concludesthepaperandoutlinesfutureresearchdirections.
+2. LiteratureReview
+Inthissection,wepresentseveralrelatedworksinthisdomaintoillustratethecurrent
+state-of-the-artblockchain-basedacademicrecordmanagementsystems. Followingthis,
+weprovidethebackgroundresearchthatisrelevanttoourstudy.
+SimilartoourZKBAR-Vapproach,somecomplexframeworkshavebeendeveloped;
+however, many are still in the theoretical stage and do not have a fully functional
+prototype. Forexample,CredenceLedgerisatheoreticalstudyproposingapermissioned
+blockchain system for secure academic credential verification. While it outlines the
+framework, no prototype has been developed or tested [14]. Similarly, Badr et al. [15]
+proposedapermissionedblockchain-basedsystemusingHyperledgertoautomateand
+securetheverificationandtransferofacademicrecordsbetweeninstitutions. Whiletheir
+paperoutlinesthesystemarchitecture,itremainstheoretical,andnoprototypehasbeen
+developed or tested. Gaikwad et al. [16] also proposed a blockchain-based verification
+systemforacademiccertificatesthatusesEthereum,OCR,andsmartcontractstoautomate
+the process of verifying academic credentials. The foundations for implementation are
+wellestablished,buttheydidnotmaterializeintoafunctionaldevelopment. Ontheother
+PAGE 4
+Sensors2025,25,3450 4of24
+hand,somesystemshavealreadybeensuccessfullyimplemented,allowingcurrentuse.
+Forexample,Nadeemetal.[17]developedasystemcalledtheHybridBlockchain-based
+AcademicCredentialVerificationSystem(B-ACVS),whichcomplieswithGDPRregulations
+using a public blockchain based on Ethereum. In addition to the development, they
+implementedafunctionalsystemthatwastestedandvalidated.
+MIT’sBlockcertssystem[5,18]remainsoneofthemostinfluentialblockchain-based
+credentialingplatforms,offeringanopen-sourceimplementationthatallowsinstitutions
+to issue verifiable digital certificates on the Ethereum blockchain. However, it has
+limitations that constrain its applicability in privacy-sensitive or regulatory contexts.
+Notably,BlockcertslacksnativesupportforZero-KnowledgeProofs,whichmaypotentially
+causeverificationprocessestoexposesensitivemetadata. Furthermore,itsinitialdesign
+didnotincludeDecentralizedIdentifiers(DIDs),therebylimitingself-sovereignidentity
+capabilities. Itsrelianceonasingle-layerpublicblockchainalsomakesitlessadaptable
+toinstitutionsthatneedtoseparatepublicattestationsfromconfidentialacademicdata.
+Incontrast,ZKBAR-VenhancesthesefoundationalfeaturesbyincorporatingZKPs,DIDs,
+andadual-chainmodel,enablingscalable,privacy-preserving,andregulation-compliant
+academicverificationacrossinstitutionalandnationalboundaries. Ontheotherhand,Sony
+GlobalEducation[19]createdaframeworkforcredentialregistrationandaccreditation,
+but without using a public platform like Ethereum. Instead, it uses a private network
+supportedbyHyperledgerFabricdeployedusingIBMCloud. Thiswasbecauseitdidnot
+needtobeadecentralizedsystem,butrather,thisisasystemdesignedtomanageforeign
+studentsarrivinginJapan, withavarietyoflanguagesandlearningpaths. Inthisway,
+they can have an unforgeable academic verification system. Even though this system
+is fully developed and functionally active, its source codes are not openly available;
+in fact, it is a system that operates only privately in Japan. Learning Machine, who
+collaboratedwithMITMediaLabinthecreationofBlockcerts,wasacquiredbyHyland
+Credentials, who then created a paid version of this system using Blockcerts as a base
+by changing some components and offering more support and infrastructure for the
+integrationofthesystem,allowinginstitutionstodelegateresponsibilities;butthissystem
+is not open source. This platform does not have IPFS integrated, as it was integrated
+intoBlockcertsafteritscollaborationwithLearningMachine;however,Hylanddidadd
+DecentralizedIdentifiers[20].
+Therehavebeenseveralothersolutionsdevelopedtosecuretheverificationandusage
+ofcertificatesinuniversitiesandhighereducationinstitutionsaroundtheglobe. Duetothe
+easeofobtainingfakecredentials,institutionsareincreasinglyinvestingintechnologies
+thatdistributeacademiccredentialsinasecureandimmutablewaytoensureauthenticity
+andreducefraud.
+Educationplaysavitalroleinsocietaldevelopment,buttheriseoffakecertificates
+is a growing concern—from paper-based forgeries to database tampering. To address
+this, a blockchain-based overlay mechanism was proposed for securely storing and
+verifyinggenuinedigitalcertificates[21]. Thesystemensuresimmutability,transparency,
+andtamper-proofverification,allowingcertificatestoremainpermanentlyaccessiblefor
+reference. AworkingprototypedevelopedontheEthereumtestnetworkconfirmedits
+securityandfeasibilityforcredentialmanagement. Expandingonthis,Rahmanetal.[4]
+presentedablockchain-IPFS-basedmodeltargetingSoutheastAsia,wheretheprevalence
+of fake certificates undermines employment opportunities. Their approach combines
+temporarydatabaseswithIPFStogeneratehashcodesstoredonblockchainnodes,enabling
+employerstoverifycredentialscost-effectivelywhilemaintainingtrustinacademicrecords.
+Inanotherregionalcontext,Alnafrahetal.[22]proposedanationalhybridblockchain
+platform designed for low-income countries, such as Syria and Sudan. Their system
+PAGE 5
+Sensors2025,25,3450 5of24
+connectsstudents,universities,governments,andemployerstosecurelymanageacademic
+records. Testedsuccessfullyinbothcountries,theplatformenhanceseducationaccessibility
+and aligns with the Sustainable Development Goal 4, promoting lifelong learning and
+international mobility. To improve certificate revocation and maintain trust in issued
+credentials,Baldietal.[23]developedablockchain-basedrevocationmechanismusing
+publicledgers. Whileitmitigatedsinglepointsoffailure,userswererequiredtomanually
+queryCertificateAuthoritiestocheckrevocationlists,whichprovedinefficient.
+While prior blockchain-based credential systems, such as that proposed by
+Baldi et al. [23], recognize the potential benefits of decentralization, they also face
+vulnerabilitiestoblockchain-specificthreats—suchas51%attacks,Sybilnodes,orDenialof
+Servicevectors—particularlywhenrelyingonopen,publicnetworks. InourZKBAR-V,we
+addresstheseconcernsbyadoptingadual-chainstrategythatseparatespublicverification
+from private academic operations. The private blockchain component operates in a
+permissioned environment, reducing susceptibility to external tampering. In addition,
+identityverificationandcredentialissuancearecontrolledviaDIDsandregulatedthrough
+securesmartcontracts. Ouruseofzk-SNARK-basedverificationensuresminimalon-chain
+data exposure and resistance to manipulation, thus enhancing the overall trust model
+of our system. Lei et al. [24] attempted to address these inefficiencies by integrating
+revocation within security and privacy protocols. However, their framework faced
+scalabilitychallengesandwasvulnerabletoblockchain-basedattacks.Buildingontheneed
+for efficient infrastructure, Haveri et al. [25] developed an Ethereum-based multi-node
+privateblockchainsystemwithoff-chaindocumentstorageviaIPFS.Despiteenhanceddata
+decentralization,theuseofProof-of-Workresultedinhighresourceconsumption. In[24],
+therelianceonaPoW-basedblockchainintroduceshighenergyconsumptionandlonger
+transactionfinalitytimes,whichcanbebarrierstoreal-timeacademicverificationatscale.
+Whilethiscouldbemitigatedbyadoptingadifferentconsensusalgorithm,suchachange
+would require a redesign of the system’s trust model and infrastructure. Pawar et al.,
+usingthesamesystem,notedhighCPUusageandlowsystemperformanceduetosimilar
+architecturaldemands. While[25]demonstratesapracticalblockchainimplementation
+usingEthereumandIPFS,itreportshighCPUusage,whichwebelievemaybearesult
+ofnon-optimizedsmartcontractlogicandon-chaincomputationoverhead. Ratherthan
+critiquingtheresourceusageinisolation,wehighlightthistocontrastwithZKBAR-V’s
+off-chainzk-proofcomputationanddual-chaindesign,whichseparatessensitiveprocessing
+frompublicverification,improvingbothefficiencyandprivacy. Intraditionalsystemslike
+theonedescribedbySethia[26],verifyingwhetheracredentialhasbeenrevokedtypically
+involvesqueryingacentralizedoroff-chainrevocationlist. Whilethismethodworks,itcan
+introducedelaysandreducethesystem’sdecentralization,especiallywhentherevocation
+listmustberegularlysynchronizedormanuallycheckedbyrelyingparties. InZKBAR-V,
+weaddressthislimitationbyintegratingrevocationcontrolwithinthesmartcontractlayer
+itself. Each credential has an associated status flag on-chain, which can be toggled by
+authorizedissuers. Duringverification,thesystemchecksthecredential’scurrentstatusas
+partoftheZero-KnowledgeProofverificationflow,ensuringthatonlyvalid,non-revoked
+credentialsareaccepted,withoutrequiringoff-chaindependencies.
+Tosupportstandardizationandcross-platformintegration,theBlockchainAcademic
+CredentialInteroperabilityProtocol(BACIP)wasintroducedbyBerriosMoya[13]. BACIP
+addressesthelackofglobalinteroperabilitybyofferingaframeworkthatfacilitatesissuance,
+storage,andverificationofacademiccredentialsacrossborders. Itleveragesblockchain’s
+core benefits—immutability and decentralization—to enhance trust, particularly in
+cross-borderverificationscenarios.
+PAGE 6
+Sensors2025,25,3450 6of24
+Furtherexploringinteroperabilityandsecureframeworks,Shaikhetal.[27]proposed
+aHyperledgerSawtooth-basedconsortiummodelforacademiccredentialing. Thesystem
+usessmartcontractstoautomateregistration,issuance,andstorageofcredentials,while
+integratingmachinelearningandSHA-256encryptiontopreventtampering. Testedon
+benchmark educational datasets, the model demonstrated high accuracy and tamper
+resistance. Chowdhary et al. [28] introduced a secure credential system that links
+blockchain-stored certificates to students using unique identifiers and secret phrases.
+Verifiedthroughgovernment-issuedidentityproofs,thissystemensuredintegrityofboth
+personal and credential data while offering secure issuance and reception of academic
+documents. Similarly,Delgadoetal.[29]proposedaregulatory-compliantmodeltoissue
+andverifyacademiccredentialsusingblockchain. Theirmodelplacesparticularemphasis
+on user privacy and system scalability, aiming to pave the way for a globally accepted
+academic certification solution. Responding to the need for digital transformation in
+educationpost-COVID-19,Deenmahomedetal.[30]designedablockchain-basedsystem
+formanagingexams,transcripts,andcertificates. Theirlightweightarchitectureprioritizes
+transparency, anonymity, and data availability, showing strong potential to modernize
+academiccredentialinginadecentralizedformat.
+Although early systems such as the University of Nicosia’s Bitcoin-based
+credentialing[31]introducedtheideaofblockchainforacademicverification,theirreliance
+onBitcoinimposesconstraintsincludinglackofsmartcontractsupportandpoorscalability.
+MIT’s Blockcerts [18], while widely adopted, does not incorporate privacy-preserving
+mechanismslikeZKPsandinitiallylackedsupportforDecentralizedIdentifiers(DIDs),
+whichwereonlyintroducedlaterinderivativessuchasHylandCredentials[20]. Other
+solutionslikeB-ACVS[17]andVeriFi[4]utilizeEthereumandIPFSforsecurestoragebut
+offerlimitedprivacycontrolandoperateprimarilyonpublicchains, whichcanexpose
+metadataandraisecomplianceissueswithdataprotectionregulations. Moreover,most
+systems lack a unified approach to global interoperability. ZKBAR-V addresses these
+challenges by integrating a dual-chain architecture to separate sensitive and verifiable
+data,usingzk-SNARKswithinzkEVMsmartcontractsforprivacy-preservingvalidation,
+andembeddingDIDsupportfordecentralizedidentitycontrol,thusofferingamorerobust
+andscalableframeworkforglobalacademiccredentialverification.
+TheproposedZKBAR-Vintroducesseveralinnovationsthatcollectivelydistinguishit
+fromexistingsolutionsintheacademiccredentialverificationlandscape.Whilemanyprior
+systems,suchasBlockcerts,B-ACVS,andVeriFi,utilizeblockchainandIPFSforsecurestorage
+andverification,theyoftenfallshortinensuringfullprivacy,interoperability,orself-sovereign
+identity. ZKBAR-VaddressesthesegapsbyincorporatingZero-KnowledgeProofs(ZKPs)
+toverifycredentialswithoutdisclosingpersonalstudentdata,therebyofferingasignificant
+advancementinprivacyprotection—somethingabsentinallthecomparedmodels.Moreover,
+whilesomesystemsadoptDecentralizedIdentifiers(DIDs)ordual-blockchainconfigurations,
+noneintegrateallthreecoreinnovations: DIDs,adual-blockchainarchitecture(publicand
+privatechainseparation),andzk-SNARK-enabledsmartcontractsinazkEVMenvironment.
+ThisintegrationallowsZKBAR-VtomaintainGDPRcompliancewhileenablingscalable,
+cross-borderacademicverification.IncontrasttosystemslikeHylandCredentialsorBACIP,
+which support parts of this functionality, ZKBAR-V combines privacy, decentralization,
+andinteroperabilityintoaunified,secureframework,makingitapioneeringsteptoward
+global,tamper-proof,andprivacy-preservingacademicrecordmanagement. Wepresenta
+comparisonofourapproachwithexistingstate-of-the-artsystemsinTable1.Inthetable,ZKP
+referstoZero-KnowledgeProofs,DIDstandsforDecentralizedIdentifiers,IPFSdenotesthe
+InterplanetaryFileSystem,andzk-SNARKorzkEVMrepresentstheuseofZero-Knowledge
+PAGE 7
+Sensors2025,25,3450 7of24
+Succinct Non-Interactive Arguments of Knowledge within a zkEVM-compatible smart
+contractenvironment.
+Table1.Comparisonofblockchaincredentialsystems.
+System/Study ZKP DID Dual-Chain IPFS zk-SNARKorzkEVM Prototype
+CredenceLedger[14] No No No No No No
+Badretal.[15] No No No No No No
+Gaikwadetal.[16] No No No Yes No No
+B-ACVS(Nadeemetal.)[17] No No No Yes No Yes
+Blockcerts(MIT)[18] No No No Yes No Yes
+SonyGlobalEducation[19] No No Yes(PrivateOnly) No No Yes
+HylandCredentials[20] No Yes No No No Yes
+UniversityofNicosia[31] No No No No No Yes
+BACIP(Moya)[13] No Yes No No No Unknown
+Baldietal.[23] No No No No No Yes
+Leietal.[24] No No No No No No
+Shaikhetal.[27] No No Yes No No Yes
+Chowdharyetal.[28] No Yes No No No Yes
+Delgadoetal.[29] No Yes No No No No
+Deenmahomedetal.[30] No No No No No Yes
+Ramaetal.[21] No No No Yes No Yes
+VeriFi(Rahmanetal.)[4] No No No Yes No Yes
+Alnafrahetal.[22] No Yes Yes No No Yes
+ZKBAR-V(OurApproach) Yes Yes Yes Yes Yes Yes
+While systems such as those proposed by Lei et al. [24] and Haveri et al. [25]
+are not included in Table 1, they are discussed in the literature review due to their
+technicalrelevance. Specifically,Leietal. contributedinsightsintorevocationmechanisms
+andblockchainsecurityvulnerabilities,whileHaverietal. exploredresource-intensive
+smart contract designs and off-chain storage integration. However, these systems
+do not offer full academic credential management pipelines or lack several of the
+key dimensions we used in our comparison, such as privacy-preserving verification,
+dual-chain design, or interoperability features like DIDs. Similarly, systems like those
+from Chowdhary et al. [28], Delgado et al. [29], and Deenmahomed et al. [30] are
+acknowledged for their focused innovations (e.g., identity linking, compliance models,
+andpost-COVIDcredentialdigitization),butarenotcomprehensiveframeworks,whichis
+whytheyareomittedfromthefeaturecomparisontable. Instead,ourcomparisontable
+emphasizesend-to-endsystemsthatdirectlyalignwithZKBAR-V’sgoals: secureissuance,
+privacy-preservingverification,revocationhandling,andglobalinteroperability.
+BackgroundStudy
+BlockchaintechnologywasintroducedbyNakamoto[32]in2008,whoproposeda
+decentralized,secure,andtransparentmodelforinformationdistributionandtransaction
+processing. Thistechnologyoperatesthroughanetworkofnodesthatverifyandvalidate
+theauthenticityofstoredinformationusingledgersorganizedintocryptographicallylinked
+blocks,forminganimmutablechain. InitiallyimplementedinBitcoin,blockchainhassince
+beenwidelyadoptedacrossvarioussectors,includingfinance,supplychainmanagement,
+andeducation,inbothprivateandpublicnetworks:
+PAGE 8
+Sensors2025,25,3450 8of24
+• PublicBlockchain: Bitcoinisaprimeexampleofablockchainoperatingonapublic
+network—a fully decentralized system that functions without a central governing
+entity. Inthismodel,everyparticipantcanvalidatetransactionsusingaconsensus
+mechanismsuchasProofofWorkorProofofStake,whichensuresnetworksecurityby
+requiringvalidatornodestoverifytransactions. Whilethissystemprovidesahighly
+secureandtrust-basedstructurefortransactions,itfaceschallengesinscalabilityand
+highoperationalcostsduetotheextensivevalidationprocessrequiredbymultiple
+participants[10]. Nevertheless,forapplicationswheresecurityanddataimmutability
+areparamount,publicblockchainsremainoneofthemosteffectivesolutions.
+• PrivateBlockchain: Unlikepublicblockchains,privateblockchainsoperatewithina
+restrictednetworkwhilemaintainingthecoreprinciplesofsecurityandimmutability.
+However, they lack full decentralization, as control is centralized under the entity
+that implements and manages the system. Private blockchains are typically used
+at the enterprise level, where the primary focus is on data security rather than
+decentralization. In these networks, only a selected group of participants have
+permissiontoconducttransactionsandvalidatedata. Onekeyadvantageofprivate
+blockchains is the absence of gas fees, unlike public networks such as Ethereum.
+Instead,theprimarycostsarerelatedtoimplementationandadministration[33].
+• TheZero-KnowledgeEthereumVirtualMachine(zkEVM)integratesZero-Knowledge
+Proofs(zk-SNARKsorzk-STARKs)withsmartcontractexecutiononEthereum-compatible
+networks.Thistechnologyenablestransactionvalidationwithoutexposingsensitivedata,
+significantlyenhancingprivacyinblockchainnetworks.zkEVMcanbedeployedonboth
+publicandprivatenetworks.InpublicblockchainslikeEthereum,itensurestransaction
+privacywhilemaintainingnetworksecurity.Inprivateenvironments,zkEVMprovidesa
+scalableandconfidentialsolutionforbusinessesrequiringsecuretransactions.According
+to[9],Zero-KnowledgeProofsareessentialforprivacyinblockchainapplications,allowing
+verificationwithoutdisclosingunderlyingdata. Inaddition,recentresearchhighlights
+zkEVM’scompatibilitywithSolidity-basedsmartcontracts,facilitatingseamlessintegration
+acrossvariousblockchainnetworkswhileenhancingsecurityandscalability[9,10].
+• DecentralizedStorage: TheInterplanetaryFileSystem(IPFS)isadecentralizedfile
+storagesystemthatoperateswithoutrelianceonacentralserver,similarinprincipleto
+blockchainbutdesignedforhandlinglargevolumesofdata,suchasfiles. IntheIPFS,
+filesarebrokenintosmallerchunksanddistributedacrossanetworkofcomputers,
+knownasnodes. Thisredundancyensuresthatevenifsomenodesgooffline,thefiles
+remainaccessible.Unliketraditionalstoragesystemswherefilesareretrievedbyname
+orlocation,IPFSusescontent-addressablestorage. Eachfileisidentifiedbyaunique
+cryptographic hash rather than a filename. If a file is modified, its hash changes,
+makinganytamperingimmediatelydetectable. Thismechanismenablesthedetection
+and removal of corrupted files while preserving the integrity of the network [12].
+A powerful use case arises when IPFS is combined with blockchain technology.
+Blockchainensurestransactionintegrityandverification,whileIPFSprovidesefficient
+decentralized storage for larger, unstructured data that blockchain alone cannot
+handleefficiently. Thisintegrationenhancessecurity,scalability,andreliabilitywhile
+maintainingdecentralizedprinciples[12].
+• DecentralizedIdentifiers(DIDs): DecentralizedIdentifiers(DIDs)weredeveloped
+to address key challenges in identity registration and management, particularly
+the centralization of identity systems controlled by governments or traditional
+institutions. Incentralizedsystems,individualslackfullcontrolovertheirpersonal
+data after registration, making their information susceptible to security breaches
+andunauthorizedaccess. Beyondsecurityconcerns,portabilityissuesarisedueto
+PAGE 9
+Sensors2025,25,3450 9of24
+variationsinidentityformatsacrossdifferentcountries. Somenationsusedistinct
+naming conventions or lack standardized identity numbers, making cross-border
+identity verification complex. Verifying identities outside the jurisdiction of the
+issuinggovernmentrequiresanin-depthunderstandingofeachcountry’sregistration
+structure, further complicating the process. To solve these challenges, the World
+Wide Web Consortium (W3C) formed the DID Working Group in 2017 to develop
+a decentralized identity standard. In 2020, they released DID v1.0, incorporating
+keyattributessuchasdecentralization, usercontrol, privacy, security, proof-based
+verification, discoverability, interoperability, portability, simplicity, and
+extensibility [11]. The ZKBAR-V framework integrates DIDs as a core component
+to align with BACIP principles, enhancing system interoperability through a
+standardizedglobalidentificationsystem.Thisapproachenablescredentialverification
+withoutrelyingoncentralizedauthorities,ensuringcompliancewithinternational
+regulationssuchasGDPR,whichemphasizedatasecurityandprivacy.
+3. TheProposedZero-Knowledge-basedAcademicRecord
+VerificationSystem
+The architecture of the ZKBAR-V framework provided a secure decentralized
+environmenttostoretheacademiccredentialsinaprivacy-preservingmannerandmake
+the credentials interoperable with other systems adhering to the standards outlined in
+theBlockchainAcademicCredentialInteroperabilityProtocol(BACIP).Inthisframework,
+we utilize two blockchains: individual private blockchain for institutions and a public
+blockchain for all parties including institutions, students, third-party stakeholders like
+jobrecruiters. Everyinstitutionmaintainstheirprivateblockchainforstoringstudent’s
+academicrecordinanencryptedformat. TherolesofthetwozkEVM-basedblockchainsin
+securingacademicdocumentsandcredentialsaredescribedbelow.
+• PrivatezkEVM:
+– Thishandlescredentialissuanceandstoressensitiveacademicdata(personally
+identifiableinformationsuchassocialdata).
+– The institution stores security number, passport, age, academic result,
+andmisconductsontheprivateblockchain.
+– TheinstitutionalsousesIPFSfordecentralizedencrypteddocumentstorage.
+• PubliczkEVM
+– PubliczkEVMgeneratesZero-KnowledgeProofs(zk-Proofs)withoutexposing
+privatedata.
+– Thisprocessescredentialverificationbyvalidatingzk-Proofs.
+– Itstoresonlycredentialhashesonthepublicblockchain(ensuringprivacy).
+– Itmanagesrevocationproofs,updatingthepublicblockchainwhencredentials
+arerevoked.
+Inthisproposedframework,eachstudentpossessesawalletthatcontainstheirprivate
+key, public key, and other credentials like hash of the academic records. The student’s
+publickeyisconsideredastheaddressoftheirblockchain. Studentsutilizetheprivate
+keytosignandcontrolaccesstotheiracademicrecords. Duringregistration,thestudent
+generatesaDecentralizedIdentifier(DID)ontheprivateblockchain,whichisownedbyan
+Institution. TheDIDislinkedwiththestudent’sinstitutionandpublickey. Theacademic
+institution, using its private key, verifies the student’s identity and records the data in
+theprivateblockchainforensuringsecureandtamper-proofcredentialmanagement. The
+framework of zero-knowledge based academic record verification system is presented
+inFigure1.
+PAGE 10
+Sensors2025,25,3450 10of24
+Figure1.Zero-Knowledge-basedrecordverificationsystem.
+Once the student’s identity is verified, the institution issues academic credentials
+containingdetailssuchasdegreeinformation,grades(ifavailable),andcoursespecifics.
+ThesecredentialsarestoredsecurelyontheprivateblockchainandtheInterplanetaryFile
+System(IPFS)throughzkEVM-basedsmartcontracts. Whenastudentcompletesacourse,
+theinstitutiondigitallysignsthecredentialusingitsprivatekeyandsecurelystoresitin
+IPFSandtheprivateblockchain.
+Toenhanceprivacyandsecurity,aZero-KnowledgeProof(ZKP)isgenerated,ensuring
+thatonlyacredentialhashisrecordedonthepublicblockchainforverification.Thestudent
+thenreceivesaverifiablecredentiallinkedtotheirDID,whichisstoredintheiracademic
+wallet. Whenverificationisrequired(e.g.,byanemployeroranotheracademicinstitution),
+thestudentsharestheZKP,allowingtheverifiertoquerythepublicblockchaintovalidate
+thecredentialhash. Theverifierconfirmsthecredential’sauthenticityusingthepublic
+keysofboththestudentandtheissuinginstitution. SincezkEVMenablesZero-Knowledge
+verification, the verifier can authenticate the credential without accessing the actual
+document. Ifadditionalverificationisneeded,theverifiercanrequestaccesstotheprivate
+blockchainviazkEVMsmartcontracts. Incaseswhereacredentialmustberevokeddueto
+fraud,misconduct,orerrors,theinstitutionupdatestheprivateblockchainanditgenerates
+arevocationproofthatisthenstoredonthepublicblockchain. Thisallowsverifiersto
+check the revocation status, ensuring the integrity of academic records. Since students
+cannotmodifyorremoverevokedcredentials,thesystemmaintainstrustandauthenticity.
+PAGE 11
+Sensors2025,25,3450 11of24
+Ifastudentearnsanewdegreeorrequiresanupdatetotheircredentials,theinstitution
+issuesanewdigitallysignedcredentialontheprivateblockchainandpublicblockchain,
+ensuringseamlessacademicrecordmanagement.
+With credentials stored via DIDs and zkEVM-based smart contracts, students can
+securely share verified academic records across institutions and job markets without
+exposing sensitive information. Institutions and employers can validate credentials
+efficiently without requiring direct access to documents, ensuring both privacy and
+interoperability. In addition, governments and accreditation bodies can monitor and
+detectfraudulentrecordsthroughblockchaintransparency,reinforcingtrustandsecurity
+withintheacademicecosystem.
+3.1. SystemActorsandRoles
+Intheprevioussection,wementionthedifferentactorsforthisframework. Table2
+summarizestheactorsandtheirrolesinthisacademicrecordmanagementsystem.
+Table2.Actorsandtheirrolesinthesystem.
+Actor RoleandResponsibilities
+Student • Ownsacademiccredentials.
+• RegistersDecentralizedIdentifiers(DIDs).
+• Signstransactions.
+• SharesZero-KnowledgeProofs(zk-Proofs)withverifiers.
+AcademicInstitution • Issuescredentials.
+• Verifiesstudentidentity.
+• Digitallysignscredentials.
+• Revokescredentialswhennecessary.
+Verifier(Employer/University) • Requestscredentialverification.
+• Checkscredentialhashes.
+• UsesZero-KnowledgeProofs(zk-Proofs)toconfirmauthenticity.
+zkEVMSmartContracts • Executes credential issuance, verification, and revocation logic using
+Zero-KnowledgeProofs.
+PublicBlockchain • Storescredentialhashesandrevocationproofsfortransparencyandtrust.
+PrivateBlockchain • Storessensitiveacademicrecordswhileensuringprivacy.
+IPFS(DecentralizedStorage) • Stores academic documents (e.g., transcripts) securely with
+cryptographicintegrity.
+3.2. SecurityandPrivacyRequirement
+Astudentappliesforajob,andtheemployerneedstoverifytheirdegree. Thestudent
+shares a zk-Proof linked to his DID. The employer queries the public blockchain for
+credential validity. If needed, the verifier requests permission to access additional
+verificationdetailsviatheprivateblockchain.Theverificationprocessconfirmsauthenticity
+without revealing raw academic records, ensuring privacy. The security and privacy
+requirementaresummarizedinTable3.
+PAGE 12
+Sensors2025,25,3450 12of24
+Table3.Securityandprivacyrequirements.
+Requirement Description
+DataConfidentiality Sensitive academic records are stored in a private blockchain and not
+exposedpublicly.
+Zero-KnowledgeVerification Credentialauthenticityisverifiedwithoutrevealingactualrecords.
+ImmutabilityandTamperResistance Credentialhashesstoredonthepublicblockchainpreventmodification
+orforgery.
+UserControlandAccess Students control who accesses their credentials using Decentralized
+Identifiers(DIDs)andZero-KnowledgeProofs(zk-Proofs).
+DecentralizationandTrustMinimization Nosingleentitycanmanipulaterecords,ensuringtrustlessverification.
+3.3. Zero-KnowledgeProofImplementation
+Zero-KnowledgeProofs(ZKPs)arecryptographicprotocolsthatallowoneparty(the
+prover)toconvinceanotherparty(theverifier)thatastatementistrue,withoutrevealing
+theunderlyingdatathatsupportthestatement. InthecontextofZKBAR-V,thismeansa
+studentcanprovetheirpossessionofavalidacademiccredential—suchasadegreeissued
+byarecognizedinstitution—withoutdisclosingthefullcredentialorpersonalinformation.
+Specifically,weusezk-SNARKs(Zero-KnowledgeSuccinctNon-InteractiveArguments
+of Knowledge), which are compact and efficient. The student generates a zk-SNARK
+proof off-chain, asserting that their credential meets certain conditions (e.g., issued by
+InstitutionX,degree=“MSc”,status=“valid”),andsubmitsthisprooftoasmartcontract
+onazkEVM-compatibleblockchain. Thesmartcontractthenverifiestheproof’svalidity
+withoutaccessingtheactualcredential. Thisenablesprivacy-preservingverificationand
+helpscomplywithdataprotectionregulations,suchasGDPR,byensuringthatpersonal
+dataareneverrevealedorstoredon-chain.
+3.4. ThreatModelfortheProposedSystem
+The STRIDE model presented in Tables 4 and 5 categorizes threats into spoofing,
+tampering,repudiation,informationdisclosure,DenialofService,andelevationofprivilege.
+Below is a structured threat model for the framework, detailing threat actors, threats,
+andmitigationstrategies.
+Table4.Threatactorsandtheircapabilities.
+ThreatActor Description PotentialActions
+MaliciousStudent Adishoneststudentattemptingtoforgecredentials. • Attemptsspoofing.
+• Attemptstampering.
+• Attemptsrepudiation.
+CompromisedInstitution Alegitimateinstitutionwhosesecurityisbreached. • Engagesintampering.
+• Engagesinrepudiation.
+• Causesdataleaks.
+UnauthorizedVerifier Averifier(e.g.,employer/university)thataccesses • Causesinformationdisclosure.
+credentialswithoutconsent. • Engagesinrepudiation.
+ExternalAttacker Ahackerorfraudulententityoutsidethesystem. • Engagesinspoofing.
+• Engagesintampering.
+• Causesinformationdisclosure.
+• PerformsDenialofService.
+• Attemptsprivilegeescalation.
+PAGE 13
+Sensors2025,25,3450 13of24
+Table5.STRIDEthreatanalysisoftheproposedsystem.
+STRIDEThreat Description ImpactontheSystem MitigationStrategies
+DecentralizedIdentifiers
+(DIDs),public–privatekey
+Impersonationofstudents, Fakecredentials,unauthorized
+S—Spoofing authentication,
+institutions,orverifiers. accesstoverification.
+Zero-KnowledgeProofs
+(zk-Proofs)forverification.
+Immutableblockchainstorage,
+Unauthorizedmodificationof Alteredcredentials,
+T—Tampering zk-SNARKsfor
+academicrecords. fakecertifications.
+credentialverification.
+Digitalsignatureson
+Institutionsorstudentsfalsely
+Denyingissuanceor transactions,Zero-Knowledge
+R—Repudiation claimactionswere
+verificationofcredentials. Proofs(zk-Proofs)to
+notperformed.
+verifytransactions.
+zkEVMsmartcontracts,data
+Unauthorizedaccesstoprivate Privacybreaches,exposureof
+I—InformationDisclosure encryption,access
+academicdata. sensitivestudentrecords.
+controlpolicies.
+Rate-limiting,distributed
+Overloadingthesystemto Studentsoremployersunable
+D—DenialofService(DoS) storage(IPFS),andefficient
+disruptcredentialverification. toverifycredentials.
+blockchainqueries.
+Unauthorizedaccesstoprivate Permissionedprivate
+Acompromisedinstitutioncan
+E—ElevationofPrivilege blockchainor blockchain,institution
+fraudulentlyissuedegrees.
+issuingcredentials. key-basedaccesscontrol.
+Table6presentstheclassificationofdatathatcanbestoredintheprivateandpublic
+blockchaintoensureprivacyandsecurityofeveryactorintheframework. Someusecases
+oftheproposedacademicrecordverificationsystemarediscussedbelow. Figure2presents
+theworkflowoftheproposedacademicrecordverificationsystem.
+Table6.Dataprivacyandpublicvs.privateinformation.
+TypeofData StorageLocation WhoCanAccess?
+CredentialHashes PublicBlockchain Verifiers(Read-Only)
+RevocationProofs PublicBlockchain Verifiers(Read-Only)
+FullCredentialDetails PrivateBlockchain • Student
+• Institution
+DID(DecentralizedID) PrivateBlockchain • Student
+• Institution
+• Verifier(Limited)
+IPFSStoredTranscripts IPFS(Encrypted) • Only Authorized Verifiers
+(DecryptionKey)
+TheZKBAR-Vframeworkleveragesblockchain-basedsecuritymechanisms,including
+Zero-KnowledgeProofs(ZKPs),DecentralizedIdentifiers(DIDs),andzkEVM-basedsmart
+contracts to ensure data integrity, privacy, and authentication. However, despite these
+security features, potential risks remain in different areas of the system. The DREAD
+riskassessmenthasbeenconductedtoevaluatevariousthreatssystematically,takinginto
+accounttheinherentsecuritybenefitsofblockchain. Weassessasubjectiveriskusingthe
+DREADriskmodel,whichispresentedinTable7. TheDREADmodelscoresthreatsbased
+onthefollowingparameters:
+• D(DamagePotential)—Theseverityoftheimpactifthethreatisexploited.
+PAGE 14
+Sensors2025,25,3450 14of24
+• R(Reproducibility)—Howeasilythethreatcanbereproduced.
+• E(Exploitability)—Theeasewithwhichthethreatcanbeexploited.
+• A(AffectedUsers)—Thenumberofusersimpactedbythethreat.
+• D(Discoverability)—Howeasyitisforanattackertodiscoverthevulnerability.
+Figure2.WorkflowofZero-Knowledge-basedrecordverificationsystem.
+TheoverallRiskScoreiscalculatedasfollows: RiskScore = D+R+E+A+D,whereeach
+5
+factorisratedonascalefrom1(low)to10(high).
+PAGE 15
+Sensors2025,25,3450 15of24
+Table7.DREADriskassessment.
+Component Threat D R E A D RiskScore Severity
+Spoofing(UnauthorizedAccess) 4 3 3 4 3 3.4 Low
+Tampering(ModifyingRecords) 5 2 2 5 2 3.2 Low
+PrivatezkEVM InformationDisclosure 5 3 3 6 3 4.0 Medium
+DenialofService(DoS) 3 2 2 4 2 2.6 Low
+ElevationofPrivilege 6 3 3 5 3 4.0 Medium
+Spoofing(Impersonation) 3 3 3 4 3 3.2 Low
+Tampering(HashManipulation) 4 2 2 4 2 2.8 Low
+PubliczkEVM
+Repudiation(CredentialDenial) 3 2 2 4 2 2.6 Low
+DenialofService(OverloadingNetwork) 5 3 3 5 3 3.8 Medium
+Tampering(ModifyingFiles) 4 2 2 5 2 3.0 Low
+IPFS InformationDisclosure 6 3 3 6 3 4.2 Medium
+DenialofService(AccessDisruption) 4 3 3 4 3 3.4 Low
+Spoofing(FakeIdentity) 3 2 2 4 2 2.6 Low
+DIDand
+InformationDisclosure 5 3 3 6 3 4.0 Medium
+ZKPProcesses
+Repudiation(DenyingCredentialIssuance) 3 2 2 4 2 2.6 Low
+The ZKBAR-V model indicates low risk for tampering and spoofing due to its
+utilization of blockchain-based authentication procedures. The use of cryptographic
+signaturesmakesidentityspoofingvirtuallyimpossiblesincetransactionsandownership
+ofcredentialscanbetracedontheblockchain. Theinabilityofblockchainrecordstobe
+accessedfortamperingwithcredentialsstoredisacertaintythattamperingisnotpossible,
+hencetheassuranceofahighdegreeofdataintegrity. However,informationdisclosure
+remains a medium risk primarily due to potential private key mismanagement. While
+allsensitivedataareencrypted,thesecurityofacademicrecordsreliesonhowsecurely
+users handle their cryptographic keys. Moreover, while IPFS provides decentralized
+encryptedstorage,thereremainsariskofmetadataleakage,whichcoulddisclosesensitive
+informationevenifthecontentisencrypted. InDenialofService(DoS)attacks,thethreat
+levelrangesfromlowtomediumbasedonthenatureoftheblockchain.Privateblockchains
+arelessvulnerabletoDoSattacksastheyarepermissionedandonlyallowaccesstotrusted
+parties. But public zkEVM blockchains that can supportcredential verification are still
+pronetoDoSattacks.Nonetheless,thedistributednatureofblockchainnetworksminimizes
+thisthreatbecausetransactionsaredisseminatedacrossnodes,andfloodingthesystem
+becomeschallenging.
+Lastly,privilegeelevationattacksareofmediumseverityifsmartcontractsarenot
+securely implemented. If access control policies are also configured inappropriately,
+attackers can exploit permission loopholes to gain access to unauthorized resources or
+executeprivilegedactions. Toavoidsuchattacks,theframeworkmustincorporatestrong
+accesscontrolmechanismsthatwillonlyallowauthorizedentitiestocarryoutspecific
+actions. Utilizing multi-signature approvals for sensitive actions can also reduce the
+likelihoodofsuchattacks.
+4. ResultsandDiscussion
+The ZKBAR-V framework was developed by selecting relevant blockchain-based
+scholarlycredentialmanagementsystemsobtainedfromthereliableacademicliterature,
+PAGE 16
+Sensors2025,25,3450 16of24
+suchasBlockcerts,SonyGlobalEducation,orHylandCredentials. TheZKBAR-Vsystem
+wascomparedwithexistingsystemsbasedonthefollowingcriteria: theselectedtypeof
+blockchain(public,private,orhybrid);appliedprivacymechanisms(e.g.,Zero-Knowledge
+Proofs);applieddatamanagementstrategies(e.g.,theuseofIPFSfordatadecentralized
+storage); applied identity management strategies (e.g., Decentralized Identifiers); and
+applied data protection regulations (e.g., GDPR). These data were collected from the
+documentation of the systems, academic papers, and public reports. For each system,
+architecture,privacy,datamanagement,andlegalcompliancewereanalyzedtoenablea
+cleardistinctionbetweenZKBAR-Vandothersolutionsintermsofarchitecture,technical
+features,andlegalcompliance.
+4.1. DevelopmentandImplementation
+ThedevelopmentandimplementationofZKBAR-Vfollowedaniterativeapproach.
+Thesystemwassetupinawaythatitisfunctional,secureandinteroperable. Thecore
+of the data structure was built using Solidity to develop smart contracts for issuance,
+verification,andrevocationofcredentials,whichweretestedlocallyusingGanacheand
+Truffle before deploying the contracts on the public zkEVM blockchain. The wallet of
+front-endpresentedinFigure3,builtusingReact.js,providedauser-friendlyexperience
+tothestudentsandtheinstitutionssothattheycouldinteractwiththesystem,whilethe
+back-end,builtusingNode.js,handledtheblockchainsideandtookcareofstoringdataon
+IPFS.Communicationandinteractionbetweenthefront-endandback-endwereensured
+throughthewell-designedAPI.Thefront-endandtheback-endofthesystemprocessed
+theinteractionbetweenthestudentsandtheinstitutionsthroughtheIPFSdatastructure
+toensurethattheintegrityandtheverifiabilityofthesystemweremaintained. TheIPFS
+layer was used to store huge academic documents so that they could be decentralized,
+andtheintegrityofthedocumentswasmaintainedthroughcryptographichashesrecorded
+onvariousnodesontheblockchain. Thesystemwastestedandvalidatedtoensurethe
+smoothdeploymentandtheoperationalefficiencyofallthecomponents.
+TheZKBAR-Vframeworkwassuccessfullydeveloped,resultinginafullyfunctional
+systemfordecentralizedacademiccredentialmanagement. Keycomponentssuchassmart
+contracts,APIs,andfront-end/back-endintegrationswereimplementedandthoroughly
+tested. Thesmartcontracts,writteninSolidity,handleessentialtaskssuchascredential
+issuance, verification, and revocation on the public zkEVM blockchain, while sensitive
+dataaresecurelymanagedonaprivatezkEVMnetwork. Bothnetworksweredesignedto
+ensuresecurity,privacy,andinteroperability.
+A significant outcome of this phase was the release of the ZKBAR-V codebase
+and documentation under an open-source license. The repository, which includes
+the smart contracts, API documentation, installation instructions, and IPFS integration
+details,isavailableongithub.com/portfoliojuanberrios/ZKBAR-V.Theopen-sourcelicense
+encouragescollaborationandadoption,allowingacademicinstitutionsanddevelopersto
+freelyimplement,modify,andimprovethesystem. Thisapproachpromotesinnovation
+whilereducingthetechnicalandfinancialbarrierstodecentralizedcredentialmanagement,
+aligningwiththeproject’smissionofglobalstandardizationandtransparency.
+PAGE 17
+Sensors2025,25,3450 17of24
+(a)StudentRegistration (b)SearchbyDID
+Figure3.TheGUIforastudents’wallet.
+4.2. ComparisonofComponentoftheProposedSystemwithExistingSystems
+Analyzingthecurrentsystemsthathaveapracticalimplementationofframeworks
+forthemanagementofacademiccredentialsusingblockchain.
+TheZKBAR-VframeworkpresentedFigure1isbasedonthedistributionofcredentials
+throughapubliczkEVMnetwork,butalsointegratesaprivatezkEVMformanagingdata
+thatdonotneedtobeshared.
+In this way, ZKBAR-V is the only one to propose a dual system that also uses the
+sameEVMtechnology. Unlikeothersystemsthatdecidetouseoneortheotherplatform,
+thisallowsZKBAR-Vtoefficientlydistributedatabysharingonlythestrictlynecessary
+onesonthepublicnetwork. ZKBAR-V,alongwithHylandCredentials,aretheonlyones
+thathaveintegratedtheDecentralizedIdentitysystem,allowingforthestandardization
+ofidentitymanagementonaglobalscale,inadditiontoincreasingstudents’controlover
+the verification of their personal data. An IPFS system that allows for storing files as
+unstructureddatainasecureanddecentralizedmanner,suchascertificatesdocuments,
+passportpictures,orothers,invariousformatslikePDFs,images,etc.,hasbeenadopted
+byZKBAR-V,Blockcerts,andSonyGlobalEducation. RegardingcomplyingwithGDPR
+standards,allthesesystemsstatedthattheyfollowtheserulesintheirframeworks.
+Table8showsthepresenceofvariousoperationalcomponentsbasedonblockchain
+supporting the management of academic credentials. Figure 2 shows how ZKBAR-V
+integrates most components such as IPFS, decentralization, public blockchain, GDPR,
+andprivateblockchain.
+Table8.ComparisonoftheproposedZKBAR-Vwithothersystems.
+Hyland SonyGlobal
+Components ZKBAR-V B-ACVS BCERT
+Credentials Education
+GDPR Yes Yes Yes Yes Yes
+IPFS Yes No No No Yes
+DecentralizedIdentifiers(DIDs) Yes Yes No No No
+PAGE 18
+Sensors2025,25,3450 18of24
+Table8.Cont.
+Hyland SonyGlobal
+Components ZKBAR-V B-ACVS BCERT
+Credentials Education
+PrivateBlockchain
+Yes No No Yes No
+(Hyperledger)
+PublicBlockchain(Ethereum) Yes Yes Yes No Yes
+Dual-Blockchain(Public
+Yes No No No No
+zk-EVMandPrivatezk-EVM)
+4.3. ValidationandTesting
+TestingoftheZKBAR-Vframeworkwasconductedacrossseveraldomainstoensure
+thatthesystemcouldoperateatscaleundervariousconditionsandwithintheconstraints
+ofsecurityandcompliance. Thetestingprocesswasdesignedtocaptureimportantaspects
+ofsystemscalability,security,integrityofdata,functionalityandcost:
+• ScalabilityTesting: Thistestwasperformedtodeterminehowthesystemperforms
+with increasing numbers of concurrent credential issuance/verification requests.
+The test started with lower loads and incrementally increased the number of
+concurrent requests, measuring processing time, resource utilization (CPU and
+memory), and response times to find a threshold, for instance, at the point where
+wecanexpectthesystemtoslowdownintermsofperformance. Thetesthelpedus
+determinethesystem’smaximumcapacitybeforeathresholdisexceeded.
+The Scalability Testing revealed that the ZKBAR-V framework was capable of
+efficientlymanagingupto280concurrentcredentialissuanceandverificationrequests
+without significant performance issues. During this load, resource utilization,
+includingCPUandmemoryusage,remainedwithinacceptablelimits,andresponse
+timeswereconsistent. However,whentheloadsurpassed280concurrentrequests,
+therewasamarkedincreaseinprocessingtimeandresourceconsumption,leading
+to noticeable delays in response times. CPU usage peaked significantly, and the
+systembeganexperiencingbottlenecks,indicatingthatitsoperationalcapacityhad
+been reached. These results highlight the system’s robustness at moderate traffic
+levelsbutsuggestthatoptimizationsarenecessarytosupporthighervolumeswithout
+performancedegradation.
+Figure 4 shows a graph illustrating the relationship between the time required to
+processacertainnumberofsimultaneousrequestsandtomarkthebreakingpointof
+thesystem’scollapse.
+• DataIntegrityandPrivacyTesting:TheDataIntegrityandPrivacyTestingofacademic
+credentials managed by the ZKBAR-V framework was carried out in a zkEVM
+environment. The process involved uploading a batch of academic documents to
+IPFSandgeneratingtheirrespectiveSHA-256cryptographichashes,whichwerethen
+recorded in the zkEVM blockchain. In the first part of the testing, the documents
+wereretrievedfromIPFSandverifiedagainstthestoredhashes. Ifanyunauthorized
+changesweredetected,itindicatedthatthesystemwasabletopreventanytampering
+withdocuments. Inthesecondpartofthetesting,thesamebatchofverificationswas
+carriedout,butthistimeusingZero-KnowledgeProofs(zk-SNARKs). Althoughthe
+documentswereverified,noadjacentdata(includingpersonalinformation)couldbe
+exposedinthispartofthetesting. Thetestsmonitoredboththesystem’sabilityto
+maintaindocumentintegrity,aswellasitsabilitytokeepthesystemprivateatthe
+timeofcredentialverification.
+PAGE 19
+Sensors2025,25,3450 19of24
+TheDataIntegrityandPrivacyTestingonthezkEVMenvironmentconfirmedthat
+theZKBAR-Vframeworkwasstillrobustanduncompromised. Thecryptographic
+hashesofthedocuments(storedonthezkEVMblockchainandlinkedviaahashtothe
+dataonIPFS)weretestedforconsistency. Thesystemprovedimpervioustoanykind
+oftrickeryindocumentupdates,asalldocumentsthatwerenotchangedproduced
+matchinghashes. Modificationstodocumentsresultedinmismatchedhashes,asdid
+attemptstocreatehashcollisions. Allthesemalicious-intentscenarioswereblockedat
+theirsource. Privacytestsalsoconfirmedthatthezk-SNARKsimplementedinthe
+ZKBAR-Vframeworkwereoperatingwellandallowedthesystemtoauthenticate
+credentials(e.g.,universityqualifications)withoutrevealingother,adjacentpersonal
+data.ThezkEVMnetworksentoutonlycryptographicproofs,andthedatathemselves
+remainedfullyprotected. ThisconfirmedthatZKBAR-Vdoesindeedofferastrong
+extralayerofprivacy. ThesystemisGDPR-compliant.
+Figure4.Processingtimevs.numberofsimultaneousrequests.
+• FunctionalTesting: Thisensuredthatthesystemfunctionedasawhole,meaningfrom
+end-to-end. Wetestedcredentialissuance,verification,andrevocation,andhowthe
+front-end(userinterface)interactedwiththeback-end(blockchaininteractions)and
+IPFS.Thefunctionaltestingverifiedthatsmartcontractsexecutedasexpectedand
+thatthedatahandlingfunctionsfunctionedasintendedsothesystemwouldworkas
+expectedundernormalusage.
+The integration and interplay of all the elements of the ZKBAR-V framework for
+Functional Testing was successful. This included the front-end, back-end, smart
+contracts,andintegrationwithexternalsystems. Thesystemworkedsmoothlywhen
+issuingcredentials,verifyingcredentials,andforrevokingcredentials,allperformed
+correctlyusingthesmartcontractsinthezkEVMblockchain.Thefront-endwasbuiltin
+React.jsforasmoothinteractionexperienceforthestudentsandinstitutions,andthe
+back.js actively listens to requisite information from the front-end, communicates
+with the blockchain, and securely stores the documents on IPFS. Sensitive data
+protection: Positiveresultsconsideredassensitiveinformationwerestrictlyprotected
+PAGE 20
+Sensors2025,25,3450 20of24
+foralltransactioncycles. Unittests(smartcontractsandAPI):Noerrorsorsecurity
+vulnerabilities identified. Web app: All connections with external systems by API
+are functional; no errors. Functional tests: Operational for all transactions, all
+steps, andallconditions. Thesystemoperatesproperly, withnoerrorsorsecurity
+vulnerabilitiesdiscovered. Thesystemisreadyforuse. Wecanfeedexternalsystems
+withinformationandusethewebapp.
+• CostEfficiencyAnalysis: TheCostEfficiencyAnalysisanalyzedthecosteffectiveness
+of issuing, verifying, and revoking credentials on the public zkEVM network. It
+trackedgasfeesandothertransactioncostsaspartofthesystem’soperationinthe
+zkEVM.ItalsocomparedthecostsofdeployingZKBAR-VinthezkEVMtodeploying
+the system on Bitcoin and Ethereum. These simulations allowed us to gauge the
+performance of the zkEVM relative to other blockchain networks. We identified
+optimizationsthatwouldminimizetransactioncostsforthesystemwhilekeepingit
+economicallyviableforacademicinstitutions.
+The analysis, based on gas prices published on 9 September 2024 (Polygon, 2024;
+Etherscan,2024)[34,35],demonstratedthatzkEVMPolygonconsistentlyprovided
+approximately94%costsavingsacrossalloperationsofissuingacredential,revoking
+acredential,andcontractdeploymentwhencomparedtoEthereumMainnet. These
+findings underscore the substantial cost advantage of using zkEVM Polygon for
+thedecentralizedmanagementofacademiccredentials. Figure4illustratesthegas
+consumptionfortheZKBAR-Vsystem,whileFigure5visualizesthecostdifferences
+betweenbothnetworksforcredential-relatedtransactions. Moreover,bysegregating
+sensitivedataintoaprivatenetwork,ZKBAR-Vminimizespublictransactioncosts,
+asonlynecessarycredentialissuanceandverificationdataincurpublicnetworkfees.
+Thisdual-networkapproachfurtherenhancesthesystem’scostefficiency.
+Figure 5 Gas calculation of smart contract PublicCredential.sol on the ZKBAR-V
+System. Figure 5 shows the gas used for the PublicCredential.sol smart contract.
+It shows the gas consumed to issue (226,858 gas), revoke (47,057 gas), and deploy
+(1,224,829gas).
+Figure5.Gasrequiredforsmartcontractoftheproposedsystem.
+PAGE 21
+Sensors2025,25,3450 21of24
+Figure6CostcomparisonbetweenEthereumMainnetandzkEVMPolygonfor
+credential issuance, revocation, and contract deployment in the ZKBAR-V system.
+ThisgraphillustratesthecostefficiencydifferencesbetweenEthereumMainnetand
+zkEVMPolygonforissuingacredential, revokingacredential, anddeployingthe
+PublicCredential.solsmartcontract. Onaverage,zkEVMPolygonreducestransaction
+costsbyapproximately94%comparedtoEthereumMainnet,ascalculatedbasedon
+gaspricesandtheoperationsrelatedtoacademiccredentialsmanagement.
+Figure6.CostcomparisonbetweenEthereumMainnetandzkEVMPolygonoftheproposedsystem.
+• LatencycomparisonbetweenzkEVMandEVM:Averificationlatencycomparison
+betweenEthereumVirtualMachine(EVM)andZero-KnowledgeProofs(ZKPs)was
+conducted over 10 iterations, measuring the time required to verify a transaction
+or computation result. The results presented in Figure 7 show that EVM has an
+averageverificationlatencyof708ms(±0.02s),whileZKPtakesonly5.8ms(±0.001s),
+meaningthatZKPisapproximately120timesfaster,withsignificantlylowerexecution
+variability. ThisanalysisconfirmsthatZKPisamoreefficientsolutionforimproving
+scalability and reducing costs in blockchain, as it enables fast and lightweight
+transactionvalidationswithoutrequiringfullcomputationoneverynodeimporttime.
+Figure 7. Latency comparison between Ethereum Virtual Machine vs. Zero-Knowledge Proofs
+forblockchain.
+PAGE 22
+Sensors2025,25,3450 22of24
+5. Discussion
+Although our system addresses several critical challenges—such as data privacy,
+revocation,andcross-borderverification—itdoesnotyetevaluatereal-timeIPFSretrieval
+performance, multi-language record support, or accessibility for users with low digital
+literacy. Theseareimportantfactorsforadoption,especiallyinlow-resourceenvironments.
+Aspartoffuturework, weplantoconductlarge-scalepilotdeployments, userstudies,
+andperformancebenchmarkingundervaryingnetworkconditions.
+5.1. UsabilityoftheProposedSystem
+To ensure that the proposed ZKBAR-V system can be effectively adopted by
+institutions,students,andcredentialverifiers,wedesignedtheuserexperiencearound
+simplicityandaccessibility. Thesystemprovidesweb-baseddashboardsforinstitutions
+toissueandmanagecredentials,astudent-facingmobileinterfaceformanagingpersonal
+credentialsandconsent-basedaccesscontrol,andaverifierportalthatsupportsinstant
+credentialvalidationviaQRcodeorcredentialhash. Allcryptographicoperations,suchas
+ZKPgenerationandon-chainvalidation,areabstractedfromtheusertominimizefriction.
+Byintegratingrevocationstatusandcredentialmetadataintotheinterface,stakeholderscan
+interactwiththesystemwithoutneedingin-depthtechnicalknowledge,thusimproving
+usabilityandtrust.
+5.2. AdoptionChallenges
+WhileZKBAR-Vofferstechnicalinnovationsforprivacy-preserving,decentralized
+academic credential verification, real-world adoption may face non-technical hurdles.
+Institutionalresistanceiscommonduetolegacysystems,budgetconstraints,orreluctance
+toadoptblockchain-basedinfrastructures. Regulatoryconcernssuchasdataprotection
+laws(e.g.,GDPR,FERPA)mayrequirelegalreviewofcross-borderdataflowsandsmart
+contractgovernance. Additionally,digitalliteracygapsamongstudentsanduniversity
+staffcanhindereffectiveuse,especiallyindevelopingcountriesornon-technicalfaculties.
+To mitigate these, future work should explore user training modules, legal framework
+alignment, and pilot deployments in collaboration with educational institutions and
+governmentbodies.
+6. ConclusionsandFutureWork
+ThedevelopmentandimplementationoftheZKBAR-Vframeworkmarkasignificant
+advancementindecentralizedacademiccredentialmanagement.Leveragingthecapabilities
+ofbothpublicandprivatezkEVMblockchains,ZKBAR-Vensurestheintegrityandprivacy
+ofacademicrecordsthroughrobustcryptographicmethods,includingZero-Knowledge
+Proofs(zk-SNARKs)anddecentralizedstorageviaIPFS.Thisdual-networkarchitecturenot
+onlyenhancesdatasecurityandprivacybutalsoachievescostefficiency,asdemonstrated
+by the approximately 94% reduction in operational costs when compared to Ethereum
+Mainnet. Throughcomprehensivetesting—rangingfromscalabilityanddataintegrityto
+functionalperformanceandcostanalysis—ZKBAR-Vhasproventobeasecure,scalable,
+and interoperable solution for academic institutions worldwide. By open-sourcing the
+framework,ZKBAR-Vfostersglobaladoptionandinnovation,encouraginginstitutions
+to implement, modify, and improve the system. This aligns with the framework’s
+mission of establishing a global standard for the secure and decentralized verification
+ofacademiccredentials,adheringtolegalandprivacystandardslikeGDPR.Ultimately,
+ZKBAR-V presents a future-proof solution to the challenges of credential fraud, data
+privacy, and interoperability, positioning itself as a leading framework in the realm
+of academic credential verification. Future work will include evaluating system-level
+PAGE 23
+Sensors2025,25,3450 23of24
+performancemetricssuchasIPFSretrievallatency,responsetimesundervaryingnetwork
+loads,andreal-worlddeploymentscenariostofurthervalidatethescalabilityandusability
+oftheZKBAR-Vframework.
+AuthorContributions:J.A.B.M.:Conceptualization;Datacuration;Implementation;Writing—original
+draft;Writing;Visualization;andFormalanalysis.J.A.:Fundingacquisition;Investigation;Methodology;
+Project administration; Resources; Software; Supervision; Validation; Writing—original draft; and
+Writing—review and editing. M.A.U.: Data curation; Methodology; Investigation; Visualization;
+Validation; Review and editing. All authors have read and agreed to the published version of
+themanuscript.
+Funding:Thisresearchreceivednoexternalfunding.
+InstitutionalReviewBoardStatement: Thestudydidnotrequireethicalapproval.
+InformedConsentStatement: Thisstudydidnotinvolvehumans.
+DataAvailabilityStatement: Theimplementationcodeandsupportingdataareavailableinthe
+following GitHub repository: https://github.com/portfoliojuanberrios/GARV-BI, accessed on
+10April2025.
+ConflictsofInterest: Theauthorshavenoconflictsofinteresttodeclarethatarerelevanttothe
+contentofthisarticle.
+References
+1. Eaton,S.E.;Carmichael,J.J. Fakedegreesandcredentialfraud,contractcheating,andpapermills: Overviewandhistorical
+perspectives. InFakeDegreesandFraudulentCredentialsinHigherEducation;Springer:Berlin/Heidelberg,Germany,2023;pp.1–22.
+2. Carmichael,J.J.;Eaton,S.E. FakeDegreesandFraudulentCredentialsinHigherEducation:ConclusionsandFutureDirections.
+InFakeDegreesandFraudulentCredentialsinHigherEducation;Springer:Berlin/Heidelberg,Germany,2023;pp.269–285.
+3. Brown, G.M. Degrees of doubt: Legitimate, real and fake qualifications in a global market. J. High. Educ. Policy Manag.
+2006,28,71–79.[CrossRef]
+4. Rahman,T.;Mouno,S.I.;Raatul,A.M.;AlAzad,A.K.;Mansoor,N. Verifi-chain:AcredentialsverifierusingblockchainandIPFS.
+InProceedingsoftheInternationalConferenceonInformation,CommunicationandComputingTechnology;Springer:Berlin/Heidelberg,
+Germany,2023,pp.361–371.
+5. Blockcerts. BlockchainCredentials.2021. Availableonline:https://www.blockcerts.org/(accessedon1May2025).
+6. Michoulis,G.;Petridou,S.;Vergidis,K. Verificationofacademicqualificationsthroughethereumblockchain:Anintroduction
+to VerDe. In Proceedings of the XIV Balkan Conference on Operational Research (BALCOR 2020), Thessaloniki, Greece,
+30September–3October2020;pp.429–433.
+7. Ghazali,O.;Saleh,O.S. Agraduationcertificateverificationmodelviautilizationoftheblockchaintechnology. J.Telecommun.
+Electron.Comput.Eng.(JTEC)2018,10,29–34.
+8. Tang,Q. Towardsusingblockchaintechnologytopreventdiplomafraud. IEEEAccess2021,9,168678–168688.[CrossRef]
+9. Partala, J.; Nguyen, T.H.; Pirttikangas, S. Non-interactive zero-knowledge for blockchain: A survey. IEEE Access
+2020,8,227945–227961.[CrossRef]
+10. Buterin,V.ANext-GenerationSmartContractandDecentralizedApplicationPlatform.WhitePaper.Ethereum.Volume3.2–1.
+2014.Availableonline:https://ethereum.org/en/whitepaper(accessedon1May2025).
+11. Lin,I.C.;Yeh,I.;Chang,C.C.;Liu,J.C.;Chang,C.C.DesigningaSecureandScalableDataSharingMechanismUsingDecentralized
+Identifiers(DID). CMES-Comput.Model.Eng.Sci.2024,141,809.[CrossRef]
+12. Abed,S.I.;Albeltaji,O.S.;Alnabriss,H. DecentralizedStorageUsingInterPlanetaryFileSystem.InAIinBusiness:Opportunities
+andLimitations:Volume2;Springer:Berlin/Heidelberg,Germany,2024;pp.221–230.
+13. Moya,J.A.B. BlockchainforAcademicIntegrity: DevelopingtheBlockchainAcademicCredentialInteroperabilityProtocol
+(BACIP). arXiv2024,arXiv:2406.15482.
+14. Arenas,R.;Fernandez,P. CredenceLedger:Apermissionedblockchainforverifiableacademiccredentials. InProceedingsofthe
+2018IEEEInternationalConferenceonEngineering,TechnologyandInnovation(ICE/ITMC),Stuttgart,Germany,17–20June2018;
+pp.1–6.
+15. Badr,A.;Rafferty,L.;Mahmoud,Q.H.;Elgazzar,K.;Hung,P.C. Apermissionedblockchain-basedsystemforverificationof
+academicrecords. InProceedingsofthe201910thIFIPInternationalConferenceonNewTechnologies,MobilityandSecurity
+(NTMS),CanaryIslands,Spain,24–26June2019;pp.1–5.
+PAGE 24
+Sensors2025,25,3450 24of24
+16. Grolleau, G.; Lakhal, T.; Mzoughi, N. Anintroductiontotheeconomicsoffakedegrees. J.Econ. Issues2008, 42,673–693.
+[CrossRef]
+17. Nadeem,N.;Hayat,M.F.;Qureshi,M.A.;Majid,M.;Nadeem,M.;Janjua,J. HybridBlockchain-basedAcademicCredential
+VerificationSystem(B-ACVS). Multimed.ToolsAppl.2023,82,43991–44019.[CrossRef]
+18. Capece,G.; LevialdiGhiron,N.; Pasquale,F. Blockchaintechnology: Redefiningtrustfordigitalcertificates. Sustainability
+2020,12,8952.[CrossRef]
+19. Chakroun,B.;Keevy,J.DigitalCredentialing:ImplicationsfortheRecognitionofLearningAcrossBorders;UNESCO:Paris,France,2018.
+20. Kamil,M.;Sunarya,P.A.;Muhtadi,Y.;Adianita,I.R.;Anggraeni,M. BlockCerthighereducationwithpublickeyinfrastructurein
+Indonesia. InProceedingsofthe20219thinternationalconferenceoncyberandITservicemanagement(CITSM),Bengkulu,
+Indonesia,22–23September2021;pp.1–6.
+21. RamaReddy,T.;PrasadReddy,P.;Srinivas,R.;Raghavendran,C.V.;Lalitha,R.;Annapurna,B. Proposingareliablemethodof
+securingandverifyingthecredentialsofgraduatesthroughblockchain. EURASIPJ.Inf.Secur.2021,2021,7.[CrossRef]
+22. Alnafrah,I.;Mouselli,S.Revitalizingblockchaintechnologypotentialsforsmoothacademicrecordsmanagementandverification
+inlow-incomecountries. Int.J.Educ.Dev.2021,85,102460.[CrossRef]
+23. Baldi,M.;Chiaraluce,F.;Frontoni,E.;Gottardi,G.;Sciarroni,D.;Spalazzi,L.; CertificateValidationThroughPublicLedgers
+andBlockchains. InProceedingsoftheFirstItalianConferenceonCybersecurity(ITASEC),Venice,Italy,17–20January2017;
+pp.156–165.
+24. Lei,A.;Cao,Y.;Bao,S.;Li,D.;Asuquo,P.;Cruickshank,H.;Sun,Z.Ablockchainbasedcertificaterevocationschemeforvehicular
+communicationsystems. FutureGener.Comput.Syst.2020,110,892–903.[CrossRef]
+25. Haveri,P.;Rashmi,U.;Narayan,D.;Nagaratna,K.;Shivaraj,K. Edublock:Securingeducationaldocumentsusingblockchain
+technology. In Proceedings of the 2020 11th International Conference on Computing, Communication and Networking
+Technologies(ICCCNT),Kharagpur,India,1–3July2020;pp.1–7.
+26. Sethia,G.;Namratha,S.;Srikanth,H.;Sreeja,C. Academiccertificatevalidationusingblockchaintechnology. InProceedingsof
+the2022InternationalConferenceonTrendsinQuantumComputingandEmergingBusinessTechnologies(TQCEBT),Pune,
+India,13–15October2022;pp.1–5.
+27. Shaikh, Z.A.; Khan, A.A.; Baitenova, L.; Zambinova, G.; Yegina, N.; Ivolgina, N.; Laghari, A.A.; Barykin, S.E. Blockchain
+hyperledgerwithnon-linearmachinelearning:Anovelandsecureeducationalaccreditationregistrationanddistributedledger
+preservationarchitecture. Appl.Sci.2022,12,2534.[CrossRef]
+28. Chowdhary,A.;Agrawal,S.;Rudra,B. Blockchainbasedframeworkforstudentidentityandeducationalcertificateverification.
+InProceedingsofthe2021SecondInternationalConferenceonElectronicsandSustainableCommunicationSystems(ICESC),
+Coimbatore,India,4–6August2021;pp.916–921.
+29. Delgado-vonEitzen,C.;Anido-Rifón,L.;Fernández-Iglesias,M.J. Applicationofblockchainineducation:GDPR-compliantand
+scalablecertificationandverificationofacademicinformation. Appl.Sci.2021,11,4537.[CrossRef]
+30. Deenmahomed,H.A.;Didier,M.M.;Sungkur,R.K. Thefutureofuniversityeducation:Examination,transcript,andcertificate
+systemusingblockchain. Comput.Appl.Eng.Educ.2021,29,1234–1256.[CrossRef]
+31. Sharples,M.;Domingue,J. Theblockchainandkudos:Adistributedsystemforeducationalrecord,reputationandreward. In
+ProceedingsoftheAdaptiveandAdaptableLearning:11thEuropeanConferenceonTechnologyEnhancedLearning,EC-TEL
+2016(Proceedings11),Lyon,France,13–16September2016;Springer:Berlin/Heidelberg,Germany,2016;pp.490–496.
+32. Nakamoto,S.;Bitcoin,A. APeer-to-PeerElectronicCashSystem. 2008.Volume4,p.15.Availableonline:https://bitcoin.org/
+bitcoin.pdf(accessedon22May2025).
+33. Yang,R.;Wakefield,R.;Lyu,S.;Jayasuriya,S.;Han,F.;Yi,X.;Yang,X.;Amarasinghe,G.;Chen,S. Publicandprivateblockchain
+inconstructionbusinessprocessandinformationintegration. Autom.Constr.2020,118,103276.[CrossRef]
+34. Rana,S.K.;Rana,A.K.;Rana,S.K.;Sharma,V.;Lilhore,U.K.;Khalaf,O.I.;Galletta,A. Decentralizedmodeltoprotectdigital
+evidenceviasmartcontractsusinglayer2polygonblockchain. IEEEAccess2023,11,83289–83300.[CrossRef]
+35. Khan,M.M.A.;Sarwar,H.M.A.;Awais,M. GasconsumptionanalysisofEthereumblockchaintransactions. Concurr.Comput.
+Pract.Exp.2022,34,e6679.[CrossRef]
+Disclaimer/Publisher’sNote: Thestatements, opinionsanddatacontainedinallpublicationsaresolelythoseoftheindividual
+author(s)andcontributor(s)andnotofMDPIand/ortheeditor(s).MDPIand/ortheeditor(s)disclaimresponsibilityforanyinjuryto
+peopleorpropertyresultingfromanyideas,methods,instructionsorproductsreferredtointhecontent.

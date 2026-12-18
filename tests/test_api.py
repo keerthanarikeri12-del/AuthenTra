@@ -47,8 +47,8 @@ def login(client, role="verifier"):
     assert response.status_code == 200
     return response
 
-def pdf():
-    stream = io.BytesIO(); c = canvas.Canvas(stream); c.setTitle(uuid.uuid4().hex); c.drawString(50, 700, "Certificate ID: AT-001"); c.save(); return stream.getvalue()
+def pdf(ref="AT-001"):
+    stream = io.BytesIO(); c = canvas.Canvas(stream); c.setTitle(uuid.uuid4().hex); c.drawString(50, 700, f"Certificate ID: {ref}"); c.save(); return stream.getvalue()
 
 def test_authentication_required(client):
     assert client.post("/api/verify", files={"file": ("file.pdf", pdf())}).status_code == 401
@@ -118,7 +118,7 @@ def test_bulk_reports_partial_success(client, monkeypatch):
             raise main.HTTPException(409, "Reference already exists")
         return {"reference":reference,"status":"registered","transaction_hash":"0xconfirmed"}
     monkeypatch.setattr(main,"register_document",register)
-    files=[("files",("one.pdf",pdf())),("files",("two.pdf",pdf()))]
+    files=[("files",("one.pdf",pdf("NEW-001"))),("files",("two.pdf",pdf("DUPLICATE")))]
     response=client.post("/api/certificates/bulk",files=files,data={"references":'["NEW-001","DUPLICATE"]'})
     assert response.status_code == 202
     result=wait_batch(client,response.json()["id"])
@@ -354,7 +354,7 @@ def test_worker_failure_does_not_abort_remaining_files(client, monkeypatch):
             raise RuntimeError('private internal message')
         return {'status':'registered','transaction_hash':'0xconfirmed'}
     monkeypatch.setattr(main, 'register_document', process)
-    response = upload(client, [(str(i)+'.pdf', pdf()) for i in range(3)], 'register', ['AT-001','AT-002','AT-003'])
+    response = upload(client, [(str(i)+'.pdf', pdf(f"AT-00{i+1}")) for i in range(3)], 'register', ['AT-001','AT-002','AT-003'])
     batch = wait_batch(client, response.json()['id'])
     assert [i['state'] for i in batch['items']] == ['succeeded','failed','succeeded']
     assert 'private internal message' not in json.dumps(batch)

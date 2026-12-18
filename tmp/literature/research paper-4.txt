@@ -1,0 +1,368 @@
+PAGE 1
+InternationalJournalofComputerTechniques–IJCT Volume13Issue3,May-June-2026
+OpenAccessandPeerReviewJournalISSN2394-2231 https://ijctjournal.org/
+RESEARCHARTICLE OPENACCESS
+Blockchain-Based Academic Certificate Verification System:
+A Secure Web Application for Certificate Authentication Using
+Java, Spring Boot, Ethereum, MetaMask
+Prof. Narde S. A., Yadav N.S., Ghodake D.T., Patil S.J., Salunkhe S. S.
+(DepartmentofComputerScienceandEngineering,Dr.J.J.MagdumCollegeofEngineering,Jaysingpur,Maharashtra,India
+UndertheGuidanceofProf.S.A.Narde)
+************************
+Traditional certificate verification systems
+Abstract—In recent years, the rapidgrowth ofdigital
+technologiesineducationhas increased the importance of involve manual checks, physical document
+academic certificates for employment, higher studies, and validation, and centralized databases. These
+professional validation. However, the issue of fake and methods often lead to problems such as data
+forged certificates has become a serious challenge for
+tampering, duplication, lack of transparency, and
+institutions and organizations. Traditional certificate
+delays in verification. As a result, there is a strong
+verification systems are manual, time-consuming, and
+often lack transparency and security. These systems are need for a secure, reliable, and automated system
+also vulnerable to data manipulation and unauthorized that ensures authenticity and prevents fraud.
+accessduetocentralizedstorage. This project focuses on developing a Blockchain-
+To address these challenges, this paper proposes a Based Academic Certificate Verification System
+blockchain-based academic certificate validation system. using Java, Spring Boot, React.js,
+The system uses blockchain technology to securely store
+MySQL/MongoDB, and Ethereum blockchain
+certificate data in the form of cryptographic hash values
+(Ganache, MetaMask). The system uses SHA-256
+generatedusingtheSHA-256algorithm.Sinceblockchain
+is decentralized and immutable, once data is stored, it hashing and smart contracts to store certificate data
+cannotbealteredordeleted. securely on the blockchain. Since blockchain data is
+The system allows administrators to upload student immutable, it ensures that once the certificate is
+data and issue results, which are then stored on the issued, it cannot be altered.
+blockchain. Each certificate is associated with a unique Additionally, the system integrates a Machine
+verification ID and can be validated using QR codes or
+Learning module for result analysis and prediction
+direct input. The proposed system improves efficiency,
+based on student performance metrics such as
+enhances data security, and reduces the risk of fraud. The
+resultsdemonstratethatthesystemisfaster,morereliable, marks, CGPA, and attendance. It also includes an
+andmoresecurethantraditionalmethods. AI chatbot, which assists users by answering
+queries related to results, verification, and system
+usage. The system is designed to be secure, user-
+I. INTRODUCTION
+friendly, and scalable, ensuring efficient certificate
+The verification of academic certificates is a
+management and verification.
+critical process in education, recruitment, and
+institutional validation. In today’s digital era, the
+A. ProblemStatement
+increasing number of fake and forged certificates
+Educational institutions face several challenges
+has become a serious issue, especially in
+due to the lack of a secure and automated certificate
+developing regions where verification processes are
+verification system. Manual verification processes
+still manual or semi-digital. Institutions and
+are time-consuming and prone to errors, leading to
+organizations often rely on traditional methods,
+delays and inefficiencies. There is a high risk of
+which are time-consuming, inefficient, and prone to
+certificate forgery, duplication, and unauthorized
+human errors.
+ISSN:2394-2231 http://www.ijctjournal.org Page61
+PAGE 2
+InternationalJournalofComputerTechniques–IJCT Volume13Issue3,May-June-2026
+OpenAccessandPeerReviewJournalISSN2394-2231 https://ijctjournal.org/
+modificationsdue to reliance oncentralized systems. framework for issuing and verifying educational
+Organizations often find it difficult to verify certificates using smart contracts. Another study by
+certificates quickly, as they must depend on Chen et al. [4] demonstrated how decentralized
+institutions for validation. Additionally, there is no systems can eliminate dependency on centralized
+real-time verification mechanism, and existing authorities and enable instant verification. The use
+systems lack transparency and traceability. These of cryptographic hashing techniques such as SHA-
+issues create a need for a secure, decentralized, and 256 has been widely adopted for ensuring data
+automated solution that ensures authenticity and integrity andtamper detection in such systems [5].
+prevents fraud. Smart contracts play a crucial role in automating
+verification processes on blockchain platforms.
+B. Objectives Solidity-based smart contracts on Ethereum have
+Thekeyobjectives oftheproposed system are: (1) been used effectively for storing and validating
+To develop a secure web-based application for certificate hashes [6]. Tools like Ganache and
+academic certificate verification using blockchain MetaMask provide a development and testing
+technology.(2 To implement SHA-256 hashing and environment for deploying blockchain applications,
+smart contracts for tamper-proof storage of making the implementation process more efficient
+certificatedata. (3)To enableinstant verification of [7]. Spring Boot has been widely used for
+certificates through hash comparison and developing secure and scalable backend services,
+blockchain validation. (4) To provide role-based while REST APIs enable seamless communication
+access for Adminand Studentfor efficient system between frontend and backend systems [8].
+usage. (5) Tointegrate aMachine Learning module Machine Learning techniques have also been
+for performance analysis, prediction, and insights. integrated into modern academic systems for
+(6). To implement an AI chatbot for assistingusers performance analysis and prediction. Algorithms
+and improving system usability. such as Linear Regression, Decision Trees, and
+classification models are commonly used to analyze
+II.LITERATUREREVIEW
+student performance trends and provide insights [9],
+The rapid growth of digital technologies has [10]. These models help in identifying weak areas
+significantly transformed the education sector, and predicting future academic outcomes.
+particularly in the area of academic record Additionally, AI-based chatbots have been widely
+management and verification. Traditional certificate adopted in educational platforms to provide
+verification systems rely on centralized databases automated assistance and improve user interaction
+and manual validation processes, which are prone [11].
+to errors, delays, and security vulnerabilities. Despite these advancements, many existing
+Several researchers have explored the use of systems lack a fully integrated solution that
+blockchain technology to address these challenges. combines blockchain-based verification, AI-driven
+Studies by Sharples and Domingue [1] highlight the analytics, and intelligent user assistance. Most
+use of blockchain for secure and decentralized systems either focus only on certificate storage or
+educational record management, ensuring data basic verification without incorporating
+immutability and transparency. Similarly, research performance analysis or chatbot support. The
+by Grech and Camilleri [2] emphasizes the role of proposed system aims to bridge these gaps by
+blockchain in preventing certificate forgery and providing a secure, intelligent, and user-friendly
+improvingtrust in academiccredentials. platform for academic certificate verification and
+Various works have focused on implementing analysis.
+blockchain-based certificate systems. Research by
+Turkanović et al. [3] introduced a blockchain-based
+ISSN:2394-2231 http://www.ijctjournal.org Page62
+PAGE 3
+InternationalJournalofComputerTechniques–IJCT Volume13Issue3,May-June-2026
+OpenAccessandPeerReviewJournalISSN2394-2231 https://ijctjournal.org/
+III.METHODOLOGY blockchain.(2) Student Module: Allows students to
+The proposed Blockchain-Based Academic view results, download certificates, and access
+Certificate Verification System is developed using a verification features.(3) Result Management
+modular SDLC approach. The system is Module: Handles marks entry, grade calculation,
+implemented as a web-based application accessible and result generation.(4) Blockchain Module:
+through modern browsers. The React.js frontend Generates SHA-256 hash and stores/retrieves it
+provides role-specific user interfaces for Admin and using smart contracts.(5) Verification Module:
+Student. The Spring Boot backend handles business Performs certificate validation by comparing
+logic, database operations (MySQL/MongoDB), generated hash with blockchain-stored hash (auto
+blockchain interaction (Ethereum using Ganache database verification).(6) QR Code Module:
+and MetaMask), authentication (JWT), and external Generates QR codes for quick verification access.
+integrations. (7) Machine Learning Module: Analyzes student
+The system integrates multiple modules through performance and provides predictions such as
+REST APIs with Role-Based Access Control CGPA, rank, and improvement suggestions.
+(RBAC) enforced at every level. Certificate data is (8) Chatbot Module (CertBot): Assists users with
+processed using SHA-256 hashing and stored onthe queries related to results, verification, and system
+blockchain using smart contracts, ensuring data usage.(9) Authentication Module: Implements
+immutability and security. Additionally, Machine secure login using JWT for Admin and Student
+Learning models are integrated for result analysis, roles.
+and an AIchatbot is included for userassistance. C. Data Flow
+The Level 0 DFD (Context Diagram) represents
+A. SystemArchitecture the system as a single process interacting with
+Thesystem follows afour-layer architecture. The external entities such as Admin and Student. Data
+Presentation Layer is built using React.js and inputs include login credentials, student details,
+provides interfaces such as Admin Dashboard, marks entry, and verification requests. Outputs
+Student Dashboard, and Verification screens. The include verified results, blockchain hash data, and
+Application Layer is implemented using Spring analysis reports.The Level 1 DFD decomposes the
+Boot (Java) and includes services such as system into multiple sub-processes:User
+Authentication(JWT),StudentManagement,Result Authentication (P1), Student Management (P2),
+Management, Blockchain Service, Verification Result Generation (P3), Blockchain Storage (P4),
+Service,MLAnalysisService, andChatbotService. Verification Process (P5), QR Code Generation
+TheBlockchain Layer uses Ethereum (Ganache) (P6), ML Analysis (P7), and Chatbot Interaction
+with Solidity-based smart contracts to store and (P8).The data flow ensures secure transmission of
+retrieve certificate hashes securely. MetaMask is data between frontend, backend, database, and
+usedfortransaction handlingand walletinteraction. blockchain layers, maintaining integrity and
+The Data Layer consists of MySQL/MongoDB transparency throughout thesystem.
+databases for storing student records, results, and
+metadata. External services include QR Code
+Generator, AI Chatbot API, and REST API
+communicationbetween frontend andbackend.
+B. Modules
+The system consists of the following integrated
+modules:
+(1) Admin Module: Manages student records,
+Fig. 5.DFD Level-0 (Context Diagram)—
+issues results, and stores certificate hashes on
+CertificateVerificationSystem
+ISSN:2394-2231 http://www.ijctjournal.org Page63
+PAGE 4
+InternationalJournalofComputerTechniques–IJCT Volume13Issue3,May-June-2026
+OpenAccessandPeerReviewJournalISSN2394-2231 https://ijctjournal.org/
+roles, ensuring controlled access to system
+functionalities.(2) Admin Dashboard: Provides
+features for managing student records, issuing
+results, and monitoring blockchain transactions.(3)
+Student Dashboard: Allows students to view results,
+access verification features, and generate QR codes.
+(4) Result Management: Enables entry of marks,
+calculation of grades, and generation of academic
+results.(5) Blockchain Integration: Uses Ethereum
+(Ganache) and smart contracts to store certificate
+hashes securely.(6) Hash Generation: Implements
+SHA-256 algorithm to generate unique hash values
+Fig.6.DFDLevel-1DecomposedProcessView for certificate data.(7) Certificate Verification:
+ofCertificateVerification System Performs auto-database verification by comparing
+generated hash with blockchain-stored hash (no file
+upload required).(8) QR Code Integration:
+Generates QR codes for quick and easy certificate
+verification.(9) Machine Learning Module:
+Provides student performance analysis and
+prediction based on marks, CGPA, and attendance
+using ML algorithms.(10) AI Chatbot Module:
+Assists users by answering queries related to
+verification, results, and system usage.
+The system includes the following data
+models :User Model: Stores login credentials, roles
+(Admin/Student), and session information. Student
+Model: Contains student details such as ID, name,
+course, and academic records. Result Model: Stores
+marks, grades, CGPA, and result status. Blockchain
+Model: Stores transaction hash, block number, and
+verification ID.Verification Model: Handles
+verification requests and hash comparison results.
+QR Code Model: Stores generated QR code data
+Fig. 7. SystemArchitecture of Blockchain Based
+linked with verification ID. ML Model: Stores input
+Academic Certificate Verification System showing
+features (marks, CGPA, attendance) and prediction
+presentation,Application,Blockchain andData
+outputs. Chatbot Model: Handles user queries and
+Layers.
+responses for system assistance.
+IV.SYSTEMREQUIREMENTS
+V.TESTINGRESULTS
+The The proposed Blockchain-Based Academic
+Testing was conducted on the web-based
+Certificate Verification System implements
+Blockchain-Based Academic Certificate
+multiple functional requirements to ensure secure,
+Verification System using functional testing,
+efficient, and reliable certificate management and
+validation testing, and performance testing. The
+verification. The system includes the following key
+system was tested across Admin and Student
+functionalities:
+modules, blockchain integration, and verification
+(1) User Authentication with RBAC: Secure
+processes. All test cases passed successfully,
+login system using JWT for Admin and Student
+ISSN:2394-2231 http://www.ijctjournal.org Page64
+PAGE 5
+InternationalJournalofComputerTechniques–IJCT Volume13Issue3,May-June-2026
+OpenAccessandPeerReviewJournalISSN2394-2231 https://ijctjournal.org/
+confirming system reliability and readiness for B. Result Generation and Blockchain Storage
+deployment. Module
+The Admin enters student marks, subjects, and
+A. Admin Module – Dashboard and Student grades through the result entry form. Upon
+Management submission: The system generates a SHA-256 hash
+Upon login as Admin, the system displays the of the certificate data. The hash is stored on the
+dashboard with key metrics such as Total Students, blockchain using smart contracts. A unique
+Results Issued, Pending Results, and Blockchain Verification ID and transaction details are generated.
+Status (Connected).The Admin can successfully: The blockchain connection was successfully
+Add new student records ,View and manage student established using Ganache and MetaMask, and all
+data, Navigate through dashboard features. All transactions were recorded correctly. Test cases TC-
+functionalities worked correctly, and data was 007toTC-012 passed successfully.
+stored in the database without errors. Test cases
+TC-001 to TC-006passed successfully.
+Fig.3.IssueResultInterface–BlockchainStorageProcesshikay
+Fig.1.SystemHomePage–Student/AdminPortalAccess
+pages
+Fig.2.AdminLoginScreen–SecureAuthentication Fig.4.AdminDashboard–StudentandResultManagement
+ISSN:2394-2231 http://www.ijctjournal.org Page65
+PAGE 6
+InternationalJournalofComputerTechniques–IJCT Volume13Issue3,May-June-2026
+OpenAccessandPeerReviewJournalISSN2394-2231 https://ijctjournal.org/
+C. Student Module – Dashboard and Result
+Viewing
+The Student Module allows users to: Login using
+credentials. View academic results. Access
+blockchain verification details. Generate QR codes
+for verification. The student dashboard displayed
+accurate data retrieved from the database and
+blockchain. Test cases TC-013 to TC-017 passed
+successfully.
+Fig.6.VerificationInterface–EnterVerificationID/QRScan
+Fig.5.StudentDashboard–ResultandVerificationAccess VI.CONCLUSIONS
+The Blockchain-Based Academic Certificate
+D. CertificateVerificationModule
+Verification System developed using Java (Spring
+The verification module performs auto-database
+Boot backend), React.js (frontend),
+verification without requiring file upload. The user
+MySQL/MongoDB (database), and Ethereum
+enters averification ID orscans a QRcode.
+blockchain (Ganache, MetaMask, and Smart
+The system: Generates a new hash from stored
+Contracts) successfully addresses the major
+data. Retrieves the corresponding hash from the
+challenges associated with traditional certificate
+blockchain. Compares both hashes. If matched →
+verification systems. The system ensures secure,
+Valid Certificate. If not matched → Invalid
+tamper-proof, and instant verification of academic
+Certificate. The verification process was fast and
+certificates using SHA-256 hashing and blockchain
+accurate, confirming system integrity. Test cases
+technology.The Admin Dashboard enables efficient
+TC-018 to TC-022passed successfully.
+management of student records and result
+generation, while the blockchain integration ensures
+that certificate data cannot be altered once stored.
+The verification module provides reliable validation
+through auto-database hash comparison, eliminating
+theneed for manual verification orfile uploads.
+The Student Dashboard provides easy access to
+results, blockchain proof of authenticity, and QR
+code-based verification, enhancing usability and
+ISSN:2394-2231 http://www.ijctjournal.org Page66
+PAGE 7
+InternationalJournalofComputerTechniques–IJCT Volume13Issue3,May-June-2026
+OpenAccessandPeerReviewJournalISSN2394-2231 https://ijctjournal.org/
+accessibility. The integration of the Machine
+Learning module enables performance analysis, VIII.REFERENCES
+prediction of CGPA, and insights for improvement. [1] ACFE (Association of Certified Fraud Examiners). (2023).
+Report to the Nations: 2023 Global Study on Occupational
+Additionally, the AI chatbot (CertBot) improves
+FraudandAbuse. Austin,TX:ACFE.
+user interaction by providing instant responses to [2] ACFE (Association of Certified Fraud Examiners). (2023).
+queries related to results and verification.The Report to the Nations: 2023 Global Study on Occupational
+FraudandAbuse.Austin,TX:ACFE.
+system demonstrates high reliability, accuracy, and
+[3] Allen, C., Brock, A., Buterin, V., Callas, J., & Dorman, D.
+efficiency during testing, making it suitable for (2017).DecentralizedPublicKeyInfrastructure.IETFInternet
+real-world academic institutions and digital Draft.R. Heeks, "Reinventing Government in the Information
+Age,"Routledge,London,1999.
+verification platforms.
+[4] Bacis,E.,DeCapitanidiVimercati,S.,Foresti,S.,Paraboschi,
+Future work includes deployment on a live S.,Rosa,M.,&Samarati,P.(2020).DistributedShuffleIndex
+Ethereum network, enhancement of smart contract in the Cloud: Implementation and Evaluation. IEEE
+TransactionsonCloudComputing,8(4),1244–1257.
+security, integration with national academic
+[5] Ben-Sasson,E.,Bentov,I.,Horesh,Y.,&Riabzev,M.(2018).
+databases, support for multi-language interfaces, Scalable, transparent, and post-quantum secure computational
+mobile application development, and advanced AI integrity.IACRePrintArchive,2018/046.
+[6] Benarroch, D., Gurkan, K., Lubarov, V., Nitulescu, A., &
+models for deeper performance analytics and
+Sonnino, A. (2020). Zk-Proof Community Reference
+recommendations. Document.zkproof.org.
+[7] Camenisch,J.,&Lysyanskaya,A.(2001).AnEfficientSystem
+for Non-transferable Anonymous Credentials with Optional
+VII.ACKNOWLEDGMENT
+Anonymity Revocation. In EUROCRYPT 2001, LNCS 2045,
+The authors would like to express their sincere 93–118.
+gratitude to Prof. Supriya S. Chougule, Assistant [8] Canetti, R. (2001). Universally Composable Security: A New
+Paradigm for Cryptographic Protocols. In 42nd IEEE
+Professor, Department of Computer Science and
+Symposium on Foundations of Computer Science (FOCS
+Engineering, Dr. J. J. Magdum College of 2001),136–145.
+Engineering, Jaysingpur, for her valuable guidance, [9] Chen, G., Xu, B., Lu, M., & Chen, N.S. (2018). Exploring
+blockchain technology and its potential applications for
+continuous support, and encouragement throughout
+education.SmartLearningEnvironments,5(1),1.
+the development of the project “Blockchain-Based [10] Finck, M. (2018). Blockchains and Data Protection in the
+Academic Certificate Verification System.”The EuropeanUnion.EuropeanDataProtectionLawReview,4(1),
+17–35.
+authors are also thankful to the founder Chairman
+[11] ] Gabizon, A., Williamson, Z.J., & Ciobotaru, O. (2019).
+Late Dr. J. J. Magdum and Chairman Mr. Vijayraj J. PLONK: Permutations over Lagrange-bases for Oecumenical
+Magdum of Dr. J. J. Magdum Trust, for providing NoninteractiveargumentsofKnowledge.IACRePrintArchive,
+2019/953.
+the necessary infrastructure and academic
+[12] Goldwasser, S., Micali, S., & Rackoff, C. (1989). The
+environment to carry out this work successfully. Knowledge Complexity of Interactive Proof Systems. SIAM
+Special thanks are extended to Principal Dr. G. V. JournalonComputing,18(1),186–208.
+[13] Groth,J. (2016). OntheSizeofPairing-based Non-interactive
+Mulgund, Prof. Dr. A. M. Chougule (Head,
+Arguments.InEUROCRYPT2016,LNCS9666,305–326.
+Department of CSE), and the DRC Committee for [14] [19]V.RaviandH.Pramod,“PatientReferralManagementin
+their support, suggestions, and valuable feedback Government Hospitals: A Systematic Review,” Indian Journal
+ofCommunityMedicine,Vol.46,No.3,pp.388–393,2021.
+during the project development. The authors also
+[15] [20]G.ShortliffeandJ.Cimino,Eds.,BiomedicalInformatics:
+acknowledge the support of faculty members, Computer Applications in Health Care and Biomedicine, 4th
+friends, and colleagues who directly or indirectly ed.,Springer,London,2014.
+[16] [21] P. Narayana and K. Reddy, “Automated Pharmacy
+contributed to the successful completion of this
+Inventory Management System for Hospitals,” International
+project.
+ISSN:2394-2231 http://www.ijctjournal.org Page67

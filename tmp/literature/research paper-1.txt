@@ -1,0 +1,1463 @@
+PAGE 1
+Discover Artificial Intelligence
+https://doi.org/10.1007/s44163-026-01370-5
+Article in Press
+Application of a Blockchain-Enhanced AI-
+Powered academic credential authentication
+system in higher education management
+Received: 6 August 2025 Xiaoxue Fan & Chunlei Li
+Accepted: 27 April 2026
+We are providing an unedited version of this manuscript to give early access to its
+S
+findings. Before final publication, the manuscript will undergo further editing. Please
+Cite this article as: Fan X. & Li C. S
+note there may be errors present which affect the content, and all legal disclaimers
+Application of a Blockchain-Enhanced
+apply. E
+AI-Powered academic credential
+R
+authentication system in higher If this paper is publishing under a Transparent Peer Review model then Peer
+P
+education management. Discov Artif Review reports will publish with the final article.
+Intell (2026). https://doi.org/10.1007/ N
+s44163-026-01370-5
+I
+E
+L
+C
+I
+T
+R
+A
+© The Author(s) 2026. Open Access This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit
+to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do
+not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this
+article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the
+article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain
+permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by-nc-nd/4.0/.
+PAGE 2
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Application of a Blockchain-Enhanced AI-Powered
+Academic Credential Authentication System in Higher
+Education Management
+1Xiaoxue Fan, *1Chunlei Li
+1Jilin Agricultural Science and Technology University, Jilin 132101, Jilin, China
+* Corresponding Author: Chunlei Li, 15844436935@163.com,
+lichunlei@jlnku.edu.cn
+Abstract: The growing digitalization of academic credentials requires safe,
+effective, and reliable verification mechanisms to avoid forgery and exploitation.
+This study puts forward a Blockchain-Enhanced AI-Powered Academic Credential
+Authentication System that combines Convolutional NeSural Networks (CNN) for
+S
+authentic image-based verification of academEic certificates with Ethereum
+R
+blockchain technology for tamper-proof and decentralized record maintenance.
+P
+The framework employs the publicly aNvailable Certificate Forgery Dataset from
+I
+Kaggle, which contains images of genuine and forged academic certificates used
+E
+to train and evaluate the CNNL-based document authenticity verification model.
+C
+Optical Character Recognition (OCR) also extracts text data for verification,
+I
+T
+enhancing accuracRy and resilience. Experimental outcome proves that OCR
+A
+accuracy was enhanced from 70% to 90%, and efficiency up to 88%. The CNN
+model had a classification accuracy of 99.15%, precision of 99.10%, recall of
+99.04%, and F1-score of 99.01%. Blockchain integration secures storage of
+cryptographic hashes through smart contracts, streamlining issuance,
+verification, and revocation functions with tamper-proof transparency. The
+system lowers transaction gas fees by about 50% relative to traditional Ethereum
+fees and keeps tamper resistance and smart contract enforcement scores at
+around 95%. This hybrid AI-blockchain system presents a scalable, transparent,
+and secure academic credential authentication solution that is flexible to various
+educational environments.
+Keywords: Academic Credential Verification, Convolutional Neural Networks,
+Blockchain Technology, Optical Character Recognition, Ethereum Smart
+Contracts.
+PAGE 3
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+1. Introduction
+As digital academic credentials are becoming part of higher education, validating
+the information they provide is more crucial than ever[1]. Manual review
+processes are slow, prone to human error, and vulnerable to falsified
+information..When AI is linked with blockchain, we can ensure more protection,
+greater visibility and more efficient validation of academic documents[2].
+Building on this foundation, we introduce a way to automatically verify
+credentials using CNN recognition and blockchain protection[3]. As a result,
+schools, businesses and students depend on Blockchain for reliable management
+of academic reputations.
+A range of methods is currently being used to deal with academic detail
+verifications[4]. Image processing combined with SVMs or Random Forest
+S
+classifiers is used by some techniques to spot forgeSd documents[5]. Other tools
+E
+depend on Optical Character Recognition (OCR) for finding text which is stored
+R
+in databases that may be vulnerable to maniPpulation[6]. Deployed solutions based
+N
+on blockchain, for example those using Ethereum smart contracts, ensure
+I
+everyone has access to the verific ation data, but most lack AI-powered image
+E
+L
+analysis, hampering their results against rogue activities[7]. In fact, many
+C
+existing systems usually hIave slow operational time, are not suitable for handling
+T
+R
+large amounts of data and do not provide enough automated support, making
+A
+them unpractical for wide-scale use.
+Although each area has come a long way, current ways to check academic
+credentials still encounter many challenges[8]. A lot of AI-based methods do not
+do well when images have noise, are blurry or are in various document
+formats[9]. Because of this, it is sometimes hard for OCR to read handwriting and
+stylized type, so some of the data can be inaccurate[10]. While the security of
+decentralization is beneficial on the blockchain, the costs and slow speeds of
+transactions remain serious challenges for handling lots of verification
+matters[11]. Additionally, some types of blockchain cannot connect with current
+educational databases which slows their global adoption[12]. For this reason, a
+better integrated solution is needed that improves both the quality of data, how
+well the business functions and a system’s ability to expand.
+PAGE 4
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+The framework resolves these issues by adding an AI component for dependable
+image verification and text extraction through OCR, then using a blockchain to
+make the records indelible. By using this approach, verifying details is
+automated, dependence on one authority decreases and smart contracts manage
+how the information is stored and secured on Ethereum. Use of AI’s visual
+features with the decentralized model of blockchain greatly increases accuracy,
+scalability and security when compared to other similar technologies. With this
+system, credentials can be authenticated quickly, clearly and in a way that can
+be expanded to new educational contexts. The present study introduces a
+blockchain-enhanced AI-based academic credential authentication framework
+designed to address the limitations of conventional verification systems. By
+integrating CNN-based document authentication, OCR-based text extraction, and
+Ethereum blockchain for tamper-proof credential storage, the proposed system
+enables secure, transparent, and automated verification of academic certificates.
+S
+The experimental results demonstrate high classification accuracy and improved
+S
+OCR performance, while blockchain integraEtion ensures immutable and
+R
+decentralized record validation. This integrated framework provides an efficient
+P
+and scalable solution for modern dNigital credential management in higher
+I
+education institutions.
+E
+L
+1.1 Objectives C
+I
+T
+￿ Develop a Blockchain-Empowered AI-Based Academic Credential
+R
+A
+Authentication System that provides secure, efficient, and reliable
+verification of academic documents using CNN for image-based document
+authenticity analysis integrated with blockchain technology for immutable
+and transparent record-keeping.
+￿ Use the Certificate Forgery Dataset from Kaggle, consisting of labeled
+images of genuine and forged certificates, to train and test the CNN-based
+document authenticity verification system.
+￿ Employ CNN to process images of academic documents to extract
+hierarchical features to discriminate between authentic and fake
+credentials and train the system on annotated data to increase accuracy
+and resilience.
+￿ Intergrate Ethereum blockchain to store securely cryptographic hashes of
+attested academic credentials, using smart contracts to automate
+issuance, verification, and revocation, hence ensuring tamper-proof,
+PAGE 5
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+transparent, and decentralized validation. The objectives presented above
+guide the design and implementation of the proposed academic credential
+authentication framework. The CNN-based document authentication
+module is developed to achieve accurate identification of genuine and
+forged certificates, while the OCR component enables automated
+extraction and validation of textual information from credential
+documents. Furthermore, the integration of Ethereum blockchain
+technology ensures secure storage of credential hashes and transparent
+verification through smart contracts. The methodology and experimental
+evaluation described in the subsequent sections directly correspond to
+these objectives, demonstrating the effectiveness of the proposed system
+in providing secure, automated, and scalable academic credential
+verification.
+1.2 Research Contributions
+S
+S
+The main contributions of this study are summarized as follows:
+E
+R
+• A hybrid academic credential authPentication framework integrating
+N
+Convolutional Neural Networks (CNN), Optical Character Recognition (OCR),
+I
+and Ethereum blockchain is propos ed to provide automated and tamper-resistant
+E
+L
+verification of academic certificates.
+C
+I
+T
+• A CNN-based document authentication model is developed to detect forged
+R
+academic credenAtials by analyzing visual features such as document layout, seals,
+signatures, and typography patterns.
+• An OCR-based information extraction mechanism is integrated to convert
+certificate text into machine-readable data, enabling automated validation of
+credential information before blockchain storage.
+• A blockchain-based credential verification mechanism using Ethereum smart
+contracts is implemented to store cryptographic hashes of verified credentials,
+ensuring secure, transparent, and decentralized validation.
+2. Literature survey
+In the recent past, a blockchain-based academic credential management model
+focusing on secure issuance, storage, and tamper-proof verification using
+PAGE 6
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+decentralized ledger technology..[13] In the healthcare sector, [14] proposes an
+integrated framework combining blockchain technology and explainable AI (XAI)
+to detect Polycystic Ovary Syndrome (PCOS) in patients. Blockchain ensures
+secure and tamper-proof storage of medical data, while XAI provides transparent
+and interpretable AI predictions, enhancing trust in automated diagnostic
+decisions. The framework demonstrates how AI and blockchain can jointly
+improve data security, reliability, and explainability in healthcare
+applications.[15] carried out a systematic review of AI-based cyber-security
+solutions in the marine world, underlining AI's pivotal role in intrusion detection
+and threat modeling. Nonetheless, they identify barriers such as limited data and
+adversarial attacks to thwart the potential of these systems, further arguing that
+these defenses must be augmented with AI combined with blockchain, federated
+learning, and quantum cryptography.
+Education systems worldwide are also evolving amidst technological shifts and
+S
+demands for quality assurance.[16] considered BSangladesh micro-credential
+E
+courses in the light of financial sustainability, industry relevance, and sustainable
+R
+P
+development, with a stress on student-focused and employer-aligned education.
+N
+In Malawi, [17] investigated the differing responses of universities to
+I
+accreditation reforms, stressing Ethat genuine stakeholder engagement should go
+L
+beyond mere compliance tCo actually ensure quality improvements. Optimization
+I
+algorithms can enhancTe the performance of deep learning models by improving
+R
+parameter tuning and learning efficiency. [18]The Mayfly Algorithm has been
+A
+applied to optimize the parameter learning process of a Bidirectional Gated
+Recurrent Unit model to achieve improved prediction accuracy. Such
+optimization techniques help reduce prediction errors and strengthen model
+reliability in data-driven applications. This concept highlights the importance of
+achieving high-performance deep learning models for accurate analysis and
+decision-making.
+They are, at the same time, introducing benefits and hurdles to higher education.
+According to the work by [19], success with new methods requires strong
+institutional resources and good teamwork among colleagues. According to[20],
+there could be challenges for critical thinking and diversity which mean it is
+important to use different approaches together.[21] set out to meet AI’s key
+ethical demands by introducing the Ethical Firewall Architecture, ensuring
+PAGE 7
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+decisions made by AI are based on values and undisputed limitations, just as in
+medicine and education.
+A blockchain-based framework for verifying academic certificates and preventing
+credential forgery. [22]The system stores certificate data on a decentralized
+ledger to ensure transparency, security, and tamper-proof verification.At the
+same time,[23] have found that generative AI is being promoted in US universities
+for writing tasks, but studies have yet to reach the curriculum in STEM
+departments. It recommends that AI’s educational effects be handled with
+guidance from more faculty members.
+In many places in Europe, early-career researchers face different obstacles to
+their research. research, from 2025, looked at how universities in China, Japan
+and Singapore team up with businesses to support innovation and complement
+economic and social plans. According to[24], Brazil’s industrial engineering
+graduates are well prepared to work with new technolSogies brought by Industry
+S
+4.0.
+E
+R
+Introduces a blockchain-enabled system thaPt verifies academic certificates using
+N
+decentralized applications and cryptographic techniques. The approach improves
+I
+security and enables fast verificatio n of credentials without relying on centralized
+E
+L
+authorities[25].At the same time, clinical innovations keep happening. The
+C
+Paediatric Appendicitis RIisk Calculator was recently validated by and has shown
+T
+R
+to be more accurate for emergency medical decisions. The studies suggest that
+A
+putting blockchain, AI and data-driven approaches together in the technology,
+health and education fields can make headway when ethical, practical and social
+aspects are stressed for lasting use.
+2.1 Problem statement
+There is a vital necessity to avoid abuse and safeguard identity in academic
+qualifications through secure and transparent verification procedures[26].
+Conventional practices of handling and verifying academic documents tend to
+create inefficiencies, certification delays, and difficulties in credit acceptance
+that hamper academic advancement[27]. To mitigate these drawbacks,
+automation of the verification process can effectively minimize administrative
+loads and enhance efficiency in operations in schools[28]. Research presents a
+blockchain-based model for secure storage and verification of digital certificates.
+The system improves authentication reliability and reduces manual verification
+PAGE 8
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+efforts in academic credential management.[29] Implementation of these cutting-
+edge technologies seeks to strengthen the security, credibility, and elasticity of
+academic credential management, ultimately leading to academia's trust and
+diminished forgery and verification inefficiency risks[30].
+3. Methodology
+At the beginning, the depot team gathers academic records from students’ exams
+which commonly come as physical documents. To prevent inaccurate AI
+processing, these documents are digitized and then cleaned of noise, blurriness
+and lighting problems by software. Once the documents are cleaned, they are
+annotated to label the information needed for supervised training is shown in
+Figure . With this organized data, a CNN model is used to check the validity of
+academic documents by analyzing those images. Using OCR, Optical Character
+S
+Recognition, text that appears on papers as printing Sor handwriting is turned into
+E
+machine data using an advanced technology. Subsequently, the verified data is
+R
+kept safe via Ethereum’s blockchain platformP which contains smart contracts that
+N
+define how verification should occur. The AI verification module is built into the
+I
+blockchain to make sure all verifica tion is safe, clear and cannot be changed. At
+E
+L
+the last step, measurement of accuracy, precision, recall and F1 score proves that
+C
+putting AI with blockchaIin technologies into academic credential verification
+T
+R
+brings reliability. The verification process more clearly, consider an example
+A
+scenario. When a university issues a digital degree certificate to a student, the
+certificate image is first analyzed by the CNN model to determine whether the
+document structure, seal, and signature patterns correspond to authentic
+certificates. After successful verification, OCR extracts textual information such
+as student name, degree title, and issue date. A cryptographic hash of this verified
+credential data is then generated and stored on the Ethereum blockchain using
+a smart contract. Later, when an employer submits the certificate for verification,
+the system recomputes the hash and compares it with the stored blockchain
+record to confirm authenticity.
+PAGE 9
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+S
+S
+E
+Figure 1 Architecture diagramR for proposed work
+P
+The architecture shown in Figure 1 repNresents the implemented workflow of the
+I
+proposed system, where certificate images are processed through CNN-based
+E
+authenticity verification, OCLR-based text extraction, and blockchain-based
+C
+credential validation. The individual components such as CNN processing, OCR
+I
+T
+extraction, and bRlockchain verification are established technologies, the
+A
+architectural diagrams presented in this study illustrate their integration within
+the proposed academic credential authentication framework. The figures
+represent the workflow implemented in this research, where certificate images
+are first analyzed through the CNN-based authenticity detection module,
+followed by OCR-based text extraction and validation. The verified credential
+data is then converted into cryptographic hashes and stored on the Ethereum
+blockchain through smart contracts for secure and tamper-proof verification.
+Thus, the diagrams illustrate the specific integration architecture and operational
+workflow of the proposed system rather than generic conceptual representations
+3.1 Data collection
+Data collection involves gathering certificate images used for training the
+document authentication model. In this work, the Certificate Forgery Dataset
+available on Kaggle is used. The dataset contains labeled images of both genuine
+PAGE 10
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+and forged academic certificates collected from multiple institutions and
+synthetically generated samples. These images include variations in fonts,
+layouts, seals, and signatures that help the model learn distinguishing patterns
+between authentic and manipulated credentials. Each certificate image is
+annotated with its class label (genuine or forged) to support supervised learning
+for the CNN model. The dataset enables the system to analyze visual document
+characteristics and detect fraudulent modifications effectively.
+Table 1 Sample Certificate Data Records
+Record Certificate Institution Issue Label
+No Type Type Year
+1 Degree University 2021 Genuine
+Certificate
+2 Diploma Polytechnic 2020 Genuine
+Certificate S
+S
+3 Academic UniversityE2022 Forged
+R
+Transcript
+P
+4 Graduation NCollege 2021 Genuine
+I
+Certificate
+E
+5 DegreLe University 2019 Forged
+C
+CeIrtificate
+T
+R
+Table 1 presentsA sample records from the Certificate Forgery Dataset used in this
+study. The dataset contains images of academic credentials collected from
+different institutions and categorized as genuine or forged. These labeled
+samples are utilized to train and evaluate the CNN-based document
+authentication model for detecting fraudulent academic certificates.
+3.2 Preprocessing
+3.2.1 Digitization
+The collected certificate images from the Certificate Forgery Dataset are first
+preprocessed to improve image quality before CNN training. If academic
+credentials are in physical paper form, they need to be converted into digital
+images using scanning devices. High-resolution scanning ensures details like text
+and signatures are preserved for analysis. The scanned images are typically
+stored in formats such as JPEG or PNG for further processing. This step
+PAGE 11
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+transforms analog documents into digital data that AI models can process. Proper
+digitization reduces information loss and preserves document integrity.
+3.2.2 Image Cleaning
+Raw scanned images often contain noise, blurriness, or uneven lighting, which
+can hinder AI accuracy. Image preprocessing techniques like noise removal and
+contrast enhancement are applied. For noise removal, filters such as Gaussian
+smoothing are used. The Gaussian smoothing operation defined in Eq. (1) is
+applied to the certificate images during preprocessing to remove noise before
+they are used for CNN-based document authentication
+k k (1
+I (x,y) = ∑ ∑ G(i,j) ⋅ I(x - i,y - j)
+smooth )
+i=-k j=-k
+where I is the original image, G(i,j) is the Gaussian kernel, and k defines kernel
+S
+size. Contrast enhancement can be done via histogram equalization to improve
+S
+visibility of text. The histogram equalization foErmulation in Eq. (2) enhances
+R
+contrast in certificate images, enabling improved feature extraction for both OCR
+P
+and CNN analysis in the proposed systNem.
+I
+E (L - 1 k ) (2
+s L = round ∑ n
+Ck MN j )
+j=0
+I
+T
+R
+where s is the new intensity, L the number of intensity levels, M × N image
+k A
+size, and n is the count of pixels with intensity j. Clean images improve OCR
+j
+and feature extraction performance.
+3.2.3 Annotation
+After cleaning, documents are labeled to prepare data for supervised AI training.
+Each document is annotated as genuine or forged to help the model learn
+distinguishing features. Additionally, key fields such as student name, degree,
+and issue date are extracted using Optical Character Recognition (OCR). OCR
+converts images of text into machine-readable strings. The OCR process can be
+mathematically modelled. The OCR model in Eq. (3) represents the probability-
+based recognition of text from certificate images, converting printed or
+handwritten characters into machine-readable data for subsequent verification
+and blockchain storage.
+PAGE 12
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+T = argm⁡ ax P(t∣I) (3
+t∈Σ*
+)
+where from the set of possible characters Σ* by selecting the sequence t that
+maximizes the conditional probability P(t∣I) given the input certificate image I. In
+the proposed academic credential verification system, this equation enables the
+OCR module to accurately extract textual information such as student name,
+degree title, and issue date from certificate images, which is then used for further
+verification and blockchain storage.
+3.3 Document authenticity verification Using CNN for image analysis
+Many image classification tasks use Convolutional Neural Networks to extract
+important features on their own. CNNs are used to check images of academic
+papers and spot tiny differences that might prove if a document is real or not.
+The CNN uses multiple filters to create edges, textures, fonts and stamps which
+S
+form the hierarchical features. With the help of thesSe features, the model can tell
+E
+genuine documents apart from fake ones because of visible differences. The
+R
+network learns from images found in labPeled fake and real datasets. In the
+N
+process of training, CNN’s filters are modified to achieve a lower loss function
+I
+which usually is cross-entropy aEnd make its classifier more accurate. Following
+L
+training, the CNN can accCurately tell if a new document photo is legitimate or
+I
+fake. Like many machines, CNNs are not affected by lighting, angle or quality
+T
+R
+which helps them do well in real-life verification. With AI help, verifying reviews
+A
+is done quickly and with fewer mistakes. All in all, CNNs provide rapid,
+dependable and scalable methods for checking the authenticity of academic
+credentials for security.
+PAGE 13
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 2 Architecture of CNNS
+S
+Figure 2 illustrates the CNN architecture imEplemented in this study for
+R
+certificate image classification between Pgenuine and forged credentialsThe
+system uses a Convolutional Neural NNetwork (CNN) to authenticate academic
+I
+credentials by analyzing images of documents such as certificates and
+E
+transcripts. The CNN proceLsses these images through multiple layers that
+C
+automatically extract impIortant visual features like edges, textures, and patterns
+T
+are shown in FiguRre. Convolutional layers detect these features at different
+A
+spatial locations, while pooling layers reduce the image size to highlight the most
+relevant information and improve computational efficiency. After several such
+layers, the extracted features are flattened and passed through fully connected
+layers that classify whether a document is genuine or forged. By leveraging
+CNN’s ability to learn complex visual patterns and distinguish subtle differences
+in document authenticity, the system achieves accurate and automated
+verification of academic credentials.
+3.3.1 Input and Convolutional Layers
+The model begins with an input image fed into multiple convolutional layers,
+which extract feature maps by applying convolution operations. Each convolution
+operation is mathematically defined. The convolution operation in Eq. (4) is used
+to extract spatial features from certificate images, allowing the CNN model to
+learn visual patterns that differentiate genuine and forged academic credentials
+PAGE 14
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+f (k) = ∑ ∑ x ⋅w (k) +b(k) (4
+i,j i+m,j+n m,n
+m n
+)
+where x is convolved with a filter w(k) and bias b(k) to produce an output feature
+map f (k) at spatial location (i,j). By sliding the filter across the image and
+i,j
+computing weighted sums of neighboring pixels, the CNN extracts important
+visual features such as edges, textures, fonts, and security patterns. These
+extracted features help the model identify visual differences between genuine
+and forged academic certificates.
+3.3.2Max-Pooling Layers
+Max-pooling is a downsampling technique used to reduce the spatial size of the
+input feature maps while preserving the most prominent features. It works by
+sliding a window of fixed size over the input, and within each window, selecting
+the maximum value. This operation reduces the amounSt of data and computation
+S
+in the network, helps control overfitting by providing a form of translation
+E
+invariance, and focuses the model on the stroRngest activations. Given a pooling
+P
+window W of size f × f, the max-pooling output at position (i,j) is computed as
+N
+Eq(5). I
+E
+L
+y = max x (5)
+Ci,j s⋅i+m,s⋅j+n
+(m,n)∈W
+I
+T
+where equation repRresents the max-pooling operation used in CNN architectures
+A
+to reduce the spatial size of feature maps while preserving the most significant
+information. The pooling window W scans the input feature map x, and the
+maximum value within each region is selected as the output y . The stride s
+i,j
+determines how the window moves across the feature map. This operation
+reduces computational complexity and improves model generalization by
+focusing on the most dominant features extracted from certificate images.
+3.3.3 Flattening and Fully Connected Layers
+The output from the last max-pooling layer, which has multiple channels and a
+specific spatial size, is converted into a one-dimensional vector through a process
+called flattening. This flattened vector serves as the input to fully connected
+(dense) layers, where each neuron computes a weighted sum of the input values
+plus a bias term. This sum is then passed through an activation function such as
+ReLU (Rectified Linear Unit) to introduce non-linearity, enabling the model to
+PAGE 15
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+learn complex patterns and make accurate predictions. The output activation of
+the jth neuron in the fully connected layer is given by:
+( ) (6
+a = σ ∑ w x +b
+j ij i j
+)
+i
+Where, equation describes the operation of neurons in the fully connected layer
+of the CNN. Each neuron computes a weighted sum of the input features x,
+i
+multiplies them with corresponding weights w , adds a bias term b, and passes
+ij j
+the result through an activation function σ, such as ReLU. The resulting activation
+a represents the learned representation used for classification. In the proposed
+j
+system, this layer combines extracted visual features to determine whether an
+academic credential is genuine or forged.
+3.3.4 Output Layer and Classification
+S
+S
+The last fully connected layer includes dropout regularization to prevent
+E
+overfitting by randomly deactivating neuronsR during training. The output layer
+P
+generates class probabilities (e.g., digits 0, 1, 2) via a softmax function. The
+N
+softmax function in Eq. (8) convertsI the final feature values from the CNN into
+E
+class probabilities, providing the likelihood of a certificate being genuine or
+L
+forged. C
+I
+T
+R ez k (8
+A p k = ∑ ez j )
+j
+Where equation defines the softmax function used in the output layer of the CNN
+classifier. The function converts the raw output scores (logits) z into probability
+k
+values p for each class by normalizing the exponential values across all classes.
+k
+The resulting probabilities indicate the likelihood of the certificate belonging to
+a particular category, such as genuine or forged. The class with the highest
+probability is selected as the final prediction of the CNN model.
+3.3.5 Text extraction and validation (OCR)
+OCR allows you to turn printed or handwritten words in pictures into text that
+computers can read by detecting the shapes of letters, numbers and symbols.
+Because of this process, machines can gather names, type of degree earned and
+issuance dates instantly from academic documents. To use OCR, first, digital
+PAGE 16
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+documents are acquired and placed in the Document Image Database, as shown
+in Figure 3. Documents are improved through image preprocessing, including
+turning them into digital files, removing errors and adding missing sections,
+before being read by the system.
+S
+S
+E
+R
+P
+Figure 3 Validation using Opt ical Character Recognition
+N
+I
+Word and character segmentatiEon separates each character from the cleaned
+L
+images of the documents. NCext, extraction techniques are used on the segmented
+I
+characters to derive usTeful representatives for the classification process. CNN, a
+R
+special type of neural network, is used to determine characters after reading the
+A
+extracted features, using the help of a Character Classes Database. Once
+classification is done, post-processing looks for errors and corrects them using
+the database for accuracy. Data formats, for example, the date entered and the
+correct name on record, are all checked through validation.
+Influences on OCR accuracy are the quality of the image, the type of font and the
+way the image is prepared. Today’s OCR systems use technologies like CNNs that
+are powered by machine learning and deep learning to boost recognition
+accuracy for challenging or changed-looking text. Automating the verification of
+documents in academic credential systems depends heavily on using this
+comprehensive OCR process.
+3.3.6 CNN Training Configuration and Experimental Setup
+PAGE 17
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Reproducibility of the proposed authentication model, the CNN training
+configuration and experimental setup are described in detail. The certificate
+images from the Certificate Forgery Dataset were divided into training,
+validation, and testing subsets using a 70:15:15 split ratio. The training dataset
+was used to learn model parameters, the validation dataset was used to monitor
+model performance during training, and the testing dataset was used for final
+evaluation. The CNN architecture consists of multiple convolutional layers
+followed by max-pooling layers for hierarchical feature extraction. The first
+convolutional layer uses 32 filters of size 3×3 followed by a ReLU activation
+function. The second convolutional layer contains 64 filters with the same kernel
+size, and the third convolutional layer contains 128 filters to capture deeper
+visual patterns. Each convolutional block is followed by a max-pooling layer with
+a pooling size of 2×2 to reduce spatial dimensions and improve computational
+efficiency. The extracted feature maps are flattened and passed to fully connected
+S
+layers consisting of 128 neurons before the final classification layer.
+S
+E
+During model training, the Adam optimizer waRs used with a learning rate of 0.001
+P
+to update network weights efficiently. The model was trained for 30 epochs using
+N
+a batch size of 32. The categorical cross-entropy loss function was applied for
+I
+binary classification between Egenuine and forged certificates. Dropout
+L
+regularization with a rateC of 0.5 was applied in the fully connected layers to
+I
+prevent overfitting andT improve generalization capability. These training settings
+R
+allow the CNN Amodel to learn discriminative visual features effectively and
+achieve stable convergence and reliable classification performance. This CNN
+architecture was chosen to effectively capture both low-level features (edges,
+textures) and high-level patterns (seals, signatures, layout) present in academic
+certificates. The sequential convolutional layers with increasing filter sizes allow
+hierarchical feature extraction, while max-pooling reduces computational load
+and prevents overfitting. The fully connected layer with dropout ensures robust
+classification for genuine versus forged certificates. The 30-epoch training with
+Adam optimizer was selected to balance learning efficiency and convergence
+stability, ensuring reproducibility and high classification accuracy
+3.4 Role of Ethereum in the Academic Credential Authentication
+PAGE 18
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Ethereum is a decentralized platform that allows people to design and carry out
+smart contracts programs that have predetermined rules recorded on the
+blockchain. While other blockchains are mainly created for exchanging
+cryptocurrencies, Ethereum lets developers design dApps aimed at solving many
+kinds of problems such as academic credential verification. Within each block on
+Ethereum are transactions, the block’s timestamp, the hash of the previous block
+and a representation of the present state of all accounts and contracts. Since the
+blockchain cannot be changed, any data held on it cannot be manipulated, so a
+detailed and secure audit trail is maintained. To implement blockchain-based
+credential storage, a smart contract was deployed on the Ethereum network to
+record cryptographic hashes of verified academic certificates. During credential
+issuance, the system generates a SHA-256 hash of the certificate data and
+submits it to the blockchain through the smart contract transaction. Each
+credential record is stored with a transaction identifier and timestamp to ensure
+S
+traceability and immutability. During verification, the system recomputes the
+S
+hash of the submitted certificate and compares iEt with the blockchain record to
+R
+confirm the authenticity of the credential.
+P
+N
+I
+E
+L
+C
+I
+T
+R
+A
+Figure 4 Blockchain Structure
+Each field in Figure 4 shows the structure of a blockchain block which includes
+Previous Block Hash, Timestamp, Merkle Root and Nonce. All transaction hashes
+are used to form a Merkle tree in which each pair is hashed and the root hash is
+PAGE 19
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+the Merkle Root. Blocks are linked in sequence using the Previous Block Hash,
+making data on the entire blockchain both safe and unchangeable. Within an
+academic credential authentication system, Ethereum is a decentralized platform
+where cryptographic hashes of university-issued credentials are securely stored.
+A university creates a cryptographic hash of the credential data which it then
+adds to the Ethereum blockchain. Storage of academic credentials becomes
+secure, clear and easily verified as the process uses the unchangeable nature of
+blockchain without any tampering. The hash function defined in Eq. (9) generates
+a unique cryptographic fingerprint of the credential data, which is securely stored
+on the blockchain for tamper-proof verification
+H = SHA-256(Credential Data) (9
+)
+This equation represents the generation of a cryptographic hash using the SHA-
+S
+256 algorithm applied to the credential data. The resulting hash value H acts as
+S
+E
+a unique digital fingerprint of the academic credential. In the proposed
+R
+blockchain-based authentication system, tPhis hash is stored on the Ethereum
+N
+blockchain to ensure immutability, transparency, and tamper-proof storage of
+I
+credential records without exposing sensitive personal information.
+E
+L
+C
+Smart contracts manage the entire process for creating, checking and removing
+I
+T
+credentials. They decide which bodies can issue certificates and the reasons for
+R
+processing verifAication requests. Because nobody controls the system, trust
+between universities, students and employers is increased. Because the
+blockchain is transparent, it allows for checking records and the systems based
+on cryptography help maintain privacy and security in the workplace.
+3.4.1 Verification Requests and Authenticity Checking
+When a verification request is made-typically by an company, institution, or any
+third party wanting to confirm the authenticity of a student's academic
+credential-the system first requires the submitter to provide the credential data D
+. This data includes the certificate information such as student details, degree,
+issue date, and other relevant metadata. The system then computes the
+cryptographic hash H of the submitted credential using the same hash function
+v
+applied during issuance:
+PAGE 20
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+H = SHA-256 (D) (10
+v
+)
+This equation describes the computation of the verification hash during the
+credential validation process. The system applies the same SHA-256 hashing
+function to the submitted credential data D to generate the verification hash H .
+v
+This hash represents the digital fingerprint of the credential being verified and is
+used to compare with the hash stored on the blockchain.It’s shown in Eqn 10.
+The verification algorithm compares the locally computed hash H with the
+v
+blockchain-stored hash H :
+b
+{ Authentic, if H = H (1
+Verify(D) = v b
+Invalid or Forged, if H ≠ H
+v b 1)
+This equation defines the decision rule used to verify the authenticity of a
+S
+credential. If the computed hash H matches the bloSckchain-stored hash H , the
+v b
+E
+credential is considered authentic. If the values do not match, the credential is
+R
+P
+identified as invalid or forged. This comparison ensures that any alteration in the
+N
+certificate data can be detected during the verification vrocess.
+I
+E
+{ TrLue, if H ∈ Blockchain Ledger (12
+exists(H v ) = C False, othe v rwise
+)
+I
+T
+R
+This equation reApresents the blockchain lookup mechanism used by the smart
+contract during verification. The function checks whether the hash value H exists
+v
+in the blockchain ledger that stores previously issued credential hashes. If the
+hash is present, the system confirms the existence of the credential and returns
+a true result; otherwise, it returns false, indicating that the credential does not
+exist in the blockchain record. If exists (H ) = True, the system returns
+v
+confirmation to the verifier along with relevant metadata, completing the
+verification. This decentralized approach ensures that no single authority
+controls the verification process, preventing manipulation and increasing trust
+among stakeholders. The combination of cryptographic hashing and blockchain
+immutability guarantees secure, transparent, and efficient verification, making
+credential validation reliable and resistant to fraud.
+3.5 CNN–Blockchain Integration
+PAGE 21
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+First, the module reviews academic documents by using CNN to check their
+authenticity and OCR to access the detailed information from the pictures. As
+soon as the AI decides the credential is genuine, it makes a cryptographic hash
+of the credential data. After that, the hash is put onto the blockchain using a
+smart contract to ensure no changes can be made. In this way, the blockchain
+provides both privacy and makes sure the data cannot be tampered with. At the
+time of verification, the AI reads the submitted document one more time to access
+and hash its content. Then, the system looks for the definitive credential on the
+blockchain to match the hash from the user. As a result, AI is used for analyzing
+documents and blockchain makes sure the record-keeping is safe and has no
+vulnerabilities. Blockchain automates every step required for issuing, checking
+and cancelling the smart contract thanks to AI. In cooperation, they join to create
+a secure, smooth and efficient method to verify credentials. By joining AI and
+blockchain, this approach makes sure transactions are not fraudulent and are
+S
+efficiently authenticated.
+S
+E
+R
+P
+N
+I
+E
+L
+C
+I
+T
+R
+A
+Figure 5 Blockchain Based academic credential verification system
+Figure 5 shows how validating academic credentials works with blockchain.
+Public keys for secure transactions are developed by both students and higher
+education institutions. The place of education produces a digital signature for the
+student diploma and this item is then processed using digital tokens through a
+transaction procedure. These transactions are kept on different nodes in the
+blockchain, so the network remains transparent and unchanging. The verification
+PAGE 22
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+process allows employers to ask the student to provide proof which the verifier
+can confirm using the blockchain database. The status is "Verified" when the
+process succeeds and "Rejected" when no match is found to confirm that the
+record is not fake. Thanks to this system, security, trustworthiness and efficiency
+are improved in credential verification.
+4. Results and Discussion
+The proposed system was evaluated using the Certificate Forgery Dataset
+obtained from Kaggle. The dataset contains labeled images of genuine and forged
+academic certificates used to train and test the CNN-based authentication model.
+The experimental evaluation measures the effectiveness of certificate
+classification, OCR text extraction, and blockchain-based credential verification.
+4.1 Dataset Distribution
+S
+The dataset used in this study consists of certificateS images categorized into two
+E
+classes: genuine certificates and forged certificates. These images were collected
+R
+from the Certificate Forgery Dataset and Pwere used to train and evaluate the
+N
+CNN-based classification model. Figure 6 illustrates the distribution of samples
+I
+across the two classes. MaintainiEng a balanced distribution between genuine and
+L
+forged certificates is important to avoid model bias during the training process.
+C
+I
+A balanced dataset allows the CNN model to effectively learn discriminative
+T
+R
+visual patterns associated with both authentic and forged documents. These
+A
+patterns include structural layouts, signature regions, official seals, and
+institutional logos commonly present in academic certificates. As shown in
+Figure, the dataset provides sufficient representation of both categories, which
+improves the reliability and stability of the classification results.
+PAGE 23
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 6. Dataset Distribution of Genuine and Forged Certificates
+S
+S
+E
+R
+P
+4.2 Image Preprocessing Results
+N
+I
+Training the CNN model, certific ate images undergo several preprocessing
+E
+L
+operations to improve their visual quality and standardize the input format. These
+C
+preprocessing steps incIlude resizing the images to a uniform dimension,
+T
+R
+removing noise artifacts, normalizing pixel values, and enhancing contrast to
+A
+highlight important document features. Such operations help the deep learning
+model focus on relevant structural elements present in certificate images.
+Important components such as institutional logos, digital seals, signatures, and
+printed text regions become more distinguishable after preprocessing. Figure 7
+presents sample certificate images after the preprocessing stage. The
+improvement in image clarity helps the CNN model extract meaningful visual
+features more efficiently. As a result, preprocessing plays a crucial role in
+improving the overall classification accuracy of the certificate authentication
+system.
+PAGE 24
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 7. Certificate Image Preprocessing
+S
+S
+E
+4.3 CNN Training Loss
+R
+P
+The performance of the CNN model dur ing the learning process is evaluated
+N
+using the training loss metric. TrainIing loss represents the difference between
+E
+the predicted class labels and the actual labels in the training dataset. Figure 8
+L
+C
+illustrates the variation of training loss across different training epochs. As the
+I
+T
+number of epochs increases, the loss value gradually decreases, indicating that
+R
+the model is learAning meaningful patterns from the training data. The reduction
+in loss demonstrates that the CNN model effectively adjusts its internal weights
+to minimize classification errors. This behavior confirms that the training process
+is stable and converges toward an optimal solution. The decreasing trend shown
+in Figure indicates that the model successfully learns visual distinctions between
+genuine and forged certificates.
+PAGE 25
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 8. CNN Training LossS
+S
+E
+R
+P
+4.4 Training and Validation Accuracy
+N
+I
+Training and validation accuracyE are used to evaluate the learning performance
+L
+and generalization capabiliCty of the CNN model. Figure 9 illustrates the variation
+I
+in accuracy values dTuring the training process. As the number of epochs
+R
+increases, both training accuracy and validation accuracy show a steady upward
+A
+trend. This indicates that the model progressively improves its ability to classify
+certificate images correctly. The validation accuracy closely follows the training
+accuracy curve, suggesting that the model does not suffer from overfitting. Such
+behavior indicates that the learned features generalize well to unseen certificate
+samples. The results shown in Figure demonstrate that the CNN model achieves
+high classification accuracy while maintaining stable learning performance.
+PAGE 26
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 9. CNN Training and Validation Accuracy
+S
+S
+4.5 Confusion Matrix E
+R
+P
+The confusion matrix is used to evaluate the classification performance of the
+N
+CNN model in terms of correct and inIcorrect predictions. Figure 10 presents the
+E
+confusion matrix obtained from the testing dataset. The matrix displays four
+L
+C
+possible outcomes: true positives, true negatives, false positives, and false
+I
+T
+negatives. Most of the values appear along the diagonal of the matrix, indicating
+R
+that the majoritAy of certificate images are correctly classified. Only a small
+number of samples are misclassified, which demonstrates the robustness of the
+trained model. The confusion matrix also highlights the model's ability to
+accurately differentiate between genuine and forged certificates. These results
+confirm the reliability and effectiveness of the proposed certificate authentication
+approach.
+PAGE 27
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 10. Confusion Matrix for Certificate Classification
+S
+S
+4.6 CNN Performance Metrics
+E
+R
+To further evaluate the effectiveness of Pthe CNN model, several standard
+N
+performance metrics are calculated. These metrics include accuracy, precision,
+I
+recall, and F1-score, which collect ively measure the classification capability of
+E
+L
+the system. Figure 11 presents the graphical representation of these evaluation
+C
+metrics. The CNN modelI achieves an accuracy of 99.15%, indicating that almost
+T
+R
+all certificate images are correctly classified. Precision and recall values above
+A
+99% demonstrate that the model effectively identifies forged certificates while
+minimizing false detections. The F1-score combines precision and recall and
+confirms the balanced performance of the classification system. These results
+demonstrate that the proposed CNN-based authentication model achieves highly
+reliable detection of forged academic certificates.
+PAGE 28
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 11. Performance Metrics of CNN Model
+S
+Table 2. Performance Evaluation Metrics of the CSNN Classification Model
+E
+R
+Metric Value
+P
+N
+Accuracy 99.15%
+I
+E
+LPrecision 99.10%
+C
+I
+T
+Recall 99.04%
+R
+A
+F1-Score 99.01%
+Table 2 presents the performance evaluation metrics of the CNN-based
+certificate classification model. The results demonstrate that the proposed model
+achieves high accuracy in distinguishing between genuine and forged
+certificates. The accuracy value of 99.15% indicates that the majority of
+certificate images are correctly classified. Precision and recall values above 99%
+confirm the model's effectiveness in detecting forged certificates while
+minimizing false predictions. The F1-score further reflects the balanced
+performance of the model by combining both precision and recall. These results
+highlight the robustness and reliability of the CNN model for academic certificate
+authentication. Compared to conventional verification methods, the proposed
+CNN-based approach significantly reduces misclassification and enhances
+PAGE 29
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+automated authentication efficiency, providing a dependable solution for
+academic credential validation.
+4.7 OCR Accuracy Improvement
+Optical Character Recognition (OCR) is used to extract textual information from
+certificate images, including student names, institution names, certificate titles,
+and issuance dates. Accurate text extraction is essential for validating certificate
+information before storing it in the blockchain system. Figure 12 compares the
+OCR performance before and after applying preprocessing techniques. The
+results show that preprocessing significantly improves the clarity of textual
+regions in certificate images. As a result, OCR accuracy increases from 70% to
+90%, while the overall extraction efficiency improves to approximately 88%.
+Improved OCR performance ensures that the extractedS credential information is
+S
+reliable and suitable for blockchain storage. These improvements contribute to
+E
+the overall effectiveness of the certificate veriRfication framework.
+P
+N
+I
+E
+L
+C
+I
+T
+R
+A
+Figure 12. OCR Accuracy Improvement
+4.8 Blockchain Credential Verification Results
+PAGE 30
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+After certificate authentication using the CNN model, the extracted credential
+information is securely stored on the Ethereum blockchain. Each certificate
+record is converted into a cryptographic hash before being recorded on the
+blockchain ledger. This ensures that the stored information remains tamper-proof
+and verifiable at any time. Figure 13 illustrates the outcomes of blockchain-based
+credential verification. The results indicate that approximately 95% of the
+submitted credentials are successfully verified by the system. A small portion of
+certificates, around 5%, are rejected due to mismatched or fraudulent
+information. These results demonstrate the effectiveness of integrating
+blockchain technology with certificate authentication systems to ensure
+transparency and trust.
+S
+S
+E
+R
+P
+N
+I
+E
+L
+C
+I
+T
+R
+A
+Figure 13. Blockchain Credential Verification Outcomes
+4.9 Gas Fee Comparison
+The gas fee values presented in this section represent the transaction cost of the
+proposed blockchain-based credential verification framework implemented in
+this study. The comparison is performed with conventional Ethereum smart
+contract execution costs reported in existing blockchain-based credential
+verification studies. This evaluation is intended to demonstrate the cost efficiency
+of the proposed system rather than referencing any specific external framework.
+Blockchain transactions require gas fees to execute smart contract operations
+and record data on the distributed ledger. Figure 14 presents a comparison of
+gas fees required for credential verification using the proposed system. The
+results indicate that the optimized smart contract implementation reduces the
+PAGE 31
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+overall transaction cost compared to conventional blockchain verification
+methods. Lower gas fees make the system more scalable and suitable for large-
+scale deployment in academic institutions. Efficient gas utilization also reduces
+the operational cost of maintaining the blockchain infrastructure. As shown in
+Figure, the proposed verification mechanism demonstrates improved cost
+efficiency while maintaining high security standards.
+S
+S
+E
+R
+P
+N
+I
+E
+L
+C
+I
+FiguTre 14. Blockchain Gas Fee Comparison
+R
+A
+4.10 Security and Integrity Metrics
+Security is a critical requirement in digital credential verification systems. The
+blockchain framework used in this study ensures data integrity through
+cryptographic hashing and smart contract enforcement. Figure 15 illustrates the
+security performance of the proposed system based on tamper resistance and
+verification integrity. The evaluation results show security scores close to 95%,
+indicating that the stored certificate records remain highly resistant to
+unauthorized modifications. Smart contracts automatically validate the
+authenticity of credentials before verification is completed. This mechanism
+ensures transparency and prevents fraudulent alterations of academic records.
+The results demonstrate that the proposed blockchain-based system provides a
+secure and reliable platform for academic credential management.
+PAGE 32
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Figure 15. Security and Integrity Metrics
+S
+Table 3. Performance Comparison of the ProposedS Blockchain-Enhanced AI-
+E
+Powered Academic Credential Authentication System with Existing Approaches
+R
+P
+Author AI / ML Accuracy Preci sion Recall F1- OCR Blockchain Gas Fee
+N
+(Year) Used (%) I(%) (%) Score Accuracy Verification Reduction
+E
+(%) (%) Success (%)
+L
+C
+(%)
+I
+T
+R
+Ayub Deep 91.29 90.50 89.70 90.10 70 85 30
+A
+Khan et Neural
+al.[31] Network
+Cardenas- — None 88.00 87.00 86.50 86.75 65 80 25
+Quispe et
+al. [32]
+Proposed CNN + 99.15 99.10 99.04 99.01 90 95 50
+System OCR
+The table 3 summarizes the performance of the proposed academic credential
+authentication system in comparison with recent literature. Metrics such as
+accuracy, precision, recall, F1-score, OCR accuracy, blockchain verification
+PAGE 33
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+success, and gas fee reduction are reported to highlight improvements achieved
+by integrating CNN-based image analysis, OCR text extraction, and blockchain-
+based secure verification. Compared to Ayub Khan et al [31] and Cardenas-
+Quispe et al. [32], the proposed system demonstrates superior performance
+across all metrics, reflecting both the effectiveness of AI-based document
+verification and the efficiency of blockchain integration for secure and tamper-
+proof credential management.
+5. Conclusion and Future scope
+This study demonstrates the effectiveness of combining artificial intelligence and
+blockchain technology for secure academic credential authentication. The
+proposed framework addresses key challenges in traditional credential
+verification, including document forgery, manual validation delays, and lack of
+transparency. By integrating CNN-based document verification, OCR-based
+information extraction, and Ethereum smart contractSs, the system provides a
+S
+reliable and automated verification environment. The experimental results
+E
+R
+highlight the capability of the framework to achieve high accuracy, improved text
+P
+recognition, and secure decentralized cred ential validation. The present research
+N
+introduced a new Blockchain-EnhIanced AI-Powered Academic Credential
+E
+Authentication System aimed Lat improving security, transparency, and efficiency
+C
+in the academic credential validation process. The system uses Convolutional
+I
+T
+Neural Networks (CNN) for image-based document authenticity verification and
+R
+A
+Optical Character Recognition (OCR) for text recognition within an immutable
+Ethereum blockchain environment to ensure a secure and tamper-proof
+validation process. The suggested framework exhibited top-notch performance
+with accuracy, precision, recall, and F1-score value all greater than 99%
+(Accuracy: 99.15%, Precision: 99.10%, Recall: 99.04%, F1-Score: 99.01%). The
+OCR module underwent considerable improvement with accuracy upgraded from
+70% to 90% and efficiency up to 88%, indicating enhanced text recognition
+potential. Further, integration with blockchain provided a secure, decentralized
+verification process with a high success rate of verification at 95%, while only
+about 5% of certificates were rejected due to inconsistencies or fraudulent
+records. The system also lowered transaction costs with gas charges about 50%
+less than usual Ethereum, along with better authentication latency. Security
+testing validated high tamper resistance as well as smart contract enforcement
+with scores near or beyond 95%, keeping data trusted and intact. These findings
+PAGE 34
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+verify the effectiveness of the system in automating credentials verification,
+eliminating human errors, and supporting scalable deployment in varying
+educational environments.
+Future research can enhance privacy preservation in the credential
+verification process by integrating zero-knowledge proof mechanisms,
+allowing verifiers to confirm certificate authenticity without accessing full
+credential details. In addition, federated learning can enable multiple
+universities to collaboratively train the document authentication model
+while keeping student credential data locally within each institution.
+Expanding the AI model to improve dealing with varying document formats
+and noisy inputs by incorporating sophisticated image enrichment and
+deep learning methodologies like Transformer-based architectures.
+Improving blockchain transaction speeds and lowering fees further with
+Layer-2 scaling solutions or different consensus mechanisms specific to
+S
+educational credentialing. S
+E
+R
+Declarations
+P
+N
+Funding: This work was funded by Jilin Province Higher Education Research
+I
+Project "Research on the ConstruEction of Smart Agriculture Education System in
+L
+Agricultural Colleges in Jilin Province" (JGJX25C191)
+C
+I
+T
+Conflicts of interests: Authors do not have any conflicts.
+R
+A
+Data Availability Statement: The dataset used in this study is publicly available
+from Kaggle and can be accessed at:
+https://www.kaggle.com/datasets/harikrish03/certificate-forgery-dataset. The
+dataset contains labeled images of genuine and forged academic certificates used
+for training and evaluation of the proposed authentication model.
+Code availability: Not applicable.
+Ethical statement: Not Applicable.
+Informed consent to participate: Not Applicable.
+Consent to Publish declaration: Not applicable
+Clinical Trial: Not Applicable
+PAGE 35
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+Authors' Contributions: Xiaoxue Fan, is responsible for designing the
+framework, analyzing the performance, validating the results, and writing the
+article. Chunlei Li, is responsible for collecting the information required for the
+framework, provision of software, critical review, and administering the process.
+References
+[1] M. K. Rahman, M. A. Hossain, N. A. Ismail, M. S. Hossen, and M. Sultana,
+“Determinants of students’ adoption of AI chatbots in higher education: the
+moderating role of tech readiness,” Interact. Technol. Smart Educ., vol.23, no. 3,
+Apr. 2025, doi: 10.1108/ITSE-12-2024-0312.
+[2] J. A. B. Moya, J. Ayoade, and M. A. Uddin, “A Zero-Knowledge Proof-Enabled
+Blockchain-Based Academic Record Verification System,” Sensors, vol. 25, no. 11,
+May 2025, doi: 10.3390/s25113450.
+[3] A. Alexandrescu et al., “Design Analysis for a Distributed Business
+Innovation System Employing Generated Expert Profiles, Matchmaking, and
+Blockchain Technology,” Future Internet, vol. 17, no. 4, Art. no. 4, Apr. 2025, doi:
+10.3390/fi17040171. S
+S
+[4] R. Ben Fekih, M. Lahami, S. Bradai, and ME. Jmaiel, “Formal Verification of
+ERC-Based Smart Contracts: A Systematic LitRerature Review,” IEEE Access, vol.
+P
+13, no.8, pp. 11396–11422, 2025, doi: 10.1109/ACCESS.2025.3527158.
+N
+[5] H. Heidari, M. Murugappan, J. SIhaikh-Mohammed, and M. E. H. Chowdhury,
+“A Novel Partitioned Random FoErest Method-Based Facial Emotion Recognition,”
+IEEE Access, vol. 13, Lno. 5, pp. 75089–75103, 2025, doi:
+C
+10.1109/ACCESS.2025.3560362.
+I
+T
+[6] A. Haque et al., “SOK: Exploring Hallucinations and Security Risks in AI-
+R
+Assisted SoftwarAe Development with Insights for LLM Deployment,” Jan. 31, 2025,
+arXiv: arXiv:2502.18468. vol 6, no 8 doi: 10.48550/arXiv.2502.18468.
+[7] A. Howes, S. Khurana, J. Louise, I. Watts, R. Linke, and A. Kochar, “Validation
+of the paediatric appendicitis risk calculator (pARC) in an Australian emergency
+department setting,” J. Pediatr. Surg. Open, vol. 10, no.9, p. 100192, Apr. 2025,
+doi: 10.1016/j.yjpso.2025.100192.
+[8] C. Mazzocca, A. Acar, S. Uluagac, R. Montanari, P. Bellavista, and M. Conti,
+“A Survey on Decentralized Identifiers and Verifiable Credentials,” IEEE Commun.
+Surv. Tutor., vol 7, no 4, pp. 1–1, 2025, doi: 10.1109/COMST.2025.3543197.
+[9] J. Soni, H. Upadhyay, P. P. A. Victor, and S. Tripathi, “Evaluating Generative
+AI Models for Image-Text Modification,” IEEE Access, vol. 13, no. 6, pp. 40703–
+40729, 2025, doi: 10.1109/ACCESS.2025.3547677.
+[10] Q. Zhang, F. Liu, and W. Song, “IMTLM-Net: improved multi-task transformer
+based on localization mechanism network for handwritten English text
+recognition,” Complex Intell. Syst., vol. 11, no. 1, p. 125, Jan. 2025, doi:
+10.1007/s40747-024-01713-8.
+PAGE 36
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+[11] D. Hajar, N. Afifi, and I. Hilal, “Dynamic Sharding and Monte Carlo for Post-
+Quantum Blockchain Resilience,” Cryptography, vol. 9, no. 2, Art. no. 2, Jun. 2025,
+doi: 10.3390/cryptography9020022.
+[12] D. L. Silaghi and D. E. Popescu, “A Systematic Review of Blockchain-Based
+Initiatives in Comparison to Best Practices Used in Higher Education Institutions,”
+Computers, vol. 14, no. 4, Art. no. 4, Apr. 2025, doi: 10.3390/computers14040141.
+[13] D. R. H. C and H. S, “A SECURE AND TRANSPARENT MODEL FOR ACADEMIC
+CREDENTIAL MANAGEMENT USING BLOCKCHAIN TECHNOLOGY,” Int. J. Inf.
+Technol. Manag. Inf. Syst. IJITMIS, vol. 17, no. 1, pp. 17–35, Feb. 2026.
+[14] G. Jaganathan and S. Natesan, “Blockchain and explainable-AI integrated
+system for Polycystic Ovary Syndrome (PCOS) detection,” PeerJ Comput. Sci., vol.
+11, no.5, p. e2702, Feb. 2025, doi: 10.7717/peerj-cs.2702.
+[15] S. Shinde, “Blockchain Based Academic Credential Verification System,”
+Harbin Gongcheng Daxue XuebaoJournal Harbin Eng. Univ., vol. 46, no. 05, pp.
+515–520, May 2025.
+[16] M. T. Ahad, F. Ahmed, A. C. Bhowmik, Z. M. Mim, A. D. Anu, and P. Busch,
+“Exploring micro-credential affordances in Bangladeshi higher education,” Educ.
+S
+Inf. Technol., Jan. 2025, vol.5, no 7, doi: 10.1007/s10S639-025-13317-x.
+E
+[17] W. W. N. Chikazinga, “University Actors RResponding to the National Quality
+Assurance Regime for Higher Education inP Malawi: A Case of Instrumentality,
+Pragmatism and Symbolic Compliance,” H igh. Educ. Q., vol. 79, no. 1, p. e12577,
+N
+2025, doi: 10.1111/hequ.12577. I
+E
+[18] G. S. Sajja, M. K. Meesala, S. R. Addula, and P. Ravipati, “Optimizing Retail
+L
+Supply Chain Sales ForecaCsting with a Mayfly Algorithm-Enhanced Bidirectional
+Gated Recurrent Unit,” SIN Comput. Sci., vol. 6, no. 6, p. 737, Aug. 2025, doi:
+T
+10.1007/s42979-02R5-04209-5.
+A
+[19] E. C. Simatupang, Ismail ,Ismail, Waluyo ,Budi, and B. and Panmei, “ChatGPT
+in Education: The Influence of Institutional Support and Peer Dynamics in
+Indonesian Higher Education,” Internet Ref. Serv. Q., vol. 29, no. 2, pp. 225–244,
+Apr. 2025, doi: 10.1080/10875301.2025.2461476.
+[20] W. K. Monib, A. Qazi, and M. M. Mahmud, “Exploring learners’ experiences
+and perceptions of ChatGPT as a learning tool in higher education,” Educ. Inf.
+Technol., vol. 30, no. 1, pp. 917–939, Jan. 2025, doi: 10.1007/s10639-024-13065-
+4.
+[21] A. Thurzo, “Provable AI Ethics and Explainability in Medical and Educational
+AI Agents: Trustworthy Ethical Firewall,” Electronics, vol. 14, no. 7, Art. no. 7, Jan.
+2025, doi: 10.3390/electronics14071294.
+[22] D. S. Shinde, I. M. R, S. Nimbal, and H. Randhir, “Blockchain Based Academic
+Credential Verification System,” Int. J. Eng. Res. Technol., vol. 14, no. 1, Jan. 2025,
+doi: 10.5281/zenodo.18114880.
+[23] N. McDonald, A. Johri, A. Ali, and A. H. Collier, “Generative artificial
+intelligence in higher education: Evidence from an analysis of institutional policies
+PAGE 37
+ACCAERPTTICEDLE M IANN PURSECSRSIPT
+and guidelines,” Comput. Hum. Behav. Artif. Hum., vol. 3, no 5, p. 100121, Mar.
+2025, doi: 10.1016/j.chbah.2025.100121.
+[24] L. T. V. da Rocha et al., “Industrial engineer and Industry 4.0? Empirical
+evidence from the Brazilian context considering the relation between
+competences and technologies,” High. Educ. Ski. Work-Based Learn., vol. 15, no.
+1, pp. 1–18, May 2024, doi: 10.1108/HESWBL-11-2023-0305.
+[25] S. Gangwar and A. Chaurasia, “Blockchain-based Authentication and
+Verification System for Academic Certificate using QR Code and Decentralized
+Applications,” Int. J. Comput. Appl., vol. 186, no. 26, pp. 1–10, None 2024.
+[26] B. Mbimbi, D. Murray, and M. Wilson, “Preserving Whistleblower Anonymity
+Through Zero-Knowledge Proofs and Private Blockchain: A Secure Digital Evidence
+Management Framework,” Blockchains, vol. 3, no. 2, Art. no. 2, Jun. 2025, doi:
+10.3390/blockchains3020007.
+[27] S. M. Alshahrani, “Disrupting the Status Quo: Blockchain’s Potential for
+Overhauling Conventional Academic Systems,” Arab. J. Sci. Eng., vol. 50, no. 2, pp.
+951–971, Jan. 2025, doi: 10.1007/s13369-024-09065-8.
+[28] O. Timur and H. Y. Üstünel, “Short-Term Electric Load Forecasting for an
+S
+Industrial Plant Using Machine Learning-Based AlgorSithms,” Energies, vol. 18, no.
+5, Art. no. 5, Jan. 2025, doi: 10.3390/en18051144E.
+R
+[29] N. Vikhankar, A. Andhare, I. Barne, PP. A. Dhawale, and S. Kauchali, “E-
+Certificate Verification Using Blockchain,” Int. J. Eng. Res. Technol., vol. 13, no. 5,
+N
+May 2024, doi: 10.5281/zenodo.1813I9187.
+E
+[30] Z. P. Shaikh, “Supply Chain Processes Through Artificial Intelligence and
+L
+Machine Learning: ApplicatCion of Demand Planning, Reinforcement Learning, and
+Product Clustering,” in SuIpply Chain Transformation Through Generative AI and
+T
+Machine Learning, IRGI Global Scientific Publishing, 2025, vol. 1, no.4, pp. 379–408.
+doi: 10.4018/979A-8-3693-4433-0.ch014.
+[31] A. Ayub Khan, A. A. Laghari, A. A. Shaikh, S. Bourouis, A. M. Mamlouk, and
+H. Alshazly, "Educational blockchain: A secure degree attestation and verification
+traceability architecture for higher education commission," Appl. Sci., vol. 11, no.
+22, 2021.
+[32] M. A. Cardenas-Quispe and A. Pacheco, “Blockchain ensuring academic
+integrity with a degree verification prototype,” Sci. Rep., vol. 15, no. 1, p. 9281,
+Mar. 2025, doi: 10.1038/s41598-025-93913-6.

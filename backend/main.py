@@ -17,10 +17,10 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
-from .core import CATEGORY_ACTIONS, CATEGORY_MAP, decide, normalize_reference, reference_hash
+from .core import CATEGORY_ACTIONS, CATEGORY_MAP, compute_file_hash, decide, normalize_reference, normalize_sha256_hex, reference_hash
 from .documents import MAX_BYTES, analyze, model_ready
 from .registry import Registry, UncertainTransactionError
-from .fields import FIELD_SCHEMA_VERSION, compute_metadata_commitment, canonical_metadata_dict, compare_fields
+from .fields import FIELD_SCHEMA_VERSION, compute_metadata_commitment, canonical_metadata_dict, compare_fields, normalize_date
 from .search import search_matching_certificate, has_usable_identity_info
 from .visual_tampering import analyze_visual_tampering
 from .transformations import analyze_transformations
@@ -560,7 +560,7 @@ MATCHING_STATUS_LABELS = {
 
 def process_verification(data, kind, supplied_reference, user, file_name=None, file_size=None):
     start = time.perf_counter()
-    digest = hashlib.sha256(data).hexdigest().lower()
+    digest = compute_file_hash(data)
     analysis = analyze(data, kind)
     extracted = analysis["fields"]["reference"]
     ext_fields = analysis.get("fields", {})
@@ -575,6 +575,8 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
     reference = None
     original_reference = None
     reg_row = None
+    blockchain_desync = False
+    is_expired = False
     status = "inconclusive"
     verification_status = "INCONCLUSIVE"
     category = "INCONCLUSIVE"
@@ -671,6 +673,10 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
                 with connect() as conn:
                     reg_row = conn.execute("SELECT * FROM registrations WHERE reference=?", (reference,)).fetchone()
                     reg_dict = dict(reg_row) if reg_row else {}
+            if not reg_dict:
+                analysis["warnings"].append(
+                    "On-chain registration confirmed, but local metadata record is missing. Run database reconciliation to sync metadata."
+                )
 
             try:
                 authorized = chain.approved(record["issuer"])
@@ -756,13 +762,28 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
                     ref_record = chain.lookup(norm_supplied) if chain else None
                     with connect() as conn:
                         r_found = conn.execute("SELECT * FROM registrations WHERE reference=?", (norm_supplied,)).fetchone()
-                    if ref_record or r_found:
+                    if ref_record:
                         reference = norm_supplied
                         original_reference = norm_supplied
                         record = ref_record
                         reg_row = r_found
                         record_source = "supplied_reference"
                         matching_status = "SUPPLIED_REFERENCE"
+                    elif r_found:
+                        reference = norm_supplied
+                        original_reference = norm_supplied
+                        reg_row = r_found
+                        blockchain_desync = True
+                        status = "inconclusive"
+                        verification_status = "INCONCLUSIVE"
+                        category = "INCONCLUSIVE"
+                        matching_status = "NOT_MATCHED"
+                        message = f"Database has a registration record for '{norm_supplied}', but it was not found on the active blockchain contract. The blockchain may have been restarted or redeployed."
+                        analysis["warnings"].append(message)
+                        checks = {"reference_found": False, "hash_matches": None, "issuer_approved": None, "active": None}
+                        hash_matches = None
+                        hash_comparison = "Blockchain record missing for database registration"
+                        hash_comparison_result = "NOT_COMPARED"
                     else:
                         reference = norm_supplied
                         if has_identity:
@@ -791,13 +812,28 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
                         with connect() as conn:
                             reg_rec_ext = conn.execute("SELECT * FROM registrations WHERE reference=?", (norm_extracted,)).fetchone()
 
-                    if ref_rec_ext or reg_rec_ext:
+                    if ref_rec_ext:
                         reference = norm_extracted
                         original_reference = norm_extracted
                         record = ref_rec_ext
                         reg_row = reg_rec_ext
                         record_source = "extracted_reference"
                         matching_status = "AUTOMATIC_METADATA_MATCH"
+                    elif reg_rec_ext:
+                        reference = norm_extracted
+                        original_reference = norm_extracted
+                        reg_row = reg_rec_ext
+                        blockchain_desync = True
+                        status = "inconclusive"
+                        verification_status = "INCONCLUSIVE"
+                        category = "INCONCLUSIVE"
+                        matching_status = "NOT_MATCHED"
+                        message = f"Database has a registration record for '{norm_extracted}', but it was not found on the active blockchain contract. The blockchain may have been restarted or redeployed."
+                        analysis["warnings"].append(message)
+                        checks = {"reference_found": False, "hash_matches": None, "issuer_approved": None, "active": None}
+                        hash_matches = None
+                        hash_comparison = "Blockchain record missing for database registration"
+                        hash_comparison_result = "NOT_COMPARED"
                     elif not has_identity:
                         reference = None
                         status = "inconclusive"
@@ -821,18 +857,23 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
                             reg_row = matched_row
                             record_source = "automatic_search"
                             matching_status = "AUTOMATIC_METADATA_MATCH"
-                            if chain:
-                                record = chain.lookup(reference)
-                            if not record and reg_row:
-                                record = {
-                                    "file_hash": reg_row["file_hash"],
-                                    "issuer": reg_row.get("issuer_wallet") or "0x0",
-                                    "revoked": False,
-                                    "reference": reference
-                                }
-                            analysis["warnings"].append(
-                                f"Original registered certificate '{reference}' automatically identified using extracted certificate details."
-                            )
+                            record = chain.lookup(reference) if chain else None
+                            if not record:
+                                blockchain_desync = True
+                                status = "inconclusive"
+                                verification_status = "INCONCLUSIVE"
+                                category = "INCONCLUSIVE"
+                                matching_status = "NOT_MATCHED"
+                                message = f"Matched local registration '{reference}', but it was not found on the active blockchain contract. The blockchain may have been restarted or redeployed."
+                                analysis["warnings"].append(message)
+                                checks = {"reference_found": False, "hash_matches": None, "issuer_approved": None, "active": None}
+                                hash_matches = None
+                                hash_comparison = "Blockchain record missing for database registration"
+                                hash_comparison_result = "NOT_COMPARED"
+                            else:
+                                analysis["warnings"].append(
+                                    f"Original registered certificate '{reference}' automatically identified using extracted certificate details."
+                                )
                         elif m_status == "MULTIPLE_MATCHES":
                             reference = norm_extracted
                             status = "manual_review_required"
@@ -932,10 +973,6 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
         hash_matches = None
         hash_comparison = "Blockchain registry unavailable for hash verification"
         hash_comparison_result = "NOT_COMPARED"
-        checks = {"reference_found": None, "hash_matches": None, "issuer_approved": None, "active": None}
-        hash_matches = None
-        hash_comparison = "Blockchain registry unavailable for hash verification"
-        hash_comparison_result = "NOT_COMPARED"
 
     elapsed = round((time.perf_counter() - start) * 1000, 1)
     verified_at = datetime.now(timezone.utc).isoformat()
@@ -943,6 +980,8 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
     # Determine blockchain record status
     if category == "VERIFICATION_UNAVAILABLE":
         blockchain_record_status = "UNAVAILABLE"
+    elif blockchain_desync:
+        blockchain_record_status = "DESYNCHRONIZED_MISSING_ON_CHAIN"
     elif record is None:
         blockchain_record_status = "NOT_FOUND"
     elif record["revoked"]:
@@ -1069,8 +1108,8 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
                             "hash_comparison": hash_comparison_result,
                             "reason": r_item.get("explanation") or "Visual tampering detected in protected certificate area.",
                         })
-        else:
-            # Condition 12: Certificate with only PDF metadata changes and unchanged certificate content
+        elif not is_expired:
+            # Certificate with only PDF metadata/compression changes and unchanged certificate content
             status = "possible_tampering"
             verification_status = "POSSIBLE_TAMPERING_OR_FILE_MISMATCH"
             category = "POSSIBLE_TAMPERING_OR_FILE_MISMATCH"
@@ -1177,7 +1216,7 @@ def process_verification(data, kind, supplied_reference, user, file_name=None, f
     for forbidden in [
         "jwt", "token", "access_token", "refresh_token", "cookie", "cookies",
         "private_key", "secret", "password", "file_bytes", "data", "data_bytes",
-        "issuer_signature", "raw_bytes"
+        "issuer_signature", "raw_bytes", "raw_text"
     ]:
         snapshot.pop(forbidden, None)
 
@@ -1397,7 +1436,7 @@ def single_verification_report(id: int, user: User):
 REGISTRATION_LOCK = threading.Lock()
 
 
-def register_document(data, kind, reference, user, metadata_override=None):
+def register_document(data, kind, reference, user, metadata_override=None, confirm_reference=False, file_hash_override=None):
     # Serialize duplicate checks and submission across legacy single uploads and queued jobs.
     with REGISTRATION_LOCK:
         with connect() as conn:
@@ -1405,42 +1444,83 @@ def register_document(data, kind, reference, user, metadata_override=None):
         if latest is None:
             raise HTTPException(403, "The account is no longer available.")
         ensure_active(latest)
-        return _register_document(data, kind, reference, dict(latest), metadata_override=metadata_override)
+        return _register_document(
+            data, kind, reference, dict(latest),
+            metadata_override=metadata_override,
+            confirm_reference=confirm_reference,
+            file_hash_override=file_hash_override,
+        )
 
 
 def _persist_reference_preview(data, kind, reference, user_id):
-    try:
-        from .visual_tampering import load_analysis_image, store_reference_asset
-        ref_pil = load_analysis_image(data, kind, page_index=0)
-        if ref_pil is not None:
-            buf = io.BytesIO()
-            ref_pil.save(buf, format="PNG")
-            store_reference_asset(reference, user_id, buf.getvalue(), asset_type="preview_png")
-    except Exception:
-        pass
+    """Disabled under strict zero-file-retention policy: certificate previews are never stored on disk."""
+    return False
 
 
-def _register_document(data, kind, reference, user, metadata_override=None):
+def _register_document(data, kind, reference, user, metadata_override=None, confirm_reference=False, file_hash_override=None):
     role(user, "institution")
     ensure_active(user)
-    digest = hashlib.sha256(data).hexdigest().lower()
+    if data:
+        digest = compute_file_hash(data)
+    elif file_hash_override:
+        digest = normalize_sha256_hex(file_hash_override, allow_zero=False)
+    else:
+        raise HTTPException(422, "Certificate file data or validated SHA-256 hash is required.")
+
     if metadata_override and isinstance(metadata_override, dict):
-        fields = metadata_override
+        fields = dict(metadata_override)
         ocr_confidence = metadata_override.get("ocr_confidence")
-        extraction_method = metadata_override.get("extraction_method") or "Verified by Institution Admin"
+        extraction_method = metadata_override.get("extraction_method") or "Confirmed by Institution Admin"
     else:
         analysis = analyze(data, kind)
         fields = analysis.get("fields", {})
         ocr_confidence = analysis.get("ocr_confidence")
         extraction_method = analysis.get("extraction_method")
 
-    ref_candidate = reference.strip() if reference else fields.get("reference")
+    supplied_raw = (reference or "").strip()
+    supplied_norm = None
+    if supplied_raw:
+        try:
+            supplied_norm = normalize_reference(supplied_raw)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc))
+
+    extracted_raw = (fields.get("reference") or "").strip()
+    extracted_norm = None
+    if extracted_raw:
+        try:
+            extracted_norm = normalize_reference(extracted_raw)
+        except ValueError:
+            extracted_norm = None
+
+    ref_candidate = supplied_norm or extracted_norm
     if not ref_candidate:
         raise HTTPException(422, "A certificate reference is required.")
-    try:
-        reference = normalize_reference(ref_candidate)
-    except ValueError as exc:
-        raise HTTPException(422, str(exc))
+    reference = ref_candidate
+
+    # Check duplicate file hash across registrations before conflict/registration
+    with connect() as conn:
+        dup_global = conn.execute(
+            "SELECT reference, issuer_id FROM registrations WHERE lower(file_hash)=lower(?) AND reference != ?",
+            (digest, reference)
+        ).fetchone()
+        if dup_global:
+            if dup_global["issuer_id"] == user["id"]:
+                raise HTTPException(409, f"This file is already registered by your institution under ID {dup_global['reference']}.")
+            raise HTTPException(409, f"This file is already registered under certificate ID {dup_global['reference']}.")
+
+    # Detect conflict between manually entered ID and OCR-extracted ID unless confirmed via review
+    if (
+        supplied_norm
+        and extracted_norm
+        and supplied_norm != extracted_norm
+        and not metadata_override
+        and not confirm_reference
+    ):
+        raise HTTPException(
+            409,
+            f"Certificate ID conflict: manually entered ID '{supplied_norm}' differs from extracted document ID '{extracted_norm}'. Confirm the authoritative ID before registration."
+        )
 
     chain = registry()
     try:
@@ -1453,25 +1533,37 @@ def _register_document(data, kind, reference, user, metadata_override=None):
 
     network_info = chain.get_network_info()
     canonical_meta = canonical_metadata_dict(fields)
+    canonical_meta["certificate_reference"] = reference
+    if canonical_meta.get("issue_date"):
+        canonical_meta["issue_date"] = normalize_date(canonical_meta["issue_date"]) or canonical_meta["issue_date"]
     if not canonical_meta.get("institution_name"):
         canonical_meta["institution_name"] = fields.get("institution") or fields.get("institution_name") or user["name"]
     canonical_meta["extraction_method"] = extraction_method
     canonical_meta["ocr_confidence"] = ocr_confidence
 
+    fields = {
+        **fields,
+        "reference": reference,
+        "institution": canonical_meta["institution_name"],
+        "issue_date": canonical_meta.get("issue_date") or fields.get("issue_date"),
+    }
+
     metadata_commitment = compute_metadata_commitment(canonical_meta, reference, digest)
     committed_at = datetime.now(timezone.utc).isoformat()
 
     issuer_sig = None
-    if chain and hasattr(chain, "keys") and user.get("wallet") and user["wallet"] in chain.keys:
+    key_map = {k.lower(): v for k, v in (getattr(chain, "keys", {}) or {}).items()}
+    wallet_key = key_map.get((user.get("wallet") or "").lower())
+    if wallet_key:
         try:
             from eth_account.messages import encode_defunct
             from eth_account import Account
-            msg = encode_defunct(hexstr=metadata_commitment)
-            issuer_sig = Account.sign_message(msg, chain.keys[user["wallet"]]).signature.hex()
+            acct = Account.from_key(wallet_key)
+            if acct.address.lower() == (user.get("wallet") or "").lower():
+                msg = encode_defunct(hexstr=metadata_commitment)
+                issuer_sig = Account.sign_message(msg, wallet_key).signature.hex()
         except Exception:
             issuer_sig = None
-    else:
-        issuer_sig = None
 
     metadata_json = json.dumps(canonical_meta)
 
@@ -1486,18 +1578,24 @@ def _register_document(data, kind, reference, user, metadata_override=None):
                     return {
                         "reference": reference,
                         "file_hash": digest,
+                        "institution_name": user["name"],
                         "status": "registered",
                         "registration_status": "REGISTERED_ON_BLOCKCHAIN",
                         "transaction_hash": existing_ref["transaction_hash"],
                         "block_number": existing_ref["block_number"],
                         "gas_used": existing_ref["gas_used"],
                         "fee_wei": existing_ref["fee_wei"],
-                        "network": existing_ref["network"],
-                        "contract_address": existing_ref["contract_address"],
+                        "network": existing_ref["network"] or str(network_info["chain_id"]),
+                        "network_name": network_info["network_name"],
+                        "contract_address": existing_ref["contract_address"] or chain.contract.address,
                         "registered_at": existing_ref["registered_at"],
                         "explorer_url": chain.get_explorer_url(existing_ref["transaction_hash"]),
                         "fields": fields,
                         "ocr_confidence": ocr_confidence,
+                        "extraction_method": extraction_method,
+                        "metadata_schema_version": FIELD_SCHEMA_VERSION,
+                        "metadata_commitment": existing_ref["metadata_commitment"] or metadata_commitment,
+                        "confirmed_metadata": canonical_meta,
                         "on_chain_verified": True,
                         "idempotent": True,
                     }
@@ -1508,16 +1606,22 @@ def _register_document(data, kind, reference, user, metadata_override=None):
                 else:
                     raise HTTPException(409, "This certificate ID already exists on the blockchain with different parameters.")
             else:
-                dup_file = conn.execute("SELECT reference FROM registrations WHERE issuer_id=? AND file_hash=? AND reference != ?", (user["id"], digest, reference)).fetchone()
+                dup_file = conn.execute("SELECT reference FROM registrations WHERE issuer_id=? AND lower(file_hash)=lower(?) AND reference != ?", (user["id"], digest, reference)).fetchone()
                 if dup_file:
                     raise HTTPException(409, f"This file is already registered by your institution under ID {dup_file['reference']}.")
                 raise HTTPException(409, "This certificate ID already exists. IDs cannot be overwritten or reused.")
 
-        dup_file = conn.execute("SELECT reference FROM registrations WHERE issuer_id=? AND file_hash=? AND reference != ?", (user["id"], digest, reference)).fetchone()
+        dup_file = conn.execute("SELECT reference FROM registrations WHERE issuer_id=? AND lower(file_hash)=lower(?) AND reference != ?", (user["id"], digest, reference)).fetchone()
         if dup_file:
             raise HTTPException(409, f"This file is already registered by your institution under ID {dup_file['reference']}.")
 
-    # Check on-chain lookup
+    # Check on-chain lookup by hash and by reference
+    if hasattr(chain, "lookup_by_hash"):
+        on_chain_hash = chain.lookup_by_hash(digest)
+        if on_chain_hash:
+            if on_chain_hash.get("reference_hash") and on_chain_hash["reference_hash"] != reference_hash(reference).hex().lower():
+                raise HTTPException(409, "This file hash is already registered on the blockchain under another certificate ID.")
+
     on_chain = chain.lookup(reference)
     if on_chain:
         if on_chain["file_hash"].lower() == digest and on_chain["issuer"].lower() == user["wallet"].lower() and not on_chain["revoked"]:
@@ -1539,18 +1643,20 @@ def _register_document(data, kind, reference, user, metadata_override=None):
                 """, (reference, user["id"], digest, str(network_info["chain_id"]), chain.contract.address, str(on_chain["registered_at"]), metadata_json,
                       FIELD_SCHEMA_VERSION, metadata_json, metadata_commitment, issuer_sig, committed_at))
                 audit(conn, user["id"], "register_idempotent", reference, None)
-            _persist_reference_preview(data, kind, reference, user["id"])
             return {
                 "reference": reference,
                 "file_hash": digest,
+                "institution_name": user["name"],
                 "status": "registered",
                 "registration_status": "REGISTERED_ON_BLOCKCHAIN",
                 "transaction_hash": None,
                 "network": str(network_info["chain_id"]),
+                "network_name": network_info["network_name"],
                 "contract_address": chain.contract.address,
                 "registered_at": on_chain["registered_at"],
                 "fields": fields,
                 "ocr_confidence": ocr_confidence,
+                "extraction_method": extraction_method,
                 "metadata_schema_version": FIELD_SCHEMA_VERSION,
                 "metadata_commitment": metadata_commitment,
                 "issuer_signature": issuer_sig,
@@ -1577,6 +1683,12 @@ def _register_document(data, kind, reference, user, metadata_override=None):
             ON CONFLICT(reference) DO UPDATE SET
                 file_hash=excluded.file_hash,
                 transaction_hash=excluded.transaction_hash,
+                gas_used=excluded.gas_used,
+                fee_wei=excluded.fee_wei,
+                network=excluded.network,
+                contract_address=excluded.contract_address,
+                block_number=excluded.block_number,
+                registered_at=excluded.registered_at,
                 status='REGISTERED_ON_BLOCKCHAIN',
                 metadata=excluded.metadata,
                 metadata_schema_version=excluded.metadata_schema_version,
@@ -1592,11 +1704,11 @@ def _register_document(data, kind, reference, user, metadata_override=None):
         ))
         audit(conn, user["id"], "register_confirmed", reference, tx_hash)
 
-    _persist_reference_preview(data, kind, reference, user["id"])
     explorer_url = chain.get_explorer_url(tx_hash)
     return {
         "reference": reference,
         "file_hash": digest,
+        "institution_name": user["name"],
         "status": "registered",
         "registration_status": "REGISTERED_ON_BLOCKCHAIN",
         "transaction_hash": tx_hash,
@@ -1610,6 +1722,7 @@ def _register_document(data, kind, reference, user, metadata_override=None):
         "explorer_url": explorer_url,
         "fields": fields,
         "ocr_confidence": ocr_confidence,
+        "extraction_method": extraction_method,
         "metadata_schema_version": FIELD_SCHEMA_VERSION,
         "metadata_commitment": metadata_commitment,
         "issuer_signature": issuer_sig,
@@ -1618,10 +1731,10 @@ def _register_document(data, kind, reference, user, metadata_override=None):
     }
 
 @app.post("/api/certificates", status_code=201)
-async def register(user: User, file: UploadFile = File(...), reference: str = Form(...)):
+async def register(user: User, file: UploadFile = File(...), reference: str = Form(""), confirm_reference: bool = Form(False)):
     role(user, ROLE_INSTITUTION_ADMIN)
     data, kind = await read_upload(file)
-    return await run_in_threadpool(register_document, data, kind, reference, user)
+    return await run_in_threadpool(register_document, data, kind, reference, user, confirm_reference=confirm_reference)
 
 def require_issuer(user):
     role(user, ROLE_INSTITUTION_ADMIN)
@@ -1708,8 +1821,10 @@ async def upload_batch(user: User, files: list[UploadFile] = File(...), referenc
             kind, error = None, None
             try:
                 kind = await run_in_threadpool(uploads.validate_file, data, file.filename, file.content_type)
-                if mode == "register" or reference.strip():
+                if reference.strip():
                     reference = normalize_reference(reference)
+                else:
+                    reference = ""
             except ValueError as exc:
                 error = str(exc)
             items.append(((file.filename or "Unnamed file")[:255], reference, data, kind, error))
@@ -1766,11 +1881,21 @@ def certificates(user: User):
             (user["id"],) if canonical == ROLE_INSTITUTION_ADMIN else ()
         )]
     chain = registry()
+    net_info = chain.get_network_info()
+    active_contract = net_info.get("contract_address") or getattr(getattr(chain, "contract", None), "address", None)
     for row in rows:
         record = chain.lookup(row["reference"])
         row["revoked"] = record["revoked"] if record else None
         row["issuer_approved"] = chain.approved(record["issuer"]) if record else None
         row["on_chain_verified"] = record is not None and record["file_hash"].lower() == row["file_hash"].lower()
+        if record is None:
+            row["sync_status"] = "MISSING_ON_CHAIN"
+        elif record["file_hash"].lower() != row["file_hash"].lower():
+            row["sync_status"] = "HASH_MISMATCH_ON_CHAIN"
+        elif row.get("contract_address") and active_contract and row["contract_address"].lower() != active_contract.lower():
+            row["sync_status"] = "CONTRACT_MISMATCH"
+        else:
+            row["sync_status"] = "SYNCHRONIZED"
         row["explorer_url"] = chain.get_explorer_url(row.get("transaction_hash"))
         if row.get("metadata"):
             try:
@@ -1778,6 +1903,75 @@ def certificates(user: User):
             except Exception:
                 pass
     return rows
+
+
+def reconcile_chain_and_db(chain=None) -> dict:
+    """Inspect SQLite registrations against the active blockchain contract and report/reconcile drift."""
+    chain = chain or registry()
+    net_info = chain.get_network_info()
+    active_contract = net_info.get("contract_address") or getattr(getattr(chain, "contract", None), "address", None)
+    chain_id = str(net_info.get("chain_id") or "")
+    summary = {
+        "contract_address": active_contract,
+        "network": chain_id,
+        "total_db_records": 0,
+        "synchronized": 0,
+        "missing_on_chain": [],
+        "hash_mismatches": [],
+        "updated_records": 0,
+        "discovered_on_chain": 0,
+    }
+    with connect() as conn:
+        rows = [dict(r) for r in conn.execute("SELECT * FROM registrations").fetchall()]
+        summary["total_db_records"] = len(rows)
+        for row in rows:
+            ref = row["reference"]
+            rec = chain.lookup(ref)
+            if rec is None:
+                summary["missing_on_chain"].append({
+                    "reference": ref,
+                    "db_file_hash": row["file_hash"],
+                    "db_contract_address": row.get("contract_address"),
+                })
+                if row.get("status") == "REGISTERED_ON_BLOCKCHAIN":
+                    conn.execute(
+                        "UPDATE registrations SET status='MISSING_ON_CHAIN' WHERE reference=?",
+                        (ref,)
+                    )
+                    summary["updated_records"] += 1
+            elif rec["file_hash"].lower() != row["file_hash"].lower():
+                summary["hash_mismatches"].append({
+                    "reference": ref,
+                    "db_file_hash": row["file_hash"],
+                    "on_chain_file_hash": rec["file_hash"],
+                })
+            else:
+                summary["synchronized"] += 1
+                if row.get("status") != "REGISTERED_ON_BLOCKCHAIN" or (active_contract and row.get("contract_address") != active_contract):
+                    conn.execute(
+                        "UPDATE registrations SET status='REGISTERED_ON_BLOCKCHAIN', contract_address=COALESCE(?, contract_address), network=COALESCE(?, network) WHERE reference=?",
+                        (active_contract, chain_id or None, ref)
+                    )
+                    summary["updated_records"] += 1
+    return summary
+
+
+@app.post("/api/admin/reconcile")
+def admin_reconcile(user: User, request: Request):
+    role(user, ROLE_SYSTEM_ADMIN)
+    chain = registry()
+    result = reconcile_chain_and_db(chain)
+    ip = request.client.host if request.client else "local"
+    with connect() as conn:
+        audit(
+            conn,
+            user["id"],
+            "reconcile_chain_db",
+            reference=result.get("contract_address"),
+            details=f"Synchronized: {result['synchronized']}, missing_on_chain: {len(result['missing_on_chain'])}, mismatches: {len(result['hash_mismatches'])}",
+            ip_address=ip,
+        )
+    return result
 
 @app.post("/api/certificates/{reference}/revoke")
 def revoke(reference: str, user: User, request: Request):

@@ -94,8 +94,13 @@ flowchart TD
    - Every confirmed modification is cataloged with the original registered value, uploaded value, hash comparison outcome, and reason.
 
 5. **Visual Anomaly & Transformation Analysis (`backend/visual_tampering.py`, `backend/transformations.py`)**:
-   - Analyzes visual document regions for pixel-level splices, signature modifications, or seal tampering when reference templates are available.
+   - Analyzes visual document regions for localized tampering indicators when a pluggable model or explicit reference is supplied.
    - Assesses image quality, skew angles, and PDF compression/re-export artifacts to distinguish formatting/compression shifts from malicious alterations.
+
+6. **Strict Zero-Retention Certificate Storage**:
+   - Original uploaded PDF files, certificate images, and rendered preview PNGs are **never permanently stored** on disk or in the database during registration or verification.
+   - Uploaded files are processed strictly in memory or ephemeral temporary directories (`tempfile.TemporaryDirectory` / `tempfile.TemporaryFile`) that are automatically cleaned up after processing, including on errors.
+   - Only SHA-256 full-file hashes, institution-confirmed canonical metadata, metadata commitments, blockchain transaction details, and audit records are persisted off-chain in SQLite; the smart contract stores only cryptographic hashes and issuer authorization state.
 
 ---
 

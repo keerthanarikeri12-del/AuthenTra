@@ -139,8 +139,8 @@ def normalize_date(val: Optional[str]) -> Optional[str]:
         except ValueError:
             return clean
 
-    # Written format e.g. "12 June 2025" or "12th June 2025"
-    m_written = re.match(r"^(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})$", clean)
+    # Written format e.g. "12 June 2025", "12th June, 2025", or "12-Jun-2025"
+    m_written = re.match(r"^(\d{1,2})(?:st|nd|rd|th)?[-\s]+([A-Za-z]+)[,\s-]+(\d{4})$", clean)
     if m_written:
         day, mon_str, year = int(m_written.group(1)), m_written.group(2).lower(), int(m_written.group(3))
         mon = MONTH_MAP.get(mon_str)
@@ -158,6 +158,18 @@ def normalize_date(val: Optional[str]) -> Optional[str]:
         if mon:
             try:
                 return date(year, mon, day).isoformat()
+            except ValueError:
+                pass
+
+    # DD/MM/YYYY or MM/DD/YYYY
+    m_slash = re.match(r"^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$", clean)
+    if m_slash:
+        p1, p2, yr = int(m_slash.group(1)), int(m_slash.group(2)), int(m_slash.group(3))
+        try:
+            return date(yr, p2, p1).isoformat()
+        except ValueError:
+            try:
+                return date(yr, p1, p2).isoformat()
             except ValueError:
                 pass
 

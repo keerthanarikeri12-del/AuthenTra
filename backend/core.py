@@ -3,6 +3,27 @@ import hashlib
 import re
 
 REFERENCE_PATTERN = re.compile(r"^[A-Z0-9][A-Z0-9_-]{2,63}$")
+SHA256_HEX_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+
+
+def compute_file_hash(data: bytes) -> str:
+    """Compute canonical lowercase 64-char SHA-256 hex digest from complete raw file bytes."""
+    if not isinstance(data, (bytes, bytearray)) or len(data) == 0:
+        raise ValueError("Cannot hash empty or non-binary certificate payload.")
+    return hashlib.sha256(bytes(data)).hexdigest().lower()
+
+
+def normalize_sha256_hex(value: str, *, allow_zero: bool = False) -> str:
+    """Normalize and strictly validate a 64-character hexadecimal SHA-256 digest."""
+    if not isinstance(value, str):
+        raise ValueError("Invalid SHA-256 hash format: expected hexadecimal string.")
+    canonical = value.strip().lower().removeprefix("0x")
+    if not SHA256_HEX_PATTERN.fullmatch(canonical):
+        raise ValueError("Invalid SHA-256 hash format: expected 64 hexadecimal characters.")
+    if not allow_zero and canonical == "0" * 64:
+        raise ValueError("Invalid SHA-256 hash: all-zero digest is not permitted.")
+    return canonical
+
 
 def normalize_reference(value: str) -> str:
     reference = value.strip().upper()

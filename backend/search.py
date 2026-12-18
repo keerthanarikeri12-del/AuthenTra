@@ -258,15 +258,28 @@ def search_matching_certificate(
         return "NO_RECORDS", None, 0.0, []
 
     candidates = []
+    obs_ref_norm = None
+    if ext_fields.get("reference"):
+        try:
+            obs_ref_norm = normalize_reference(ext_fields["reference"])
+        except Exception:
+            obs_ref_norm = str(ext_fields["reference"]).strip().upper() or None
+
     for r in rows:
         r_dict = dict(r)
         score, dims, breakdown = score_candidate(r_dict, ext_fields, raw_text)
-        # Viable candidate requires either reference match, or score >= threshold and dims >= 2
-        is_viable = (
-            score >= threshold and dims >= 2
-        ) or (
-            breakdown.get("reference", {}).get("match") and score >= 80.0
-        )
+        has_ref_match = bool(breakdown.get("reference", {}).get("match"))
+        has_name_match = bool(breakdown.get("name", {}).get("match"))
+        # Prevent false matches across different recipients in the same course/institution/date:
+        # without a matching reference, require a recipient name match alongside at least one other field.
+        if has_ref_match and score >= 80.0:
+            is_viable = True
+        elif not obs_ref_norm or has_ref_match:
+            is_viable = score >= threshold and dims >= 2 and (has_ref_match or has_name_match)
+        else:
+            # Uploaded document carries a different reference than this record:
+            # require recipient name match + >= 2 other independent matching fields to treat as candidate.
+            is_viable = has_name_match and dims >= 3 and score >= (threshold + 30.0)
         if is_viable:
             candidates.append({
                 "row": r_dict,

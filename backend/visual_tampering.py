@@ -422,13 +422,6 @@ def get_reference_asset(reference: str) -> Optional[bytes]:
             return asset_png.read_bytes()
         except Exception:
             pass
-    if reference == "AT-2026-0001":
-        orig_pdf = ROOT / "samples/original.pdf"
-        if orig_pdf.exists():
-            try:
-                return orig_pdf.read_bytes()
-            except Exception:
-                pass
     return None
 
 
